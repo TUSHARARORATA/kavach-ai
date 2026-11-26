@@ -1,0 +1,108 @@
+[
+  {
+    "id": "digital_arrest",
+    "name": "Digital arrest",
+    "name_hi": "डिजिटल अरेस्ट",
+    "how_it_works": "Caller poses as CBI / ED / NCB / customs / police / TRAI and says your Aadhaar, SIM or a parcel is linked to drugs, money laundering or a crime. You are told you are 'under digital arrest', must stay on a video call, tell no one, and move money to a 'safe' or 'RBI verification' account.",
+    "truth": "'Digital arrest' does not exist in Indian law. No agency arrests, interrogates or takes money over a phone or video call. Real notices come in writing through official channels and police do not ask you to transfer money.",
+    "red_flags": ["Officer demands you stay on video call", "Told not to tell family", "Asked to move money to a safe or verification account", "Threat of immediate arrest", "Fake uniforms or fake documents shown on video"],
+    "what_to_do": ["Hang up immediately", "Do not transfer any money", "Tell a family member", "Call 1930 or report at cybercrime.gov.in"],
+    "sources": [
+      {"name": "MHA / I4C - Cyber Crime Coordination Centre advisories", "url": "https://i4c.mha.gov.in"},
+      {"name": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in"}
+    ]
+  },
+  {
+    "id": "courier_customs",
+    "name": "Fake courier / customs parcel",
+    "name_hi": "फर्जी कूरियर / कस्टम पार्सल",
+    "how_it_works": "A call or IVR says a parcel in your name has drugs, fake passports or illegal items and is held by customs / FedEx. The call is then 'transferred' to a fake police officer who demands money to close the case.",
+    "truth": "Courier companies and customs do not settle cases by phone or ask for payment to personal accounts.",
+    "red_flags": ["Parcel you never ordered", "Call transferred to a 'police officer'", "Payment demanded to avoid a case"],
+    "what_to_do": ["Disconnect", "Do not press any key or pay", "Check the shipment only on the courier's official website", "Report on 1930"],
+    "sources": [{"name": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in"}]
+  },
+  {
+    "id": "fake_kyc",
+    "name": "Fake KYC / bank account block",
+    "name_hi": "फर्जी केवाईसी / खाता बंद",
+    "how_it_works": "SMS or call claims your bank account, SIM or wallet will be blocked unless you update KYC now. You are asked for an OTP, card details or to install a 'support' app.",
+    "truth": "Banks never ask for OTP, PIN, CVV or passwords by phone, SMS or link. KYC updates are done in the bank branch or the official app.",
+    "red_flags": ["OTP or PIN requested", "Link from a random number", "Threat of account block within hours", "Asked to install a screen-sharing app"],
+    "what_to_do": ["Never share OTP, PIN or CVV", "Call the number printed on your bank card", "Report at 1930"],
+    "sources": [
+      {"name": "RBI - 'RBI Kehta Hai' public awareness", "url": "https://rbikehtahai.rbi.org.in"},
+      {"name": "RBI", "url": "https://www.rbi.org.in"}
+    ]
+  },
+  {
+    "id": "upi_collect",
+    "name": "UPI collect request / QR refund scam",
+    "name_hi": "यूपीआई कलेक्ट रिक्वेस्ट / क्यूआर स्कैम",
+    "how_it_works": "A 'buyer' or 'refund agent' asks you to scan a QR code or approve a request and enter your UPI PIN 'to receive' money. Approving a collect request or entering the PIN sends money out of your account.",
+    "truth": "You never need to enter a UPI PIN or scan a QR code to RECEIVE money. The PIN is only for sending money.",
+    "red_flags": ["'Enter your PIN to receive money'", "Scan this QR to get a refund", "Collect request with an urgent message"],
+    "what_to_do": ["Decline the request", "Never enter PIN for receiving money", "Report on 1930 and tell your bank immediately"],
+    "sources": [{"name": "NPCI - UPI safety awareness", "url": "https://www.npci.org.in"}]
+  },
+  {
+    "id": "remote_access",
+    "name": "Remote-access app fraud",
+    "name_hi": "रिमोट एक्सेस ऐप धोखाधड़ी",
+    "how_it_works": "Fraudster asks you to install AnyDesk / TeamViewer / QuickSupport to 'fix' a refund or KYC problem, then watches your screen and moves money from your banking apps.",
+    "truth": "No bank or government service requires you to install a screen-sharing app for a refund or KYC.",
+    "red_flags": ["Asked to install AnyDesk, TeamViewer or QuickSupport", "Asked to open banking apps while sharing screen"],
+    "what_to_do": ["Uninstall the app", "Disconnect internet", "Change banking passwords", "Call bank and 1930"],
+    "sources": [{"name": "RBI", "url": "https://www.rbi.org.in"}]
+  },
+  {
+    "id": "advance_fee",
+    "name": "Lottery / prize / advance-fee scam",
+    "name_hi": "लॉटरी / इनाम धोखाधड़ी",
+    "how_it_works": "You are told you won a lottery, KBC prize, gift or cheap loan, but must first pay a processing fee, tax or customs charge.",
+    "truth": "Genuine prizes and loans never require you to pay a fee to a personal account first.",
+    "red_flags": ["Prize for a contest you never entered", "Fee before payout", "Pressure to pay today"],
+    "what_to_do": ["Ignore and block", "Do not pay any fee", "Report on 1930"],
+    "sources": [{"name": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in"}]
+  },
+  {
+    "id": "investment_task",
+    "name": "Investment / part-time task scam",
+    "name_hi": "निवेश / पार्ट-टाइम टास्क स्कैम",
+    "how_it_works": "Recruiter offers money for liking videos or small tasks, pays small amounts first, then asks you to 'deposit' larger sums for premium tasks or a crypto/trading group with guaranteed returns.",
+    "truth": "Guaranteed high returns do not exist. You never pay to earn from a job.",
+    "red_flags": ["Guaranteed returns", "Telegram group instructions", "Deposit needed to unlock earnings"],
+    "what_to_do": ["Stop depositing", "Take screenshots of chats and payment proof", "Report on 1930"],
+    "sources": [{"name": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in"}]
+  },
+  {
+    "id": "loan_app",
+    "name": "Predatory loan-app harassment",
+    "name_hi": "लोन ऐप से ब्लैकमेल",
+    "how_it_works": "Instant-loan apps take access to contacts and photos and then threaten to send morphed images or shame messages to your contacts to force payment.",
+    "truth": "Only RBI-regulated lenders may lend. Harassment and blackmail are crimes.",
+    "red_flags": ["App wants access to contacts and gallery", "Threats to message your contacts"],
+    "what_to_do": ["Do not pay extra", "Collect screenshots", "Report on 1930"],
+    "sources": [{"name": "RBI", "url": "https://www.rbi.org.in"}]
+  },
+  {
+    "id": "electricity_bill",
+    "name": "Electricity bill disconnection scam",
+    "name_hi": "बिजली कनेक्शन कटने का स्कैम",
+    "how_it_works": "SMS or call says your power will be cut tonight unless you pay a small amount or call a number or install an app.",
+    "truth": "Electricity boards do not disconnect over a personal-number SMS and do not ask for payment to an unknown number.",
+    "red_flags": ["Cut tonight", "Pay via link to a personal mobile number"],
+    "what_to_do": ["Verify on the official board app/website", "Do not click the link"],
+    "sources": [{"name": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in"}]
+  },
+  {
+    "id": "genuine_bank",
+    "name": "Genuine bank / service call (for comparison)",
+    "name_hi": "असली बैंक कॉल (तुलना के लिए)",
+    "how_it_works": "Genuine calls inform about a transaction, EMI or delivery and tell you to visit the branch/app. They never ask for OTP, PIN or money transfers.",
+    "truth": "A real caller never asks for OTP/PIN, never pressures you to send money immediately and lets you hang up and call back on the official number.",
+    "red_flags": [],
+    "what_to_do": ["If unsure, hang up and call the number on your card"],
+    "sources": [{"name": "RBI - 'RBI Kehta Hai'", "url": "https://rbikehtahai.rbi.org.in"}]
+  }
+]

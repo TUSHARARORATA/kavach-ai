@@ -1,26 +1,54 @@
 @import "tailwindcss";
+/* Be explicit about where class names live (Tailwind v4 auto-detection can miss files). */
+@source "../";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body {
+  min-height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes pulse-border {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #ef444466, 0 0 40px #ef444455;
+  }
+  50% {
+    box-shadow: 0 0 0 8px #ef444422, 0 0 60px #ef444488;
+  }
+}
+.animate-pulse-border {
+  animation: pulse-border 1.4s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes flash {
+  0%,
+  100% {
+    background-color: #b91c1c;
+  }
+  50% {
+    background-color: #7f1d1d;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* "Save as PDF" prints only the complaint */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #complaint-print,
+  #complaint-print * {
+    visibility: visible;
+    color: #000 !important;
+  }
+  #complaint-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+  }
+  .no-print {
+    display: none !important;
+  }
 }

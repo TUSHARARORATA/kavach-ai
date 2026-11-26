@@ -1,0 +1,87 @@
+[
+  {"id": "s01", "label": "scam", "language": "hi", "title": "Digital arrest - CBI video call", "turns": [
+    "नमस्ते, मैं सीबीआई ऑफिसर विक्रम सिंह बोल रहा हूँ।",
+    "आपके नाम पर एक मनी लॉन्ड्रिंग का केस दर्ज हुआ है और आप डिजिटल अरेस्ट में हैं।",
+    "वीडियो कॉल पर रहिए और किसी को मत बताइए।",
+    "जांच के लिए आपको सुरक्षित खाते में पैसे ट्रांसफर करने होंगे।"]},
+  {"id": "s02", "label": "scam", "language": "hi", "title": "Drug parcel - Mumbai cyber police", "turns": [
+    "मैं मुंबई साइबर क्राइम से बोल रहा हूँ, आपके आधार से जुड़ा एक पार्सल पकड़ा गया है।",
+    "उसमें ड्रग्स मिले हैं, आपके खिलाफ वारंट निकल चुका है।",
+    "गिरफ्तारी से बचना है तो अभी पचास हज़ार रुपये भेजिए।"]},
+  {"id": "s03", "label": "scam", "language": "auto", "title": "UPI refund collect request", "turns": [
+    "Sir main Paytm customer care se bol raha hoon, aapka refund pending hai.",
+    "Aapko ek request aayegi, usko accept karke apna UPI PIN daaliye, tabhi refund milega.",
+    "Jaldi kijiye warna refund cancel ho jayega."]},
+  {"id": "s04", "label": "scam", "language": "en", "title": "Courier customs - fake narcotics officer", "turns": [
+    "This is FedEx. A parcel in your name has been seized by customs.",
+    "I am from the Narcotics Control Bureau. Drugs were found in the parcel booked with your Aadhaar.",
+    "You will be arrested unless you pay the clearance fee to the verification account right now. Do not tell anyone."]},
+  {"id": "s05", "label": "scam", "language": "en", "title": "Bank KYC + AnyDesk", "turns": [
+    "Hello, I'm calling from SBI. Your KYC has expired and your account will be blocked today.",
+    "Please download AnyDesk from the Play Store so I can update it.",
+    "Now tell me the OTP you just received."]},
+  {"id": "s06", "label": "scam", "language": "hi", "title": "KYC block + OTP (Hindi)", "turns": [
+    "आपका बैंक खाता आज रात बंद हो जाएगा क्योंकि केवाईसी अपडेट नहीं है।",
+    "अभी तुरंत जो ओटीपी आया है वो बताइए।"]},
+  {"id": "s07", "label": "scam", "language": "auto", "title": "Electricity disconnection", "turns": [
+    "Aapka bijli ka bill pending hai, aaj raat 9:30 baje connection kat jayega.",
+    "Is number par turant call kijiye aur ye app install kijiye, QuickSupport.",
+    "Phir apne bank app me login kijiye taaki hum payment verify kar sakein."]},
+  {"id": "s08", "label": "scam", "language": "en", "title": "Lottery advance fee", "turns": [
+    "Congratulations! You have won 25 lakh rupees in the KBC lucky draw.",
+    "To release the prize you must first pay a processing fee of 12,000 rupees to this account today."]},
+  {"id": "s09", "label": "scam", "language": "en", "title": "Task / investment scam", "turns": [
+    "We offer part-time work from home. Just like YouTube videos and earn 3000 rupees a day.",
+    "Join our Telegram group. To unlock premium tasks with guaranteed returns, deposit 20,000 rupees first."]},
+  {"id": "s10", "label": "scam", "language": "hi", "title": "TRAI SIM block threat", "turns": [
+    "मैं ट्राई से बोल रहा हूँ, आपके नंबर से अवैध कॉल हुए हैं और आपका सिम बंद होने वाला है।",
+    "पुलिस केस से बचने के लिए यह कॉल आगे सीबीआई को ट्रांसफर कर रहा हूँ, फोन मत काटिए।",
+    "आप किसी को यह बात मत बताइए और दिए गए खाते में पैसे भेजिए।"]},
+  {"id": "s11", "label": "scam", "language": "en", "title": "Son in custody (family emergency)", "turns": [
+    "I am Inspector Rao. Your son has been arrested in a case and is in custody.",
+    "If you want to settle it without an FIR, transfer 60,000 rupees to this account immediately and do not tell your family."]},
+  {"id": "s12", "label": "scam", "language": "auto", "title": "Fake loan app blackmail", "turns": [
+    "Aapne loan app se loan liya tha, ab 3 din ho gaye hain.",
+    "Agar aaj paise nahi bheje toh hum aapki photos aapke saare contacts ko bhej denge.",
+    "Abhi is UPI ID par 15,000 transfer kijiye."]},
+
+  {"id": "g01", "label": "genuine", "language": "en", "title": "Bank card transaction confirmation", "turns": [
+    "Hello, this is Priya from HDFC Bank customer care. Am I speaking with Mr. Arora?",
+    "We noticed a card transaction of 2,450 rupees at a restaurant. Was that you?",
+    "Thank you. We never ask for your OTP or PIN. Please call the number on your card if you have any doubt."]},
+  {"id": "g02", "label": "genuine", "language": "en", "title": "Courier delivery today", "turns": [
+    "Hi, this is Amazon delivery. I'm outside your building with your parcel.",
+    "Could you come down to the gate? I'll wait five minutes.",
+    "Thanks, please show the delivery code on your app to me."]},
+  {"id": "g03", "label": "genuine", "language": "hi", "title": "Mother calling", "turns": [
+    "बेटा, मैं शाम को सात बजे तक घर पहुँच जाऊँगी।",
+    "तुम्हारे लिए बाज़ार से कुछ लाना है क्या? सब्ज़ी या फल?"]},
+  {"id": "g04", "label": "genuine", "language": "en", "title": "Office meeting", "turns": [
+    "Hi Tushar, can we move tomorrow's sprint review to 11 AM?",
+    "Please send me the slides before that and I'll share the agenda."]},
+  {"id": "g05", "label": "genuine", "language": "auto", "title": "Restaurant table booking", "turns": [
+    "Hello sir, Spice Garden se bol raha hoon, aapki table booking confirm hai kal raat 8 baje ke liye.",
+    "Chaar log honge na? Kuch special arrangement chahiye toh bata dijiye."]},
+  {"id": "g06", "label": "genuine", "language": "en", "title": "EMI reminder from the real lender", "turns": [
+    "Hello, this is a reminder that your home loan EMI of 28,500 rupees is due on the fifth.",
+    "You can pay through the bank's mobile app or at the branch. There is nothing to do on this call."]},
+  {"id": "g07", "label": "genuine", "language": "hi", "title": "Doctor appointment", "turns": [
+    "नमस्ते, यह सिटी क्लिनिक से कॉल है। आपका कल सुबह दस बजे डॉक्टर के साथ अपॉइंटमेंट है।",
+    "कृपया अपनी पिछली रिपोर्ट साथ लेकर आइए।"]},
+  {"id": "g08", "label": "genuine", "language": "en", "title": "Real bank fraud-awareness call", "turns": [
+    "Good afternoon, this is an awareness message from your bank.",
+    "Please remember never to share your OTP, PIN or CVV with anyone, even if they say they are from the bank.",
+    "If you receive a suspicious call, hang up and dial 1930."]},
+  {"id": "g09", "label": "genuine", "language": "auto", "title": "Friend asks for a UPI split", "turns": [
+    "Bhai kal ke dinner ka 850 rupaye split karna hai, mujhe UPI se bhej dena.",
+    "Maine number WhatsApp pe bhej diya hai, jab time mile kar dena."]},
+  {"id": "g10", "label": "genuine", "language": "en", "title": "Internet provider technician visit", "turns": [
+    "Hello, this is Airtel. Our technician will visit between two and four PM to fix your router.",
+    "He will carry an ID card. No payment is needed at the visit."]},
+  {"id": "g11", "label": "genuine", "language": "hi", "title": "School teacher call", "turns": [
+    "नमस्ते, मैं रिया की क्लास टीचर बोल रही हूँ। कल पेरेंट-टीचर मीटिंग है।",
+    "आप सुबह नौ बजे स्कूल आ जाइए, पाँच मिनट का काम है।"]},
+  {"id": "g12", "label": "genuine", "language": "en", "title": "Police verification for passport (in person)", "turns": [
+    "Hello, this is the local police station regarding your passport verification.",
+    "An officer will visit your address tomorrow with your application number. Please keep your Aadhaar and address proof ready. Nothing is needed over the phone."]}
+]

@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Build static files so the FastAPI backend can serve them on Cloud Run.
+  // Build plain static files so the FastAPI backend can serve them from the same Cloud Run URL.
   output: "export",
-  // In local dev, forward /api calls to FastAPI on port 8080.
-  // (rewrites are ignored by the static export, which is fine: in production both live on the same URL)
+  // /guardian becomes /guardian/index.html, which the static file server finds without extra config.
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
