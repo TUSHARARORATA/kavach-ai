@@ -4,6 +4,9 @@ Gemini 4 Sprint · Finance track. Kavach listens during a scam call, warns the u
 language, alerts a family member's phone, fact-checks the caller's claims with Google Search and
 drafts a 1930 / cybercrime.gov.in complaint.
 
+**Live demo (Cloud Run, asia-south1):** https://kavach-ai-3ea7mvx7oq-el.a.run.app
+(health: `/api/health`, Gemini connectivity proof: `/api/selftest`)
+
 ## Architecture (one Cloud Run service)
 
 ```
