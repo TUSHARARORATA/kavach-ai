@@ -1,6 +1,6 @@
 fastapi
 uvicorn[standard]
-google-genai
+google-genai>=3.2.0
 python-dotenv
 pydantic
 httpx

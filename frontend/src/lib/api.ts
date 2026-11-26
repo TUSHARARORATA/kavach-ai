@@ -64,5 +64,9 @@ export interface EvalResults {
   first_warning_p50_s?: number;
   first_warning_p95_s?: number;
   within_5s_rate?: number;
+  gemini_confirm_p50_s?: number;
+  gemini_share?: number;
+  analyses_total?: number;
+  analyses_from_gemini?: number;
   mode?: string;
 }

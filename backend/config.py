@@ -10,16 +10,13 @@ load_dotenv(ROOT / ".env")
 
 PLACEHOLDER = "your_api_key_here"
 
-# If GEMINI_MODEL is not set we look at what the API key can access and take the first match,
-# in this order (fast + smart models first). Override anytime with GEMINI_MODEL=<id>.
-MODEL_PREFERENCE = [
-    r"^gemini-4.*hydrogen",
-    r"^gemini-4.*flash",
-    r"^gemini-3.*flash(?!.*(image|tts|live|lite))",
-    r"^gemini-2\.5-flash$",
-    r"^gemini-2\.0-flash$",
-]
-FALLBACK_MODEL = "gemini-2.5-flash"
+# Models tried IN ORDER for every live call. If one is slow or returns 503/504 (high demand),
+# the next one is used automatically. Measured on this key: the -lite Flash models answer in ~2 s,
+# while gemini-4-hydrogen took 80-120 s and some 3.x Flash models returned 503/504 during the test.
+# Set GEMINI_MODEL=<model id> to put your own model first.
+ANALYSIS_CHAIN = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash"]
+PER_CALL_TIMEOUT_S = 6.0
+FALLBACK_MODEL = ANALYSIS_CHAIN[0]
 
 
 def api_key() -> str | None:
@@ -27,20 +24,15 @@ def api_key() -> str | None:
     return None if not key or key == PLACEHOLDER else key
 
 
-def pick_model(available: list[str]) -> str:
-    """Choose the best model id from the list the API returned."""
-    override = os.getenv("GEMINI_MODEL", "").strip()
-    if override and override != "auto":
-        return override
+def chain_for(available: list[str]) -> list[str]:
+    """Build the failover chain, keeping only models this API key can actually use."""
+    explicit = os.getenv("GEMINI_MODEL", "").strip()
+    wanted = ([explicit] if explicit and explicit != "auto" else []) + ANALYSIS_CHAIN
     names = [n.removeprefix("models/") for n in available]
-    for pattern in MODEL_PREFERENCE:
-        rx = re.compile(pattern, re.IGNORECASE)
-        for n in names:
-            if rx.search(n) and "preview-tts" not in n and "image" not in n:
-                return n
-    return FALLBACK_MODEL
+    chain = [m for m in dict.fromkeys(wanted) if not names or m in names]
+    return chain or [FALLBACK_MODEL]
 
 
-TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
 EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
 TTS_VOICE = os.getenv("GEMINI_TTS_VOICE", "Kore")

@@ -23,7 +23,7 @@ from schemas import Analysis, RedFlag
 log = logging.getLogger("kavach.engine")
 Emit = Callable[[dict], Awaitable[None]]
 
-GEMINI_TIMEOUT_S = 15
+GEMINI_TIMEOUT_S = 25  # covers a failover across the model chain
 REINTERVENE_SCORE_JUMP = 15
 REINTERVENE_COOLDOWN_S = 25
 
@@ -72,6 +72,8 @@ class SessionEngine:
         self._last_heur: tuple[int, int] | None = None
         self._intervened_score: int | None = None
         self._intervened_at = 0.0
+        self._intervened_source: str | None = None  # "instant" (keyword rules) or "gemini"
+        self._gemini_spoke = False
         self._checked: set[str] = set()
         self._dirty = False
         self._loop_task: asyncio.Task | None = None
@@ -98,6 +100,16 @@ class SessionEngine:
         if sig != self._last_heur:  # only tell the UI when something changed
             self._last_heur = sig
             await self.emit({"type": "heuristic", "score": h.score, "level": h.level, "flags": h.flags})
+        if final and h.level == "danger" and self._intervened_score is None:
+            # INSTANT warning: the keyword rules are already confident, so speak now instead of waiting ~2-5 s
+            # for Gemini. Gemini's analysis follows and replaces it with a specific, reasoned warning.
+            self._intervened_score, self._intervened_at = h.score, time.monotonic()
+            self._intervened_source = "instant"
+            await self.emit({"type": "intervene", "source": "instant", "text": heuristics.offline_intervention(self.language), "risk_score": h.score})
+            if not self.alerted:
+                self.alerted = True
+                self.last_analysis = fallback_analysis(h, self.language)  # keyword-based details until Gemini replies
+                await self.alert_guardian(auto=True)
         if final:
             self._dirty = True
             if not self._loop_task or self._loop_task.done():
@@ -108,6 +120,7 @@ class SessionEngine:
         self.utterances, self.interim, self.last_analysis = [], "", None
         self.alerted, self._last_heur = False, None
         self._intervened_score, self._intervened_at = None, 0.0
+        self._intervened_source, self._gemini_spoke = None, False
         self._checked.clear()
 
     def close(self) -> None:
@@ -173,16 +186,21 @@ class SessionEngine:
         if a.risk_level == "danger":
             now = time.monotonic()
             first = self._intervened_score is None
+            # Gemini's own warning replaces the instant one once (it is more specific), then only on a big new jump.
+            confirm_instant = self._intervened_source == "instant" and not self._gemini_spoke
             jumped = (
                 self._intervened_score is not None
                 and a.risk_score - self._intervened_score >= REINTERVENE_SCORE_JUMP
                 and now - self._intervened_at >= REINTERVENE_COOLDOWN_S
             )
-            if first or jumped:
+            if first or confirm_instant or jumped:
                 self._intervened_score, self._intervened_at = a.risk_score, now
+                self._intervened_source = "gemini"
+                self._gemini_spoke = True
                 await self.emit(
                     {
                         "type": "intervene",
+                        "source": "gemini",
                         "text": a.intervention or heuristics.offline_intervention(self.language),
                         "risk_score": a.risk_score,
                     }
@@ -190,6 +208,8 @@ class SessionEngine:
             if not self.alerted:
                 self.alerted = True
                 await self.alert_guardian(auto=True)
+            elif confirm_instant:
+                await self.alert_guardian(auto=True)  # send the family Gemini's full details as an update
         if source == "gemini" and a.risk_score >= 50:
             for claim in a.claims_to_verify[:2]:
                 key = claim.strip().lower()

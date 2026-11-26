@@ -13,6 +13,7 @@ import json
 import logging
 import math
 import re
+import time
 import wave
 from pathlib import Path
 
@@ -69,6 +70,10 @@ Rules for the fields:
 """
 
 
+def config_timeout() -> float:
+    return config.PER_CALL_TIMEOUT_S
+
+
 def _strip_fences(text: str) -> str:
     text = (text or "").strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
@@ -87,12 +92,42 @@ class GeminiService:
         key = config.api_key()
         self.client = client or (genai.Client(api_key=key) if key else None)
         self.model = model or config.FALLBACK_MODEL
+        self.chain: list[str] = [self.model]  # failover order, set during discovery
+        self.min_interval = 0.0  # seconds between calls; the eval sets this to respect free-tier quotas
+        self._pace_lock: asyncio.Lock | None = None
+        self._last_call = 0.0
+        self.pace_intervals: list[tuple[float, float]] = []  # eval-only: when we deliberately waited for quota
         self.available_models: list[str] = []
+        self.tts_model: str | None = config.TTS_MODEL  # set during discovery; None = no server TTS for this key
         self._playbook_vectors: list[list[float]] | None = None
 
     @property
     def configured(self) -> bool:
         return self.client is not None
+
+    async def _gen(self, contents, config=None, timeout: float | None = None):
+        """Call Gemini with automatic failover: try each model in the chain until one answers in time."""
+        errors: list[str] = []
+        if self.min_interval:
+            if self._pace_lock is None:
+                self._pace_lock = asyncio.Lock()
+            async with self._pace_lock:
+                wait = self.min_interval - (time.monotonic() - self._last_call)
+                if wait > 0:
+                    start = time.perf_counter()
+                    await asyncio.sleep(wait)
+                    self.pace_intervals.append((start, time.perf_counter()))
+                self._last_call = time.monotonic()
+        for m in self.chain:
+            try:
+                return await asyncio.wait_for(
+                    self.client.aio.models.generate_content(model=m, contents=contents, config=config),
+                    timeout or config_timeout(),
+                )
+            except Exception as e:  # timeout, 503 high demand, 504 deadline, etc.
+                errors.append(f"{m}: {type(e).__name__}")
+                log.warning("model %s failed (%s) - trying next model", m, e)
+        raise RuntimeError("all Gemini models failed: " + "; ".join(errors))
 
     # ---------------------------------------------------------------- setup
     async def discover_model(self) -> str:
@@ -109,8 +144,17 @@ class GeminiService:
             self.available_models = sorted(n.removeprefix("models/") for n in names if n)
         except Exception as e:  # network / permissions - fall back to default
             log.warning("model discovery failed: %s", e)
-        self.model = config.pick_model(self.available_models)
-        log.info("Using Gemini model: %s", self.model)
+        self.chain = config.chain_for(self.available_models)
+        self.model = self.chain[0]
+        # Text-to-speech: use the configured model if this key can see it, otherwise any TTS model it can see.
+        tts_candidates = [n for n in self.available_models if "tts" in n and "preview" not in n]
+        if config.TTS_MODEL in self.available_models:
+            self.tts_model = config.TTS_MODEL
+        elif tts_candidates:
+            self.tts_model = tts_candidates[0]
+        else:
+            self.tts_model = None  # the browser voice is used instead
+        log.info("Gemini failover chain: %s | TTS: %s", self.chain, self.tts_model)
         return self.model
 
     # ------------------------------------------------------------- playbooks
@@ -172,8 +216,7 @@ class GeminiService:
             f"{'PREVIOUS RISK SCORE: ' + str(previous_score) if previous_score is not None else ''}\n\n"
             f"TRANSCRIPT SO FAR:\n{transcript[-6000:]}"
         )
-        resp = await self.client.aio.models.generate_content(
-            model=self.model,
+        resp = await self._gen(
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=ANALYZE_SYSTEM.format(language=language_name(language)),
@@ -194,12 +237,12 @@ class GeminiService:
             "SCAM, LEGIT or UNCLEAR, then a colon, then at most two short plain sentences. "
             "Prefer official sources (I4C, MHA, RBI, NPCI, PIB, cybercrime.gov.in)."
         )
-        resp = await self.client.aio.models.generate_content(
-            model=self.model,
+        resp = await self._gen(
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())], temperature=0.1
             ),
+            timeout=20,
         )
         text = (resp.text or "").strip()
         head = text.split(":", 1)[0].strip().upper()
@@ -226,8 +269,7 @@ class GeminiService:
             "risk 0-29 safe, 30-69 caution, 70-100 danger. Quotes in red_flags must be text visible in the image. "
             f"Write summary, why and next_steps in {language_name(language)}."
         )
-        resp = await self.client.aio.models.generate_content(
-            model=self.model,
+        resp = await self._gen(
             contents=[
                 types.Part.from_bytes(data=data, mime_type=mime_type),
                 "Analyze this for fraud.",
@@ -238,6 +280,7 @@ class GeminiService:
                 response_schema=ImageVerdict,
                 temperature=0.2,
             ),
+            timeout=30,
         )
         return ImageVerdict.model_validate_json(_strip_fences(resp.text))
 
@@ -267,8 +310,7 @@ class GeminiService:
             f"Victim: {victim_name or 'not provided'}, phone {victim_phone or 'not provided'}\n"
             f"Money lost: {money_lost}\n\nCALL TRANSCRIPT:\n" + "\n".join(transcript)[-8000:]
         )
-        resp = await self.client.aio.models.generate_content(
-            model=self.model,
+        resp = await self._gen(
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system,
@@ -276,14 +318,17 @@ class GeminiService:
                 response_schema=Complaint,
                 temperature=0.2,
             ),
+            timeout=25,
         )
         return Complaint.model_validate_json(_strip_fences(resp.text))
 
     # ------------------------------------------------------------------- tts
     async def synthesize_speech(self, text: str) -> bytes:
         """Gemini text-to-speech. Returns a WAV file's bytes."""
+        if not self.tts_model:
+            raise RuntimeError("no TTS model available for this API key")
         resp = await self.client.aio.models.generate_content(
-            model=config.TTS_MODEL,
+            model=self.tts_model,
             contents=text,
             config=types.GenerateContentConfig(
                 response_modalities=["AUDIO"],
@@ -308,7 +353,5 @@ class GeminiService:
         import time
 
         t = time.perf_counter()
-        resp = await self.client.aio.models.generate_content(
-            model=self.model, contents="Reply with the single word: ready"
-        )
+        resp = await self._gen(contents="Reply with the single word: ready")
         return {"reply": (resp.text or "").strip()[:40], "latency_ms": int((time.perf_counter() - t) * 1000)}

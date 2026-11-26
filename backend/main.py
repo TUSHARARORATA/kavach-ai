@@ -78,7 +78,7 @@ def health():
         "status": "ok",
         "gemini_configured": gemini.configured,
         "model": gemini.model,
-        "tts_model": config.TTS_MODEL,
+        "tts_model": gemini.tts_model,
         "embed_model": config.EMBED_MODEL,
         "mode": "gemini" if gemini.configured else "offline-rules",
     }
@@ -177,6 +177,8 @@ async def tts(req: TTSRequest, request: Request):
     """Gemini text-to-speech. The browser falls back to its own voice if this fails."""
     rate_limit(request, limit=30)
     need_gemini()
+    if not gemini.tts_model:
+        raise HTTPException(status_code=503, detail="Gemini speech not available for this key; browser voice is used")
     try:
         wav = await gemini.synthesize_speech(req.text)
     except Exception as e:

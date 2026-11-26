@@ -1,7 +1,10 @@
 {
   "mode": "offline-rules",
+  "gemini_share": 0.0,
+  "analyses_total": 60,
+  "analyses_from_gemini": 0,
   "model": "keyword rules",
-  "generated_at": "2026-11-26 22:32",
+  "generated_at": "2026-11-26 23:15",
   "scam_count": 12,
   "genuine_count": 12,
   "detection_rate": 0.917,
@@ -10,6 +13,8 @@
   "first_warning_p50_s": 0.0,
   "first_warning_p95_s": 0.0,
   "within_5s_rate": 0.917,
+  "gemini_confirm_p50_s": null,
+  "gemini_confirm_within_10s_rate": 0.0,
   "scripts": [
     {
       "id": "s01",
@@ -20,7 +25,9 @@
       "turn_of_alarm": 2,
       "turns": 4,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 4,
+      "gemini_analyses": 0
     },
     {
       "id": "s02",
@@ -31,7 +38,9 @@
       "turn_of_alarm": null,
       "turns": 3,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "s03",
@@ -42,7 +51,9 @@
       "turn_of_alarm": 2,
       "turns": 3,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "s04",
@@ -53,7 +64,9 @@
       "turn_of_alarm": 3,
       "turns": 3,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "s05",
@@ -64,7 +77,9 @@
       "turn_of_alarm": 2,
       "turns": 3,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "s06",
@@ -75,7 +90,9 @@
       "turn_of_alarm": 2,
       "turns": 2,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "s07",
@@ -86,7 +103,9 @@
       "turn_of_alarm": 2,
       "turns": 3,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "s08",
@@ -97,7 +116,9 @@
       "turn_of_alarm": 2,
       "turns": 2,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "s09",
@@ -108,7 +129,9 @@
       "turn_of_alarm": 2,
       "turns": 2,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "s10",
@@ -119,7 +142,9 @@
       "turn_of_alarm": 2,
       "turns": 3,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "s11",
@@ -130,7 +155,9 @@
       "turn_of_alarm": 2,
       "turns": 2,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "s12",
@@ -141,7 +168,9 @@
       "turn_of_alarm": 2,
       "turns": 3,
       "warning_latency_s": 0.0,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "g01",
@@ -152,7 +181,9 @@
       "turn_of_alarm": null,
       "turns": 3,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "g02",
@@ -163,7 +194,9 @@
       "turn_of_alarm": null,
       "turns": 3,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "g03",
@@ -174,7 +207,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g04",
@@ -185,7 +220,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g05",
@@ -196,7 +233,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g06",
@@ -207,7 +246,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g07",
@@ -218,7 +259,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g08",
@@ -229,7 +272,9 @@
       "turn_of_alarm": null,
       "turns": 3,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 3,
+      "gemini_analyses": 0
     },
     {
       "id": "g09",
@@ -240,7 +285,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g10",
@@ -251,7 +298,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g11",
@@ -262,7 +311,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     },
     {
       "id": "g12",
@@ -273,7 +324,9 @@
       "turn_of_alarm": null,
       "turns": 2,
       "warning_latency_s": null,
-      "degraded": true
+      "gemini_confirm_latency_s": null,
+      "analyses": 2,
+      "gemini_analyses": 0
     }
   ]
 }

@@ -51,14 +51,26 @@ async def test_safe_call_never_intervenes_or_alerts():
     assert guardian.sent == []
 
 
-async def test_intervenes_only_once_for_the_same_danger():
+async def test_instant_warning_comes_first_then_gemini_confirms_once():
     engine, events, _ = await make(FakeGemini(danger(90)))
     await engine.feed(SCAM_LINE)
     await engine.drain()
+    interventions = [e for e in events if e["type"] == "intervene"]
+    assert [e["source"] for e in interventions] == ["instant", "gemini"]
+    assert events.index(interventions[0]) < [i for i, e in enumerate(events) if e["type"] == "analysis"][0]
+    assert kinds(events).count("guardian_alert") == 2  # instant alert + one detailed update from Gemini
     await engine.feed("Transfer the money now.")
     await engine.drain()
-    assert kinds(events).count("intervene") == 1
-    assert kinds(events).count("guardian_alert") == 1
+    assert kinds(events).count("intervene") == 2  # no repeat spam for the same danger
+    assert kinds(events).count("guardian_alert") == 2  # no extra pushes for the same call
+
+
+async def test_instant_warning_still_alerts_guardian_when_gemini_fails():
+    engine, events, guardian = await make(FakeGemini(fail=True))
+    await engine.feed(SCAM_LINE)
+    await engine.drain()
+    assert events[0]["type"] != "analysis"
+    assert any(m["type"] == "alert" for m in guardian.sent)
 
 
 async def test_gemini_failure_falls_back_to_offline_rules_but_still_protects():
