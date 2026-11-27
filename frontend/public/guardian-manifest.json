@@ -1,0 +1,22 @@
+{
+  "id": "/guardian/",
+  "name": "Kavach Guardian - family scam alarm",
+  "short_name": "Kavach Guardian",
+  "description": "Rings loudly on a family member's phone when Kavach detects a scam call.",
+  "start_url": "/guardian/",
+  "scope": "/guardian/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030712",
+  "theme_color": "#030712",
+  "categories": ["security", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/narrow.png", "sizes": "390x800", "type": "image/png", "form_factor": "narrow", "label": "Kavach on a phone" }
+  ]
+}

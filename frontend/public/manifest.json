@@ -1,13 +1,24 @@
 {
-  "name": "Kavach AI",
+  "id": "/",
+  "name": "Kavach AI - live scam call guardian",
   "short_name": "Kavach",
-  "description": "A live guardian against phone fraud",
+  "description": "Warns you during a scam call, alerts your family and drafts the 1930 complaint.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#030712",
-  "theme_color": "#052e2b",
+  "theme_color": "#030712",
+  "categories": ["finance", "security", "utilities"],
   "icons": [
-    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/wide.png", "sizes": "1280x900", "type": "image/png", "form_factor": "wide", "label": "Live Shield on a laptop" },
+    { "src": "/screenshots/narrow.png", "sizes": "390x800", "type": "image/png", "form_factor": "narrow", "label": "Kavach on a phone" }
   ]
 }

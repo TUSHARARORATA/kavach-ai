@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { InstallButton } from "@/components/InstallButton";
 import { wsUrl } from "@/lib/api";
 import type { GuardianAlert } from "@/lib/types";
 
@@ -17,8 +18,8 @@ export default function GuardianPage() {
 
   useEffect(() => {
     // Browser-only value (the ?code= in the link) - can only be read after the page has loaded.
-    const c = new URLSearchParams(window.location.search).get("code");
-     
+    // The installed app opens /guardian/ without ?code=, so the last code is remembered on this phone.
+    const c = new URLSearchParams(window.location.search).get("code") ?? localStorage.getItem("kavach.guardianCode");
     if (c) setCode(c.toUpperCase());
   }, []);
 
@@ -71,6 +72,7 @@ export default function GuardianPage() {
 
   const start = async () => {
     if (code.length < 4) return;
+    localStorage.setItem("kavach.guardianCode", code);
     // These need a user tap: sound permission + notification permission.
     audioCtxRef.current = new AudioContext();
     await audioCtxRef.current.resume();
@@ -148,6 +150,8 @@ export default function GuardianPage() {
           <button onClick={start} disabled={code.length < 4} className="w-full rounded-xl bg-emerald-600 py-4 text-lg font-bold hover:bg-emerald-500 disabled:opacity-40">
             Start watching
           </button>
+          <InstallButton appName="Kavach Guardian" />
+          <p className="text-xs text-gray-500">Installing puts the guardian alarm on your home screen so it is one tap away.</p>
         </>
       ) : (
         <>

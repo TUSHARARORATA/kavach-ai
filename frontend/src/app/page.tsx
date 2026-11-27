@@ -6,6 +6,7 @@ import { ComplaintModal } from "@/components/ComplaintModal";
 import { EvalCard } from "@/components/EvalCard";
 import { Gauge } from "@/components/Gauge";
 import { GuardianPanel } from "@/components/GuardianPanel";
+import { InstallButton } from "@/components/InstallButton";
 import { Card, NextSteps, Playbooks, Timeline, Verifications, WhyPanel } from "@/components/Panels";
 import { PlaybookLibrary } from "@/components/PlaybookLibrary";
 import { Transcript } from "@/components/Transcript";
@@ -133,6 +134,7 @@ export default function Home() {
             <span className={"hidden rounded-full px-3 py-1 font-semibold sm:inline " + (s.mode === "gemini" ? "bg-emerald-500/15 text-emerald-300" : s.mode === "offline-rules" ? "bg-amber-500/15 text-amber-300" : "bg-gray-800 text-gray-400")}>
               {s.mode === "gemini" ? `Gemini live · ${s.model}` : s.mode === "offline-rules" ? "Offline-rules mode" : "Ready"}
             </span>
+            <InstallButton compact />
             <a href="tel:1930" className="rounded-full bg-red-600 px-3 py-1.5 font-bold text-white hover:bg-red-500">
               📞 1930
             </a>
