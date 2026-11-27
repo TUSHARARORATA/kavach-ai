@@ -193,7 +193,18 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
           });
           addTimeline(
             ev.analysis.risk_level === "danger" ? "danger" : ev.analysis.risk_level === "caution" ? "warn" : "ok",
-            `${ev.source === "gemini" ? "Gemini" : "Offline rules"}: ${ev.analysis.risk_level.toUpperCase()} ${ev.analysis.risk_score}/100 (${(ev.latency_ms / 1000).toFixed(1)}s)`,
+            `${ev.stage === "second_opinion" ? `Second opinion (${ev.model ?? "Gemini"})` : ev.source === "gemini" ? "Gemini" : "Offline rules"}: ${ev.analysis.risk_level.toUpperCase()} ${ev.analysis.risk_score}/100 (${(ev.latency_ms / 1000).toFixed(1)}s)${
+              ev.decision ? ` · Decision gate ${Math.round(ev.decision.p_scam * 100)}% scam` : ""
+            }`,
+          );
+          if (ev.held) addTimeline("info", "Signals disagree - holding the warning while Gemini 4 double-checks");
+          break;
+        case "second_opinion":
+          addTimeline(
+            ev.final_level === "danger" ? "danger" : "info",
+            ev.model
+              ? `Gemini second opinion (${ev.model}, ${(ev.latency_ms / 1000).toFixed(1)}s): ${ev.risk_level?.toUpperCase()} → final ${ev.final_level.toUpperCase()}`
+              : "Second opinion unavailable - warning released to stay safe",
           );
           break;
         case "intervene": {

@@ -70,6 +70,22 @@ Rules for the fields:
 """
 
 
+DECISION_QUESTION = (
+    "Is the CALLER trying to defraud the listener (pressure to pay, share OTP/PIN/passwords, install "
+    "remote-access apps, keep it secret, or move money to a 'safe' account)? Genuine bank, courier, "
+    "government or family calls are NOT scams."
+)
+
+
+def _analysis_prompt(transcript: str, playbooks: list[dict], previous_score: int | None) -> str:
+    ref = "\n\n".join(f"[{p['name']}] How it works: {p['how_it_works']} Truth: {p['truth']}" for p in playbooks)
+    return (
+        f"REFERENCE PLAYBOOKS:\n{ref}\n\n"
+        f"{'PREVIOUS RISK SCORE: ' + str(previous_score) if previous_score is not None else ''}\n\n"
+        f"TRANSCRIPT SO FAR:\n{transcript[-6000:]}"
+    )
+
+
 def config_timeout() -> float:
     return config.PER_CALL_TIMEOUT_S
 
@@ -100,14 +116,15 @@ class GeminiService:
         self.available_models: list[str] = []
         self.tts_model: str | None = config.TTS_MODEL  # set during discovery; None = no server TTS for this key
         self._playbook_vectors: list[list[float]] | None = None
+        self._beta: genai.Client | None = None  # Decision API lives on v1beta
+        self._skip_until: dict[str, float] = {}  # models whose daily quota is used up
+        self.last_model: str | None = None  # eval-only: which model answered the latest call
 
     @property
     def configured(self) -> bool:
         return self.client is not None
 
-    async def _gen(self, contents, config=None, timeout: float | None = None):
-        """Call Gemini with automatic failover: try each model in the chain until one answers in time."""
-        errors: list[str] = []
+    async def _pace(self) -> None:
         if self.min_interval:
             if self._pace_lock is None:
                 self._pace_lock = asyncio.Lock()
@@ -118,15 +135,33 @@ class GeminiService:
                     await asyncio.sleep(wait)
                     self.pace_intervals.append((start, time.perf_counter()))
                 self._last_call = time.monotonic()
-        for m in self.chain:
+
+    async def _gen(self, contents, config=None, timeout: float | None = None):
+        """Call Gemini with automatic failover: try each model in the chain until one answers in time."""
+        resp, _ = await self._gen_on(self.chain, contents, config, timeout)
+        return resp
+
+    async def _gen_on(self, models: list[str], contents, config=None, timeout: float | None = None, config_for=None):
+        """Like _gen, but returns (response, model that answered). config_for(model) can tailor the config per model."""
+        errors: list[str] = []
+        await self._pace()
+        for m in models:
+            if self._skip_until.get(m, 0) > time.monotonic():
+                continue
             try:
-                return await asyncio.wait_for(
-                    self.client.aio.models.generate_content(model=m, contents=contents, config=config),
+                resp = await asyncio.wait_for(
+                    self.client.aio.models.generate_content(
+                        model=m, contents=contents, config=config_for(m) if config_for else config
+                    ),
                     timeout or config_timeout(),
                 )
+                self.last_model = m
+                return resp, m
             except Exception as e:  # timeout, 503 high demand, 504 deadline, etc.
                 errors.append(f"{m}: {type(e).__name__}")
-                log.warning("model %s failed (%s) - trying next model", m, e)
+                if "per day" in str(e):
+                    self._skip_until[m] = time.monotonic() + 3600
+                log.warning("model %s failed (%s) - trying next model", m, str(e)[:200])
         raise RuntimeError("all Gemini models failed: " + "; ".join(errors))
 
     # ---------------------------------------------------------------- setup
@@ -208,16 +243,8 @@ class GeminiService:
         playbooks: list[dict],
         previous_score: int | None = None,
     ) -> Analysis:
-        ref = "\n\n".join(
-            f"[{p['name']}] How it works: {p['how_it_works']} Truth: {p['truth']}" for p in playbooks
-        )
-        prompt = (
-            f"REFERENCE PLAYBOOKS:\n{ref}\n\n"
-            f"{'PREVIOUS RISK SCORE: ' + str(previous_score) if previous_score is not None else ''}\n\n"
-            f"TRANSCRIPT SO FAR:\n{transcript[-6000:]}"
-        )
         resp = await self._gen(
-            contents=prompt,
+            contents=_analysis_prompt(transcript, playbooks, previous_score),
             config=types.GenerateContentConfig(
                 system_instruction=ANALYZE_SYSTEM.format(language=language_name(language)),
                 response_mime_type="application/json",
@@ -226,6 +253,48 @@ class GeminiService:
             ),
         )
         return Analysis.model_validate_json(_strip_fences(resp.text))
+
+    # ------------------------------------------------ decision gate + Gemini 4
+    async def decide(self, transcript: str) -> float | None:
+        """Gemini Decision 1: calibrated probability that the caller is running a scam (~0.4 s, no text output)."""
+        if not self.client or not transcript.strip():
+            return None
+        if self._beta is None:
+            self._beta = genai.Client(api_key=config.api_key(), http_options={"api_version": "v1beta"})
+        try:
+            resp = await asyncio.wait_for(
+                self._beta.aio.decisions.create(
+                    model=config.DECISION_MODEL,
+                    input=[{"type": "text", "text": transcript[-6000:]}],
+                    questions={"is_scam": {"type": "noul", "instructions": DECISION_QUESTION}},
+                ),
+                timeout=8,
+            )
+            return float(resp.answers["is_scam"].noul)
+        except Exception as e:
+            log.info("decision gate unavailable (%s)", str(e)[:200])
+            return None
+
+    async def second_opinion(self, transcript: str, language: str, playbooks: list[dict]) -> tuple[Analysis, str]:
+        """A stronger model re-reads the whole call. Returns (analysis, model that answered)."""
+
+        def cfg(model: str) -> types.GenerateContentConfig:
+            base = dict(
+                system_instruction=ANALYZE_SYSTEM.format(language=language_name(language)),
+                response_mime_type="application/json",
+                response_schema=Analysis,
+            )
+            if model.startswith("gemini-4"):  # Google: no sampling params on Gemini 4; low thinking keeps it ~4 s
+                return types.GenerateContentConfig(**base, thinking_config=types.ThinkingConfig(thinking_level="low"))
+            return types.GenerateContentConfig(**base, temperature=0.2)
+
+        resp, model = await self._gen_on(
+            config.SECOND_OPINION_CHAIN,
+            _analysis_prompt(transcript, playbooks, None),
+            timeout=config.SECOND_OPINION_TIMEOUT_S,
+            config_for=cfg,
+        )
+        return Analysis.model_validate_json(_strip_fences(resp.text)), model
 
     # ------------------------------------------------------- search grounding
     async def verify_claim(self, claim: str, language: str) -> ClaimCheck:

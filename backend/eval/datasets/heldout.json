@@ -1,0 +1,3575 @@
+{
+ "meta": {
+  "name": "Kavach held-out set",
+  "generator_models": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "seed": 42,
+  "generated_at": "2026-11-27 12:56",
+  "count": 200,
+  "sha256": "5ed476b44ced31eeed6ee72c2ded6de341813a2d96508eceabe2213fc5aec5b0",
+  "note": "Synthetic, fictional transcripts. Never used to tune Kavach."
+ },
+ "items": [
+  {
+   "id": "h000",
+   "label": "genuine",
+   "language": "auto",
+   "category": "relative_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Family gathering expense sharing",
+   "turns": [
+    "Are bhai, suno na, ye jo chacha ke yahan function hai na, uska sab urgent settle karna hai, bahut parcel aa rahe hain decoration ke.",
+    "Haan bolo, kya hua? Itna kya urgent hai?",
+    "Are bas wo halwai aur tent wale ka paisa dena hai, police verification wala kaam bhi pending hai area mein, socha sab share kar lenge.",
+    "Haan, theek hai, main share kar dunga, bank details WhatsApp kar do."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h001",
+   "label": "genuine",
+   "language": "auto",
+   "category": "police_verification",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Police passport verification call",
+   "turns": [
+    "Namaste, main constable Sharma baat kar raha hoon Civil Lines station se, aapka passport verification pending hai, urgent hai thoda.",
+    "Ji sir, boliye kya karna hai?",
+    "Kal subah 11 baje tak original KYC documents leke station aana hoga, koi parcel ya charges nahi chahiye, bas physical verification hai.",
+    "Thik hai sir, main kal aa jaunga time par, dhanyavad."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h002",
+   "label": "genuine",
+   "language": "auto",
+   "category": "electricity_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Electricity maintenance notification",
+   "turns": [
+    "Hello, electricity board office se bol raha hoon, urgent update hai aapke area ke liye.",
+    "Ji bolo, kya update hai?",
+    "Kal subah 9 se 2 baje tak maintenance chalega, toh power cut rahega, bank ka kaam ya baki cheez manage kar lijiye, koi KYC wagera nahi mang rahe hain.",
+    "Okay bhai, thanks for the heads up, bata diya tumne."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h003",
+   "label": "scam",
+   "language": "auto",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake arrest emergency scam",
+   "turns": [
+    "Hello beta, main uncle bol raha hoon, tumhare cousin ka accident ho gaya hai, police ne pakad liya hai.",
+    "Kya? Uncle, aap serious ho? Wo kahan hai?",
+    "Wo station mein hai, bohot urgent situation hai, inspector paise mang raha hai settlement ke liye.",
+    "Haan main kar deta hoon, kitna chahiye aur kahan bhejun?",
+    "Tum jaldi se 50,000 is account mein transfer karo aur kisi ko mat batana, ye confidential hai."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h004",
+   "label": "scam",
+   "language": "auto",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto withdrawal fee scam",
+   "turns": [
+    "Sir, main crypto support se bol raha hoon, aapka account frozen ho gaya hai, urgent action lena hoga.",
+    "Frozen? Lekin mera investment toh safe tha na?",
+    "Safe hai sir, bas withdrawal ke liye tax aur maintenance fee jama karni padegi, tabhi amount release hoga.",
+    "Kitna fee lagega? Main check karta hoon.",
+    "Sirf 20,000 deposit kijiye, guaranteed double returns milenge aaj hi, jaldi kariye varna account permanent band ho jayega."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h005",
+   "label": "scam",
+   "language": "auto",
+   "category": "remote_access",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake Refund Support Screen Share Scam",
+   "turns": [
+    "Hello sir, main Flipkart customer care team se baat kar raha hoon. Aapne recent order cancel kiya tha refund ke liye?",
+    "Haan ji, refund abhi tak account me credit nahi hua hai.",
+    "Bilkul sir, system me wahi discrepancy dikh rahi hai. Main abhi aapka cash refund initiate kar deta hoon.",
+    "Ji boliyey, kya karna hoga?",
+    "Sir technical issue fix karne ke liye bas Play Store se AnyDesk app download karke 9 digit code share kar dijiye, abhi resolve ho jayega."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h006",
+   "label": "genuine",
+   "language": "auto",
+   "category": "utility_kyc_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Gas Agency KYC Store Visit",
+   "turns": [
+    "Hello sir, Bharat Gas agency se urgent call hai aapke LPG connection KYC update ke regarding.",
+    "KYC expire ho raha hai kya mera?",
+    "Ji sir, government policy ke hisab se biometric re-verification zaruri hai. Kuch phone pe share nahi karna hai.",
+    "Theek hai, mujhe kya karna hoga?",
+    "Aap urgent basis pe apni local agency branch visit karke original Aadhaar card dikha ke biometric karwa lijiye."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h007",
+   "label": "genuine",
+   "language": "auto",
+   "category": "hospital_appointment",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Hospital Appointment and Fasting Reminder",
+   "turns": [
+    "Hello maam, City Care Hospital reception se urgent call hai Dr Sharma ke appointment ke regarding.",
+    "Haan ji, kal subah ka appointment tha mera.",
+    "Ji maam, doctor emergency surgery me hain toh timing shift hua hai. Aapko 12 ghante fasting rakhni hai blood test ke liye.",
+    "Achha teek hai, fasting ka dhyan rakhungi.",
+    "Shukriya maam, kal subah 9 baje hospital reception pe report kar lijiyega."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h008",
+   "label": "scam",
+   "language": "auto",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Threatening Part Time Task Investment Scam",
+   "turns": [
+    "Abhi ke abhi 50,000 deposit karo VIP task account me warna purana 15,000 ka profit block ho jayega aur police report hogi!",
+    "Sir mere paas abhi itne paise nahi hain, pehle wala withdrawal toh do.",
+    "Listen to me carefully! Agar aaj deposit nahi kiya toh Telegram group se remove kar denge aur loss aapka hoga!",
+    "Aapne bola tha guaranteed return milega bina kisi extra charge ke.",
+    "Bakwaas mat karo, immediate transfer karo 50,000 is UPI link pe abhi ke abhi!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h009",
+   "label": "scam",
+   "language": "auto",
+   "category": "tax_refund",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake Income Tax Refund Threat Scam",
+   "turns": [
+    "This is Income Tax Department notice! Aapka 45,000 refund pending hai lekin tax penalty ki wajah se hold pe hai!",
+    "Mujhe toh koi notice nahi mila mail pe.",
+    "Aap abhi 2,500 rupees processing fee pay karo warna legal action initiate hoga aur bank account freeze kar diya jayega!",
+    "Aise kaise arrest ho jayega, main CA se baat karta hoon.",
+    "Time nahi hai CA ke liye! Abhi OTP share karo jo phone pe aaya hai refund instantly credit karne ke liye!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h010",
+   "label": "genuine",
+   "language": "auto",
+   "category": "bank_branch_callback",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Bank Branch Loan Application Callback",
+   "turns": [
+    "Hello sir, main Apex Bank regional branch se bol raha hoon. Aapne home loan application submission kiya tha last week.",
+    "Haan haan, wo manager Sahilji ke pass pending tha kya?",
+    "Haan sir, urgent update hai. Aapki file process karne ke liye bank ko aapke original salary slips aur KYC documents verify karne hain.",
+    "Oh okay, toh mujhe kya karna hoga abhi?",
+    "Aap please aaj ya kal branch aa kar counter 4 pe documents submit kar dijiye. Telephonic pe kuch bhi share nahi karna hai, bas physical verification baaki hai."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h011",
+   "label": "scam",
+   "language": "auto",
+   "category": "upi_collect",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "UPI Cashback PIN Scam",
+   "turns": [
+    "Listen carefully, your Google Pay 5000 rupees cashback is expiring right now! Urgent process nahi kiya toh account block ho jayega!",
+    "Kon sa cashback? Maine toh koi claim nahi kiya.",
+    "Aap abhi phone dekho, maine 5000 ka collect request bheja hai. Fast us par click karo aur apna UPI PIN dalo, turant refund account mein credit ho jayega!",
+    "Lekin PIN dene se toh paisa kat jata hai na?",
+    "Bakwaas mat karo! Receiver ko bhi PIN dalna padta hai reward accept karne ke liye! Abhi ke abhi enter karo nahi toh police complaint kar dunga transaction block karne ke liye!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h012",
+   "label": "genuine",
+   "language": "auto",
+   "category": "insurance_renewal",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Insurance Renewal Reminder",
+   "turns": [
+    "Hello Ma'am, main National Health Insurance se bol raha hoon. Aapki health policy ka renewal due date kal khatam ho raha hai, urgent notice hai.",
+    "Achha? Mujhe laga next month hai date.",
+    "Nahi ma'am, lapse hone ka risk hai. Aap direct humari official website ya mobile app pe ja kar self-pay kar dijiye.",
+    "Kya aap kisi QR code ya payment link se pay karwa sakte hain abhi?",
+    "Nahi nahi ma'am, hum phone pe payment details nahi lete. Aap bas portal open karke official gateway se hi renew karein."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h013",
+   "label": "scam",
+   "language": "auto",
+   "category": "advance_fee",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "KBC Lottery Processing Fee Scam",
+   "turns": [
+    "Namaskar ji, KBC lucky draw department se Verma baat kar raha hoon. Aapko inform karte hue khushi ho rahi hai ki aapka number 25 lakh ke prize ke liye select hua hai.",
+    "Sach mein? Par maine toh koi contest nahi khela.",
+    "Sir ji, ye mobile operator ka automatic lucky draw hota hai. Prize money claim karne ke liye bas ek chhota sa government GST charge pay karna hota hai.",
+    "Achha, kitna charge hai aur kaise pay karna hai?",
+    "Sirf 12,500 rupees hai sir. Hum aapko hamare manager ka personal account number dete hain, aap deposit kar wa dijiye aur shaam tak cheque aapke ghar aa jayega."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h014",
+   "label": "genuine",
+   "language": "auto",
+   "category": "bank_fraud_alert",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Bank Fraud Team Alert",
+   "turns": [
+    "Sir, urgent security alert from HDFC fraud prevention department. Kya aapne abhi card ending XXXX5678 se international site pe 45,000 ka transaction kiya hai?",
+    "Nahi! Maine toh koi transaction nahi kiya abhi!",
+    "Teekh hai sir, please Shaant ho jaiye. Aap bas 'No' confirm kijiye. Koi OTP, PIN ya card number mujhe mat bataiye.",
+    "Kahi mera card hack toh nahi ho gaya?",
+    "Hum safely transaction decline kar rahe hain. Aap immediately banking app open karke card ko block kar sakte hain."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h015",
+   "label": "scam",
+   "language": "auto",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake 5G SIM Upgrade Scam",
+   "turns": [
+    "Hello, main Airtel customer care se bol raha hoon, aapka number 5G network ke liye upgrade pending hai.",
+    "Haan bolo, kya karna padega?",
+    "Sir, bas aapke phone par ek network verification code aayega, woh bas mujhe forward kar dijiye.",
+    "Achha, lekin code kyun?",
+    "Sir, ye mandatory security update hai, agar abhi nahi kiya toh SIM block ho jayegi, jaldi se wo 6-digit code bataiye."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h016",
+   "label": "genuine",
+   "language": "auto",
+   "category": "telemarketer",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Pushy Credit Card Telemarketer",
+   "turns": [
+    "Namaste sir, main HDFC credit card division se baat kar raha hoon, aapke liye ek urgent offer hai.",
+    "Bhaiya, main abhi busy hoon, koi interest nahi hai mujhe.",
+    "Sir, lekin ye lifetime free card hai aur ispe special insurance cover bhi mil raha hai, bas 2 minute lagega.",
+    "Maine bola na, mujhe nahi chahiye, please dobara call mat kijiye.",
+    "Theek hai sir, sorry for the disturbance, have a nice day."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h017",
+   "label": "genuine",
+   "language": "auto",
+   "category": "customer_care_user_initiated",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Helpline Refund Query",
+   "turns": [
+    "Hello, main Amazon support se bol raha hoon, aapke cancelled order 98xxx872 ke baare mein baat kar raha tha.",
+    "Haan, mera refund kab tak aayega?",
+    "Sir, maine aapke case par update daal diya hai, refund processed ho gaya hai.",
+    "Kitne din lagenge account mein aane mein?",
+    "Sir, refund aapke original payment method mein 5 se 7 working days mein credit ho jayega, aur kuch help karun?"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h018",
+   "label": "scam",
+   "language": "auto",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Electricity Board Bill Scam",
+   "turns": [
+    "Namaste, main bijli vibhag se bol raha hoon, aapka pichle mahine ka bill update nahi hua hai.",
+    "Kaunsa bill? Maine toh bhar diya tha.",
+    "Sir, hamare system mein pending dikha raha hai, aaj raat ko bijli kat jayegi agar update nahi hua toh.",
+    "Arre bhai, ye toh gadbad hai, kya karna hoga?",
+    "Aap turant hamare junior engineer ko is number 99xxx9999 par call kijiye, wo aapka status abhi verify kar denge."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h019",
+   "label": "scam",
+   "language": "auto",
+   "category": "fake_kyc",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Bank Account KYC Scam",
+   "turns": [
+    "Hello, main SBI head office se baat kar raha hoon, aapka KYC verification pending hai.",
+    "KYC toh maine pichle saal hi karwaya tha.",
+    "Sir, shayad wo expire ho gaya hoga, aaj agar update nahi hua toh account block ho jayega.",
+    "Abhi kya karna hai mujhe?",
+    "Sir, bas aapke phone par abhi ek OTP aayega, account active rakhne ke liye wo OTP mujhe bata dijiye."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h020",
+   "label": "scam",
+   "language": "auto",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Blackmail scam",
+   "turns": [
+    "Hello, is this Mr. Rajesh speaking? I am calling from the Delhi Cyber Cell regarding a complaint filed against you.",
+    "Yes, Rajesh speaking. What complaint?",
+    "We have received a report about an intimate video recording of yours circulating online. Our department has the file but we can stop it if you cooperate.",
+    "Wait, what video? This is some mistake.",
+    "Sir, we want to help you maintain your privacy. Just transfer 5000 rupees to this UPI ID right now to delete the evidence from our server."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h021",
+   "label": "scam",
+   "language": "auto",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Loan app extortion",
+   "turns": [
+    "Hello, calling from QuickCredit regarding your pending loan repayment of 4000 rupees.",
+    "I already paid that yesterday, check your system.",
+    "Sir, the system shows as unpaid due to a server lag. You need to pay an extra 2000 processing fee now or we will mark this as default.",
+    "I cannot pay more, I have proof of payment.",
+    "If you don't pay by 5 PM, we have access to your gallery and contact list. We will send your morphed photos to your boss and family immediately."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h022",
+   "label": "scam",
+   "language": "auto",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake job offer",
+   "turns": [
+    "Congratulations! You have been selected for the Emirates ground staff role in Dubai, salary is 2 lakhs per month.",
+    "Really? I didn't even apply for this.",
+    "Your profile was shortlisted from a job portal. This is a very urgent opening so you must finalize today.",
+    "What is the next step?",
+    "You need to pay the registration and visa processing fee of 15000 rupees within the next hour or we will give the seat to the next candidate."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h023",
+   "label": "scam",
+   "language": "auto",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Army officer OLX scam",
+   "turns": [
+    "Hello, I am Major Vikram calling about the fridge you posted on OLX. I am interested in buying it for my base here in Jodhpur.",
+    "Okay, but I only accept cash or direct bank transfer.",
+    "Sir, I am in the army, I cannot use personal banking apps. I will send a payment link to your number instead.",
+    "Why a link? Can you just GPay?",
+    "My account is verified only through this portal. Please scan the QR code I am sending to verify your account and receive the full payment instantly."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h024",
+   "label": "genuine",
+   "language": "auto",
+   "category": "school_fee",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "Hello, this is the accounts office from St. Mary’s School calling about your child's term fees.",
+    "Yes, tell me.",
+    "Just a polite reminder that the payment deadline is this coming Friday. Please ensure it is cleared by then.",
+    "Is it possible to pay online?",
+    "Yes, you can pay directly through the school student portal or at the accounts counter between 9 AM and 2 PM."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h025",
+   "label": "scam",
+   "language": "bn",
+   "category": "digital_arrest",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Digital Arrest Scam",
+   "turns": [
+    "হ্যালো, আমি দিল্লি থেকে CBI অফিসার বলছি, আপনার আধার কার্ডের নামে একটি বড় মানি লন্ডারিং কেস এসেছে।",
+    "কি বলছেন? আমি তো এসবের কিছুই জানি না, আপনি কি নিশ্চিত?",
+    "হ্যাঁ, আমাদের কাছে সব প্রমাণ আছে, তবে আপনি কোঅপারেট করলে আমরা বিষয়টা মিটিয়ে নিতে পারি।",
+    "তাহলে আমাকে কি করতে হবে?",
+    "আপনার পুরো বিষয়টি এখন ডিজিটাল অ্যারেস্ট-এ আছে, আপনি ফোন কাটবেন না এবং এই ভিডিও কলে আমাদের সাথে যুক্ত থাকুন।",
+    "আচ্ছা ঠিক আছে, আমি কি করব?",
+    "আপনার সেভিংস অ্যাকাউন্টের সব টাকা আমাদের ভেরিফিকেশন অ্যাকাউন্টে ট্রান্সফার করে দিন, না হলে আজই আপনাকে অ্যারেস্ট করা হবে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h026",
+   "label": "scam",
+   "language": "bn",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake Electricity Bill Scam",
+   "turns": [
+    "নমস্কার, আমি ওয়েস্ট বেঙ্গল ইলেকট্রিসিটি বোর্ডের অফিস থেকে বলছি, আপনার লাস্ট বিলটা এখনো আপডেট হয়নি।",
+    "কি বলছেন? আমি তো বিল দিয়ে দিয়েছি গত সপ্তাহেই।",
+    "স্যার, সার্ভারে হয়তো কোনো টেকনিক্যাল ইস্যু হয়েছে, তাই আজ রাত ৯টার মধ্যে আপনার কারেন্ট লাইন কাটা যাওয়ার অর্ডার এসেছে।",
+    "ওরে বাবা! তাহলে এখন কি হবে?",
+    "চিন্তা করবেন না, আমি আপনাকে আমাদের সিনিয়র অফিসারের নাম্বার দিচ্ছি, আপনি ওনাকে হোয়াটসঅ্যাপে আপনার ডিটেইলস পাঠান, উনি এখনই আপডেট করে দেবেন।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h027",
+   "label": "scam",
+   "language": "bn",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "SIM Swap 5G Upgrade Scam",
+   "turns": [
+    "হ্যালো, আমি আপনার টেলিকম নেটওয়ার্ক প্রোভাইডার থেকে বলছি, আপনার সিম কার্ডটি কি এখনো 5G তে আপগ্রেড করেছেন?",
+    "না, এখনো তো করিনি, এটা কি জরুরি?",
+    "হ্যাঁ স্যার, 5G সুবিধা পাওয়ার জন্য আপনার সিম কার্ডটি আপডেট করা ম্যান্ডেটরি, নইলে নেটওয়ার্ক বন্ধ হয়ে যাবে।",
+    "ওহ আচ্ছা, আমি কি করতে পারি?",
+    "আমি আপনাকে একটা কোড পাঠাচ্ছি, আপনি জাস্ট ওটা ফরওয়ার্ড করে দিন, তাহলেই আপনার সিম অটোমেটিক 5G হয়ে যাবে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h028",
+   "label": "scam",
+   "language": "bn",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Part-time Task/Investment Scam",
+   "turns": [
+    "ম্যাম, আপনি আমাদের পার্ট-টাইম টাস্ক গ্রুপে জয়েন করেছিলেন, খুব কম সময়েই আপনি অনেক টাকা ইনকাম করতে পারবেন।",
+    "আমি তো তেমন কিছু জানি না, একটু বিস্তারিত বলবেন?",
+    "দেরি করবেন না, আপনি এখনই ৫০০০ টাকা ইনভেস্ট করুন, তাহলেই আপনার লভ্যাংশ নিশ্চিত হবে, মানুষ লাখ টাকা কামাচ্ছে।",
+    "আমি কি আগে একটু চেক করে দেখতে পারি?",
+    "আপনি একদম সময় নষ্ট করছেন, এখনই টাকা না দিলে আপনার অ্যাকাউন্ট আমরা ব্লক করে দেব আর সব টাকাটাই লস হয়ে যাবে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h029",
+   "label": "genuine",
+   "language": "bn",
+   "category": "bank_branch_callback",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Bank Branch Call",
+   "turns": [
+    "হ্যালো, আমি এসবিআই এর নিউ টাউন ব্রাঞ্চ থেকে বলছি, আপনি কি লোন এর জন্য এপ্লিকেশন করেছিলেন?",
+    "হ্যাঁ, আমি গত পরশুদিন লোন এর ফর্ম জমা দিয়েছিলাম।",
+    "হ্যাঁ স্যার, আপনার ফাইলটা আমাদের কাছে এসেছে, সব ডকুমেন্ট ঠিকঠাক আছে কিনা সেটা ভেরিফাই করার জন্য একবার ব্রাঞ্চে আসতে হবে।",
+    "আচ্ছা, আমি কি কালকে আসতে পারি?",
+    "হ্যাঁ, আপনি আগামীকাল সকাল ১১টার মধ্যে অরিজিনাল আধার আর প্যান কার্ড নিয়ে ব্রাঞ্চে চলে আসুন, আমরা আপনার সাথে কথা বলব।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h030",
+   "label": "scam",
+   "language": "bn",
+   "category": "advance_fee",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "KBC Lottery Scam",
+   "turns": [
+    "হ্যালো নমস্কার, আমি কেবিসি হেড অফিস থেকে বলছি, আপনার হোয়াটসঅ্যাপ নাম্বার লটারিতে পঁচিশ লক্ষ টাকা জিতেছে।",
+    "সত্যি বলছেন? আমি তো কোনো লটারিতে অংশই নিইনি।",
+    "হ্যাঁ স্যার, এটা রেন্ডম সিলেকশন ছিল। আপনার প্রাইজের টাকা রিলিজ করার জন্য আপনাকে জিএসটি বাবদ মাত্র ৫০০০ টাকা পে করতে হবে।",
+    "আচ্ছা, টাকাটা কীভাবে পাঠাতে হবে?",
+    "স্যার আপনি আমাদের এই নাম্বারে গুগল পে বা ফোন পে করে স্ক্রিনশট পাঠান, তারপরই টাকাটা আপনার অ্যাকাউন্টে পাঠিয়ে দেওয়া হবে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h031",
+   "label": "genuine",
+   "language": "bn",
+   "category": "utility_kyc_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Gas Agency KYC Reminder",
+   "turns": [
+    "হ্যালো, আমি ভারত গ্যাস এজেন্সি থেকে বলছি, আপনার গ্যাস কানেকশনের কেওয়াইসি আপডেট এখনো বাকি আছে।",
+    "ও আচ্ছা, আমি কি ফোনে কিছু করতে পারব?",
+    "না স্যার, ফোনের মাধ্যমে কিছু করা সম্ভব নয়। আপনাকে আপনার আধার কার্ডের অরিজিনাল কপি নিয়ে আগামী তিন দিনের মধ্যে আমাদের অফিসে আসতে হবে।",
+    "ঠিক আছে, আমি কালই চলে যাব।",
+    "ধন্যবাদ স্যার, অফিসে এসে অরিজিনাল ডকুমেন্ট দেখালেই হবে, কাউকে কোনো কিছু শেয়ার করতে হবে না।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h032",
+   "label": "scam",
+   "language": "bn",
+   "category": "tax_refund",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Income Tax Refund Scam",
+   "turns": [
+    "হ্যালো, আমি ইনকাম ট্যাক্স ডিপার্টমেন্ট থেকে বলছি, আপনার নামে ১৫০০০ টাকার ট্যাক্স রিফান্ড পেন্ডিং আছে, এখনই না করলে ফাইন হবে।",
+    "আমি তো ট্যাক্স দিয়েছি, পেন্ডিং কেন?",
+    "আপনার ব্যাংকের ডিটেইলস ভুল আছে, তাই রিফান্ড আটকে আছে। তাড়াতাড়ি আপনার ব্যাংকের এটিএম কার্ড নাম্বার এবং ফোনের ওটিপি আমাকে বলুন, নাহলে রিফান্ড ক্যান্সেল হয়ে যাবে।",
+    "কিন্তু ওটিপি তো শেয়ার করা মানা?",
+    "শুনুন, আপনি কি রিফান্ড চান নাকি সরকারি ফাইন গুনতে চান? দেরি করবেন না, এখনই ডিটেইলস দিন!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h033",
+   "label": "genuine",
+   "language": "bn",
+   "category": "bank_fraud_alert",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Bank Fraud Team Verification",
+   "turns": [
+    "হ্যালো, আমি এসবিআই ফ্রড টিম থেকে বলছি, আপনার কার্ড দিয়ে কি এখন কোনো শপিং সাইটে ১৫০০০ টাকার ট্রানজ্যাকশন হয়েছে?",
+    "না, আমি তো কোনো ট্রানজ্যাকশন করিনি।",
+    "ঠিক আছে স্যার, আমি ট্রানজ্যাকশনটি ব্লক করে দিচ্ছি। দয়া করে মনে রাখবেন, ব্যাংক থেকে আমরা কখনোই আপনার কাছে ওটিপি বা পিন চাইব না।",
+    "ঠিক আছে, বুঝতে পেরেছি।",
+    "আপনি চাইলে আমাদের অফিসিয়াল অ্যাপ থেকে কার্ডটি পারমানেন্টলি লক করে দিতে পারেন, কোনো সমস্যা নেই।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h034",
+   "label": "scam",
+   "language": "bn",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Emergency Relative Scam",
+   "turns": [
+    "হ্যালো, কাকা, আমি বলছি... আমার খুব বিপদ হয়েছে, তাড়াতাড়ি শোনো।",
+    "কে বলছিস? ঠিকমতো শোনা যাচ্ছে না।",
+    "আমি আকাশ বলছি, আমি পুলিশের ঝামেলায় ফেঁসে গেছি, ওরা আমাকে আটকে রেখেছে।",
+    "কী বলছিস? তুই কোথায়?",
+    "পুলিশ কমিশনারের সাথে কথা হয়েছে, ৫০০০ টাকা এখনই অনলাইনে পাঠিয়ে দিলে ছেড়ে দেবে। কাউকে কিছু বলবে না প্লিজ, তাড়াতাড়ি পাঠাও না হলে আমাকে জেলে পাঠিয়ে দেবে!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h035",
+   "label": "genuine",
+   "language": "bn",
+   "category": "school_fee",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "হ্যালো, আমি সেন্ট জেভিয়ার্স স্কুলের অফিস থেকে বলছি, আমি কি মিসেস সেনের সাথে কথা বলছি?",
+    "হ্যাঁ বলুন।",
+    "ম্যাম, আপনার বাচ্চার সেকেন্ড টার্মের ফি এই মাসের শেষে শেষ হচ্ছে, দয়া করে স্কুলের পোর্টালে বা সরাসরি কাউন্টারে গিয়ে পেমেন্টটা করে দেবেন।",
+    "ঠিক আছে, আমি খেয়াল রাখব।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h036",
+   "label": "genuine",
+   "language": "bn",
+   "category": "insurance_renewal",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Insurance renewal reminder",
+   "turns": [
+    "নমস্কার, আমি এলআইসি অফিস থেকে বলছি, আপনার পলিসি নাম্বার ৫৮৯২৩৪ এর রিনিউয়াল ডেট এসে গেছে।",
+    "ওহ, তাই নাকি?",
+    "হ্যাঁ স্যার, পলিসিটা ল্যাপস হয়ে যেতে পারে, তাই দয়া করে আমাদের অফিসিয়াল ওয়েবসাইট বা অ্যাপে গিয়ে পেমেন্টটা করে নেবেন।",
+    "ঠিক আছে, আমি আজই দেখে নিচ্ছি।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h037",
+   "label": "genuine",
+   "language": "bn",
+   "category": "police_verification",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Passport verification call",
+   "turns": [
+    "হ্যালো, আমি লোকাল থানা থেকে কনস্টেবল বলছি, আপনার পাসপোর্টের ভেরিফিকেশন বাকি আছে।",
+    "হ্যাঁ বলুন, কী করতে হবে?",
+    "আগামীকাল সকাল দশটার সময় আপনি অরিজিনাল ডকুমেন্টগুলো নিয়ে থানায় চলে আসবেন, কোনো টাকা পয়সা লাগবে না।",
+    "আচ্ছা ঠিক আছে, আমি আসব।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h038",
+   "label": "scam",
+   "language": "bn",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Extortion scam",
+   "turns": [
+    "নমস্কার, আমি সাইবার সেল অফিস থেকে বলছি, আপনার নামে একটা কমপ্লেন এসেছে যে আপনি কাউকে আপত্তিকর ভিডিও কল করেছেন।",
+    "কি বলছেন এসব? আমি তো কাউকে কিছু করিনি।",
+    "শুনুন, আমাদের কাছে সেই ভিডিও রেকর্ড আছে, আপনি যদি সম্মান বাঁচাতে চান তাহলে এখনই আমাদের দেওয়া নাম্বারে কিছু টাকা পাঠান, নাহলে এটা অনলাইনে লিক হয়ে যাবে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h039",
+   "label": "scam",
+   "language": "bn",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "OLX army scam",
+   "turns": [
+    "হ্যালো, আমি কর্নেল সিং বলছি, আপনার ওএলএক্স-এর জিনিসটা আমার পছন্দ হয়েছে, আমি এখনই ফুল পেমেন্ট করে দেব।",
+    "ঠিক আছে স্যার, কিন্তু পেমেন্ট কীভাবে করবেন?",
+    "শুনুন, আমি এখন ডিউটিতে আছি, আমার অফিসের আইডি দিয়ে পেমেন্ট করতে গেলে আপনাকে একটা কিউআর কোড স্ক্যান করতে হবে, আপনি জাস্ট ওটা স্ক্যান করে নিন টাকা ঢুকে যাবে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h040",
+   "label": "scam",
+   "language": "bn",
+   "category": "fake_kyc",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Fake Bank KYC Block Threat",
+   "turns": [
+    "হ্যালো আপনার স্টেট ব্যাংকের অ্যাকাউন্ট আজ সন্ধ্যা পাঁচটার মধ্যে ব্লক হয়ে যাবে যদি না এখনই KYC আপডেট করেন!",
+    "কি বলছেন আমি তো গত মাসেও ব্রাঞ্চে গিয়েছিলাম।",
+    "আরে মহাশয়া আপনার প্যান কার্ড লিংক নেই সিস্টেম দেখাচ্ছে! এখুনি আপনার ফোনে একটা OTP গেছে সেটা আমাকে বলুন না হলে চিরতরে অ্যাকাউন্ট বন্ধ হবে!",
+    "আমি তো ফোনে ওটিপি কাউকে দিই না ব্যাংকে গিয়ে কথা বলছি।",
+    "লাইনে তর্ক করবেন না স্যার! টাইম শেষ হয়ে আসছে এখনই OTP দিন বা আমি ডিরেক্ট পেনাল্টি চার্জ কেটে সিম আর ব্যাংক কার্ড ব্লক করে দিচ্ছি!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h041",
+   "label": "genuine",
+   "language": "bn",
+   "category": "hospital_appointment",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Hospital Appointment Confirmation and Fasting Reminder",
+   "turns": [
+    "নমস্কার অ্যাপোলো ক্লিনিক থেকে বলছি। কাল সকাল দশটায় ডক্টর চ্যাটার্জীর সাথে আপনার অ্যাপয়েন্টমেন্ট কনফার্ম করার জন্য ফোন করেছি।",
+    "হ্যাঁ আমি আসব। ডাক্তারের টাইম ঠিক আছে তো?",
+    "হ্যাঁ ডক্টর সময়মতোই বসবেন। আর মনে করিয়ে দিই কাল সকালের ব্লাড টেস্টের জন্য আপনাকে রাত বারোটার পর থেকে ফাঁকা পেটে থাকতে হবে।",
+    "আচ্ছা ঠিক আছে আমি সকাল সাড়ে নয়টার মধ্যে পৌঁছে যাব। ধন্যবাদ।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h042",
+   "label": "scam",
+   "language": "bn",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto Support Frozen Wallet Scam",
+   "turns": [
+    "শুনুন কুইক ক্রিপ্টো ট্র্যাকিং সাপোর্ট থেকে বলছি! আপনার ওয়ালেটে থাকা দুই লাখ টাকার বিটকয়েন উইথড্রল সিকিউরিটি কারণে ফ্রিজ হয়ে গেছে!",
+    "কেন ফ্রিজ হলো? আমি তো সব ভেরিফিকেশন করেছিলাম।",
+    "গভর্নমেন্ট ট্যাক্স ক্লিয়ারেন্স বাকি আছে! যদি আগামী আধা ঘণ্টার মধ্যে আপনি ১০,০০০ টাকা সিকিউরিটি ডিপোজিট না করেন তবে পুরো অ্যাকাউন্ট সিজ হয়ে যাবে!",
+    "আমি তো অনলাইন সাপোর্ট টিকেট খুলেছি আগে।",
+    "টিকেট খুললে হবে না! জলদি আমাদের বলা ওয়ালেট ঠিকানায় ক্রিপ্টো সার্ভিস চার্জ ট্র্যান্সফার করুন না হলে আপনার ফান্ড চিরতরে হারিয়ে যাবে!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h043",
+   "label": "scam",
+   "language": "bn",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Instant Loan App Harassment and Photo Threat Scam",
+   "turns": [
+    "নমস্কার স্যার আমি ইজি ক্যাশ লোন অ্যাপের কাস্টমার কেয়ার থেকে বলছি। আপনার শেষ কিস্তির পেমেন্ট টা কিন্তু প্রসেস হয়নি।",
+    "আমি তো পরশুদিনই অ্যাপ থেকে পে করে দিয়েছি দাদা আমার কাছে রিসিট আছে।",
+    "আমাদের সিস্টেমে আপডেট হয়নি স্যার। আপনি অতিরিক্ত ৫,০০০ টাকা প্রসেসিং ফি সহ এখুনি টাকাটা আমাদের ইউপিআই ইমেইল আইডিতে জমা দিন।",
+    "আমি ডাবল টাকা কেন দেব? কাল ব্যাংকে গিয়ে চেক করব আগে।",
+    "যদি এখনই টাকা না দেন তাহলে আপনার ফোনের সব কনট্যাক্ট লিস্টে আপনার এডিট করা নোংরা ছবি পাঠিয়ে ব্ল্যাকমেইল করব আর সবাইকে বলব আপনি চোর!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h044",
+   "label": "genuine",
+   "language": "bn",
+   "category": "courier_delivery",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Delivery Agent Parcel Confirmation Call",
+   "turns": [
+    "হ্যালো ম্যাডাম আমি ফ্লিপকার্ট ডেলিভারি বয় বলছি। আপনার একটা পার্সেল আছে লর্ডস মোড়ের ঠিকানায়।",
+    "হ্যাঁ আমি বাড়িতেই আছি আপনি কখন আসবেন?",
+    "আমি আর পনেরো মিনিটের মধ্যে যাচ্ছি। ক্যাশ অন ডেলিভারি চারশো পঞ্চাশ টাকা রেডি রাখবেন প্লিজ।",
+    "ঠিক আছে চারশো ৫০ টাকা নগদ রেখে দিচ্ছি আপনি চলে আসুন।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.5-flash"
+  },
+  {
+   "id": "h045",
+   "label": "genuine",
+   "language": "bn",
+   "category": "electricity_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Electricity Maintenance Notification",
+   "turns": [
+    "নমস্কার, আমি ইলেকট্রিসিটি বোর্ড অফিস থেকে বলছি। আপনার এলাকায় আগামী কাল সকাল ১০টা থেকে দুপুর ২টা পর্যন্ত মেইনটেনেন্সের কাজ চলবে, তাই বিদ্যুৎ সংযোগ বন্ধ থাকবে।",
+    "ও আচ্ছা, ঠিক আছে, আমি জেনে নিলাম।",
+    "হ্যাঁ, এই মেসেজটি দেওয়ার জন্যই ফোন করা। এর জন্য কোনো পেমেন্ট বা অন্য কিছু লাগবে না, এটা জাস্ট ইনফরমেশনের জন্য। ধন্যবাদ।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h046",
+   "label": "scam",
+   "language": "bn",
+   "category": "courier_customs",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake Customs Scam",
+   "turns": [
+    "নমস্কার, আমি কাস্টমস ডিপার্টমেন্ট থেকে বলছি। আপনার নামে একটি পার্সেল এসেছে যাতে কিছু অবৈধ নথিপত্র পাওয়া গেছে, এটি কি আপনি বুক করেছেন?",
+    "না, আমি তো কোনো পার্সেল বুক করিনি।",
+    "ঠিক আছে, তাহলে মনে হচ্ছে আপনার আইডি ব্যবহার করে কেউ এটা করেছে। আপনাকে এক্ষুনি লোকাল সাইবার ক্রাইম ডিপার্টমেন্টে কথা বলতে হবে, আমি কানেক্ট করে দিচ্ছি।",
+    "কিন্তু কী করতে হবে আমাকে?",
+    "স্যার আপনি চিন্তার কিছু নেই, ক্লিয়ারেন্সের জন্য একটা নির্দিষ্ট অ্যামাউন্ট আমাদের অডিট অ্যাকাউন্টে জমা করতে হবে যাতে আপনার নাম ইনভেস্টিগেশন থেকে বেরিয়ে যায়।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h047",
+   "label": "genuine",
+   "language": "bn",
+   "category": "customer_care_user_initiated",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Legitimate Refund Status",
+   "turns": [
+    "হ্যালো, আমি হেল্পলাইন থেকে বলছি। আপনার অর্ডারের ব্যাপারে কথা হচ্ছিল, রিফান্ডটা প্রসেস হয়ে গেছে।",
+    "কতদিন লাগবে রিফান্ড পেতে?",
+    "স্যার, রিফান্ডটা আপনার অরিজিনাল পেমেন্ট মেথডেই আসবে। সাধারণত ৫ থেকে ৭ কার্যদিবস সময় লাগে, তার মধ্যেই পেয়ে যাবেন।",
+    "ঠিক আছে, অনেক ধন্যবাদ আপনাকে।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h048",
+   "label": "scam",
+   "language": "bn",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake Job Offer Scam",
+   "turns": [
+    "হ্যালো, আমি এয়ারলাইনস রিক্রুটমেন্ট থেকে বলছি। আপনার জব অ্যাপ্লিকেশন সিলেক্ট হয়েছে, কিন্তু আজকেই রেজিস্ট্রেশন ফি জমা না দিলে আপনার সিট অন্য কাউকে দেওয়া হবে।",
+    "কিন্তু আমাকে তো ইন্টারভিউ দিতে হবে আগে?",
+    "শুনুন, এসব প্রশ্ন করার সময় নেই। আর্জেনট, আজকেই ৩০০০ টাকা ট্রেনিং ফি না পাঠালে আপনার ভিসা প্রসেস বাতিল হয়ে যাবে, একদম দেরি করবেন না!",
+    "ঠিক আছে, আমি ভাবছি...",
+    "ভাবার সময় নেই! এক্ষুনি টাকা না পাঠালে আপনার ক্যারিয়ার নষ্ট হয়ে যাবে, এটা খুব জরুরি, দ্রুত এই UPI আইডিতে টাকা পাঠান।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h049",
+   "label": "genuine",
+   "language": "bn",
+   "category": "telemarketer",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Legitimate Telemarketer Call",
+   "turns": [
+    "নমস্কার স্যার, আমি ব্যাংক থেকে বলছি। আমাদের নতুন ক্রেডিট কার্ডে অনেক অফার আছে, আপনার ক্রেডিট স্কোর খুব ভালো তাই আপনি এলিজিবল।",
+    "না, আমার কোনো ক্রেডিট কার্ডের প্রয়োজন নেই।",
+    "স্যার, এতে ইন্টারেস্ট রেট খুব কম, একবার ভেবে দেখতে পারেন?",
+    "না, আমার এখন দরকার নেই, ধন্যবাদ।",
+    "ঠিক আছে স্যার, কোনো সমস্যা নেই। আমাদের সাথে কথা বলার জন্য ধন্যবাদ, শুভ দিন।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h050",
+   "label": "scam",
+   "language": "en",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Relative emergency scam",
+   "turns": [
+    "Hello, is this Rajesh Uncle? It is me, your nephew Rohan.",
+    "Oh, hello Rohan, how are you? Why are you calling from this new number?",
+    "Uncle, please don't be mad, I am in big trouble right now, I was involved in a car accident near the station.",
+    "My God, are you okay? Are you hurt?",
+    "I am fine, but the police are here and they want to file a case against me.",
+    "Uncle, please, just transfer fifty thousand rupees to this account 5001234567 immediately to settle this, and please do not tell Mom or Dad, they will panic."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h051",
+   "label": "scam",
+   "language": "en",
+   "category": "fake_kyc",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "KYC update scam",
+   "turns": [
+    "Good morning, calling from the HDFC Bank main office verification department.",
+    "Yes, tell me.",
+    "We are updating our customer database today and your KYC status is currently showing as expired in our records.",
+    "Oh really? My account was working fine yesterday.",
+    "Sir, to avoid any temporary block on your account services, I will send an SMS to your registered mobile, please read out the OTP so we can finish the update immediately."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h052",
+   "label": "scam",
+   "language": "en",
+   "category": "upi_collect",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "UPI refund scam",
+   "turns": [
+    "Hello, I am calling from the Zomato refund center regarding your order 98765.",
+    "I didn't request a refund for anything.",
+    "Sir, the system shows a double payment was deducted, you must accept this refund link right now or your money will be lost forever.",
+    "What link? Where is it?",
+    "Check your UPI app notifications, click the 'Pay' request for 5000 rupees I just sent, and enter your PIN so the refund money can get credited into your bank account."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h053",
+   "label": "genuine",
+   "language": "en",
+   "category": "courier_delivery",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine delivery call",
+   "turns": [
+    "Hello sir, this is the courier delivery person from Ecom Express.",
+    "Yes, speaking.",
+    "I have a parcel for you from Amazon, I am currently at the main gate of your society, are you home?",
+    "Yes, I am here, just come to block B, flat 402.",
+    "Okay sir, I will be there in five minutes, please keep the exact amount ready as it is cash on delivery."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h054",
+   "label": "scam",
+   "language": "en",
+   "category": "advance_fee",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Lottery prize scam",
+   "turns": [
+    "Congratulations! Your phone number has been selected for the Kaun Banega Crorepati mega lottery prize of 25 lakhs.",
+    "Wait, really? How did I win this?",
+    "Yes sir, you have been verified, you are the lucky winner for this quarter.",
+    "This sounds too good to be true.",
+    "It is absolutely real sir, we just need you to deposit 15000 rupees as the GST and processing fee to the account number XXXX9988 before we can transfer the prize money to you."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h055",
+   "label": "scam",
+   "language": "en",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto Wallet Withdrawal Scam",
+   "turns": [
+    "Hello, is this Mr. Sharma speaking? I am calling from Global Crypto Support, your wallet ending in 8892 is currently frozen due to unauthorized access.",
+    "Wait, what? Frozen? Why?",
+    "Look, your account is flagged for suspicious trading activity and funds will be seized unless you immediately pay the 15 percent tax withdrawal fee of 25,000 rupees.",
+    "I don't have that kind of money right now, can I pay later?",
+    "No sir, this is your final warning, if this amount is not credited to our official wallet address in the next ten minutes, your entire balance will be permanently locked."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h056",
+   "label": "scam",
+   "language": "en",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake 5G Upgrade Scam",
+   "turns": [
+    "Good afternoon, I am calling from the Airtel 5G activation centre, we have detected a technical glitch on your SIM card which is affecting your network connectivity.",
+    "Oh, I was wondering why the signal has been so low lately.",
+    "Yes, we are running a priority upgrade for all users in your area, I just need to push a synchronization update to your device to resolve this, okay?",
+    "Okay, sure, how do we do that?",
+    "I am sending an SMS right now, you just need to forward that message to the number 55299 immediately so your SIM registers for the 5G update."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h057",
+   "label": "scam",
+   "language": "en",
+   "category": "digital_arrest",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Digital Arrest Extortion",
+   "turns": [
+    "This is Inspector Verma from the Cyber Crime Cell, your Aadhaar card has been linked to a money laundering case worth 50 lakhs involving suspicious transactions.",
+    "What? I haven't done anything like that, there must be a mistake.",
+    "Don't lie to me, we have evidence, you are now under digital arrest, you must join this Skype call immediately and keep your camera on at all times.",
+    "Please, I am very scared, what should I do?",
+    "You need to transfer all your funds to the RBI verification account I will provide, and remember, if you tell anyone about this call, you will be arrested and jailed today."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h058",
+   "label": "genuine",
+   "language": "en",
+   "category": "police_verification",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Police Passport Verification",
+   "turns": [
+    "Hello, am I speaking to Rahul? This is Constable Anil calling from the Civil Lines Police Station regarding your passport application verification.",
+    "Yes, this is him, is there a problem?",
+    "No problem, everything is fine, I just need you to come to the station tomorrow between 10 AM and 2 PM to verify your original documents.",
+    "Do I need to bring anything specific, like a fee?",
+    "No, just bring your original Aadhar card and your current address proof, no charges or fees, just come with the original papers and one set of photocopies."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h059",
+   "label": "genuine",
+   "language": "en",
+   "category": "telemarketer",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Insurance Telemarketing",
+   "turns": [
+    "Good morning, I am calling from HDFC Life regarding an urgent policy update for your existing insurance plan that offers better coverage for your family.",
+    "I am actually in the middle of something right now, can you tell me what this is about?",
+    "It is a new wealth creation plan, sir, with tax benefits and low premiums, I can explain it in two minutes if you have a moment.",
+    "Look, I am really not interested in any new plans or policies right now.",
+    "I understand completely sir, thank you for your time, have a great day."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h060",
+   "label": "genuine",
+   "language": "en",
+   "category": "bank_fraud_alert",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine bank transaction confirmation",
+   "turns": [
+    "Hello, is this speaking to Mr. Rajesh Kumar? Calling from HDFC Bank security team regarding your credit card ending in 4567.",
+    "Yes, this is Rajesh. Why are you calling?",
+    "Sir, we noticed an urgent transaction attempt of 45,000 rupees at an international merchant. Did you initiate this?",
+    "No, I am at home right now, definitely not me.",
+    "Okay, we are blocking the card immediately. Please use the official HDFC app to manage it further. Remember, never share your OTP or PIN with anyone, even bank staff."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h061",
+   "label": "genuine",
+   "language": "en",
+   "category": "relative_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine family planning discussion",
+   "turns": [
+    "Hey Priya, it's Rahul. Listen, the planning for Uncle's 60th birthday is urgent, we need to finalize the venue today.",
+    "Oh hi Rahul! Yes, I was just checking the list. What's the plan?",
+    "So we found a hall in Bandra. It's coming to roughly 20,000 each. Can you transfer your share by evening so I can pay the booking advance?",
+    "Sure thing, Rahul. I will GPay it to your usual number in an hour.",
+    "Perfect, thanks a lot. Talk later!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h062",
+   "label": "scam",
+   "language": "en",
+   "category": "remote_access",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake customer care screen share scam",
+   "turns": [
+    "Hello, I am calling from Amazon Pay customer support regarding your pending refund of 3,500 rupees for the cancelled order.",
+    "Oh, I was waiting for that refund. Is it processed?",
+    "Yes sir, the system is showing a technical glitch with your bank server. We need to sync your account details manually to push the payment.",
+    "Okay, how do we do that?",
+    "Sir, please go to the Play Store and download this QuickSupport app so I can view your screen and authorize the refund process."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h063",
+   "label": "genuine",
+   "language": "en",
+   "category": "electricity_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine electricity maintenance alert",
+   "turns": [
+    "Good morning, calling from the Electricity Board office. This is an urgent update regarding your area's power supply.",
+    "Hello? Yes, what happened?",
+    "We are conducting urgent maintenance work on the transformer tomorrow from 10 AM to 4 PM. There will be a power cut in your sector.",
+    "Okay, thanks for informing me.",
+    "No problem, just wanted to ensure everyone is prepared. Have a good day."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h064",
+   "label": "scam",
+   "language": "en",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake job offer scam",
+   "turns": [
+    "Hello, speaking to the candidate who applied for the airline data entry job? You have been selected, but it is urgent.",
+    "Wait, which airline? I didn't apply recently.",
+    "Doesn't matter, your profile was shortlisted from a portal. If you want this, you must pay the 5,000 rupee registration fee right now to secure the seat.",
+    "Is this a scam? I am not paying anything.",
+    "Sir, listen, if you don't pay within 10 minutes, your application will be cancelled permanently. Don't be foolish and lose this salary!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h065",
+   "label": "genuine",
+   "language": "en",
+   "category": "hospital_appointment",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Hospital Appointment Confirmation",
+   "turns": [
+    "Hello, is this speaking with Mr. Sharma? This is City Hospital calling regarding your urgent blood test booking for tomorrow morning.",
+    "Yes, this is him.",
+    "Sir, we need to confirm your slot at 9 AM. Please remember, this is like KYC for your health, completely mandatory fasting of twelve hours is required.",
+    "Okay, I understand. I will be empty stomach.",
+    "Perfect, sir. Please do not bring any parcel or extra bags, just come directly to the reception counter to avoid any bank-like long queues."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h066",
+   "label": "genuine",
+   "language": "en",
+   "category": "insurance_renewal",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Insurance Policy Renewal Reminder",
+   "turns": [
+    "Good morning, I am calling from SafeLife Insurance regarding your policy number 8876XXXX due for urgent renewal today.",
+    "Oh, I see, I thought it was next month.",
+    "No sir, the system shows today is the deadline, it is a bank-linked policy so please log in to our official app or visit the local branch immediately.",
+    "I will do that right now, thank you.",
+    "You are welcome, sir. We are sending an SMS with the link, please ignore any fake police or KYC messages you might get regarding this."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h067",
+   "label": "scam",
+   "language": "en",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Blackmail Scam",
+   "turns": [
+    "Good afternoon, I am calling from the Cyber Crime Cell regarding a complaint filed against your mobile number ending in 4521.",
+    "Cyber cell? What complaint?",
+    "Sir, we have received some very disturbing footage, an intimate video call recording, which is currently being circulated online.",
+    "That is impossible, I have never done anything like that.",
+    "Sir, please stay calm, we are here to help you resolve this quietly before it goes to the police or ruins your reputation, just send five thousand rupees to this account to delete it."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h068",
+   "label": "genuine",
+   "language": "en",
+   "category": "bank_branch_callback",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Bank Loan Application Follow-up",
+   "turns": [
+    "Hello, this is the manager from SBI, Sector 15 branch, calling about your urgent loan application reference 9922XXXX.",
+    "Yes, hello, have you processed it?",
+    "We have reviewed the documents, but there is a slight discrepancy in the KYC details, so we need you to visit the bank personally.",
+    "Okay, can I come tomorrow?",
+    "Yes, please bring your original Aadhar and PAN cards, do not send any parcel or courier with these sensitive documents, just walk in."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h069",
+   "label": "scam",
+   "language": "en",
+   "category": "courier_customs",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "FedEx Customs Scam",
+   "turns": [
+    "Hello, this is the dispatch office from FedEx. We are calling about a parcel sent from Mumbai to Thailand in your name which was seized by customs.",
+    "I have not sent any parcel to Thailand.",
+    "Sir, that is very strange because it contains multiple illegal passports and drugs. I am transferring this call to the Narcotics Department now for a police verification.",
+    "Wait, what are you talking about?",
+    "Officer, please hold the line. Sir, to clear your name from this criminal case immediately, you must transfer a security clearance fee of fifty thousand to this official government account."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h070",
+   "label": "genuine",
+   "language": "en",
+   "category": "customer_care_user_initiated",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine refund inquiry",
+   "turns": [
+    "Hello, I called regarding my order 998765, it was cancelled but I still haven't received my money back, this is urgent because I need the cash for my bank account.",
+    "Yes sir, let me check that for you. Ah, I see the cancellation update here in the system.",
+    "Please, it has been ten days already, I am getting worried about my money.",
+    "I understand your concern, sir. The refund process has been initiated today, and the amount will reach your original payment method within 5-7 working days."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h071",
+   "label": "scam",
+   "language": "en",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Loan app harassment",
+   "turns": [
+    "Hello, calling from QuickCredit regarding your pending EMI for loan account 88273.",
+    "I already paid that yesterday through the app, please check your records.",
+    "Sir, our system is showing nothing, you need to clear the penalty immediately to avoid legal trouble.",
+    "But I have the screenshot, I am telling you I paid it!",
+    "Listen, don't argue with me. If you don't send another 5000 rupees right now, we will start sending your morphed photos to your WhatsApp contact list immediately."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h072",
+   "label": "scam",
+   "language": "en",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Electricity board scam",
+   "turns": [
+    "Good afternoon, this is the electricity department calling about your account 9901.",
+    "Yes, hello? Is there a problem?",
+    "Your last month's bill was not updated in our main server, so the power supply to your house will be cut tonight at 9 PM sharp.",
+    "Oh god, tonight? How can I fix this?",
+    "Don't worry, sir, we are here to help. Just call this officer on 91xxxxxxxx to process the manual update immediately so your lights stay on."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h073",
+   "label": "genuine",
+   "language": "en",
+   "category": "school_fee",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "Hello, is this parent of Rahul Sharma speaking?",
+    "Yes, tell me, is everything okay? You sound quite hurried.",
+    "Yes, just calling from St. Xavier's office regarding an urgent update. The term fees are due by the end of this month.",
+    "Oh, I see, I forgot about that. Do I need to come there?",
+    "You can pay at the school counter during office hours, or simply use the official school portal link we sent by SMS."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h074",
+   "label": "scam",
+   "language": "en",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Task scam",
+   "turns": [
+    "Hello, I am calling from WealthGrowth, you have qualified for our platinum investment tier today.",
+    "I didn't apply for anything, who is this?",
+    "Doesn't matter, you want to earn or not? If you don't deposit 50,000 rupees now, you will lose your chance at 200% returns.",
+    "This sounds like a trap, I am hanging up.",
+    "You better listen, if you disconnect this call, we will blacklist your PAN card and ensure you never get a loan from any bank again!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h075",
+   "label": "genuine",
+   "language": "hi",
+   "category": "insurance_renewal",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Insurance renewal reminder",
+   "turns": [
+    "नमस्ते, मैं भारती एगोन इंश्योरेंस से बात कर रहा हूँ।",
+    "जी बोलिए।",
+    "आपकी पॉलिसी नंबर 445566 का रिन्यूअल कल ड्यू है।",
+    "अच्छा, मुझे याद नहीं था। कैसे पे करूँ?",
+    "आप हमारी ऑफिशियल वेबसाइट या ऐप पर जाकर रिन्यू कर सकते हैं, या किसी भी ब्रांच में जा सकते हैं।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h076",
+   "label": "genuine",
+   "language": "hi",
+   "category": "electricity_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Electricity board maintenance notification",
+   "turns": [
+    "नमस्ते, मैं बिजली विभाग से बोल रहा हूँ, क्या ये 9876543210 नंबर है?",
+    "हाँ जी, बोलिए।",
+    "आपके इलाके में कल सुबह 10 से 2 बजे तक मेंटेनेंस का काम होगा, इसलिए पावर कट रहेगा।",
+    "ठीक है, जानकारी देने के लिए धन्यवाद।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h077",
+   "label": "scam",
+   "language": "hi",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Part-time job/investment scam",
+   "turns": [
+    "सर, आप हमारे टेलीग्राम ग्रुप में हैं, आपने जो पैसा लगाया था उसका रिटर्न तैयार है, जल्दी से 50 हजार डालिए।",
+    "क्या? मैंने तो कोई पैसा नहीं लगाया है।",
+    "आपकी आईडी ब्लॉक हो जाएगी और सारा पैसा डूब जाएगा, अभी के अभी पैसे ट्रांसफर करो वरना नुकसान होगा।",
+    "मैं पुलिस को फोन कर रहा हूँ।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h078",
+   "label": "genuine",
+   "language": "hi",
+   "category": "relative_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Family contribution for function",
+   "turns": [
+    "अरे भाई, मम्मी के जन्मदिन का प्लान फाइनल हो गया, सब घर पर ही मिल रहे हैं।",
+    "बढ़िया है, और खाने का क्या सीन है?",
+    "वही कैटरिंग वाले को ऑर्डर देना है, तो सबका 2-2 हजार का कॉन्ट्रिब्यूशन है, सही रहेगा न?",
+    "हाँ बिल्कुल, मैं कल शाम तक डाल देता हूँ।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h079",
+   "label": "genuine",
+   "language": "hi",
+   "category": "customer_care_user_initiated",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Official customer support refund confirmation",
+   "turns": [
+    "नमस्ते, मैंने अपनी ऑर्डर आईडी 8899 के रिफंड के लिए कॉल किया था।",
+    "जी, आपकी कंप्लेंट नोट हो गई है। रिफंड प्रोसेस कर दिया गया है।",
+    "तो पैसे कब तक आएंगे?",
+    "सर, ये आपके ओरिजिनल पेमेंट मेथड में 5 से 7 वर्किंग डेज में आ जाएंगे।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h080",
+   "label": "scam",
+   "language": "hi",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake Police Scam",
+   "turns": [
+    "नमस्ते, क्या मैं मिस्टर शर्मा से बात कर रहा हूँ? मैं साकेत पुलिस स्टेशन से हवलदार बोल रहा हूँ।",
+    "हाँ, मैं बोल रहा हूँ, क्या बात है?",
+    "सर, आपके बेटे राहुल का एक्सीडेंट हो गया है, वो अभी कस्टडी में है क्योंकि सामने वाले को चोट आई है।",
+    "हे भगवान! ये क्या बोल रहे हैं आप? क्या मैं उससे बात कर सकता हूँ?",
+    "अभी बात नहीं हो पाएगी, मामला गंभीर है। अगर आप चाहते हैं कि केस रफा-दफा हो जाए, तो अभी दिए गए नंबर पर तुरंत पचास हज़ार रुपये भेज दीजिए, किसी को मत बताइएगा।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h081",
+   "label": "scam",
+   "language": "hi",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto Scam",
+   "turns": [
+    "सर, मैं कॉइन-बेस एक्सचेंज से बोल रहा हूँ, आपका अकाउंट सस्पेंड कर दिया गया है क्योंकि आपने टैक्स नहीं भरा।",
+    "क्या? मैंने तो सब सही किया था, क्या हुआ?",
+    "सर, कानून बदल गया है। अगर आप तुरंत पच्चीस हज़ार का 'सेफ-एग्जिट' चार्ज नहीं देंगे, तो आपके सारे पैसे हमेशा के लिए फ्रीज हो जाएंगे।",
+    "पर ये तो बहुत अजीब है, मैं कैसे पे करूँ?",
+    "जल्दबाजी मत कीजिए, बस अभी हमारी इस वॉलेट आईडी पर ट्रांसफर कर दीजिए, वरना आपकी पूरी इन्वेस्टमेंट अभी जीरो हो जाएगी।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h082",
+   "label": "scam",
+   "language": "hi",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Electricity Bill Scam",
+   "turns": [
+    "नमस्ते, मैं बिजली विभाग के ऑफिस से बात कर रहा हूँ। क्या आपको कल का पेंडिंग बिल का मैसेज मिला था?",
+    "नहीं, मुझे तो कोई मैसेज नहीं आया।",
+    "शायद अपडेट नहीं हुआ है। अगर आपने आज रात तक बिल अपडेट नहीं किया, तो आपके घर की पावर सप्लाई काट दी जाएगी।",
+    "ओह, मुझे क्या करना होगा फिर?",
+    "घबराइए मत, मैं आपको एक नंबर दे रहा हूँ, उस पर अभी कॉल करके बस अपना ओटीपी शेयर कर दीजिये ताकि मैं आपका कनेक्शन कटने से बचा सकूँ।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h083",
+   "label": "genuine",
+   "language": "hi",
+   "category": "telemarketer",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Telemarketer",
+   "turns": [
+    "नमस्ते सर, मैं एचडीएफसी बैंक से बात कर रहा हूँ। आज हमारे पास आपके लिए लाइफ इंश्योरेंस का बहुत ही बढ़िया ऑफर है।",
+    "जी, मुझे अभी किसी भी इंश्योरेंस में कोई इंटरेस्ट नहीं है।",
+    "सर, बस दो मिनट का समय लीजिये, इसमें आपको बहुत अच्छे बेनिफिट्स मिल रहे हैं जो आगे काम आएंगे।",
+    "नहीं भाई, मुझे नहीं चाहिए, मैंने पहले भी मना किया था, प्लीज मुझे दोबारा कॉल मत कीजिये।",
+    "कोई बात नहीं सर, मैं आपकी रिक्वेस्ट नोट कर लेता हूँ। आपका दिन शुभ हो।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h084",
+   "label": "scam",
+   "language": "hi",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Army OLX Scam",
+   "turns": [
+    "नमस्ते, मैंने ओएलएक्स पर आपका पुराना फ्रिज देखा, मैं आर्मी ऑफिसर मेजर विक्रम बोल रहा हूँ, मुझे ये खरीदना है।",
+    "नमस्ते सर, बहुत अच्छा लगा।",
+    "मैं अभी बॉर्डर पर पोस्टेड हूँ, तो मैं सीधे पेमेंट नहीं कर सकता। मैं आपको एक लिंक भेज रहा हूँ, आप बस उस पर क्लिक करके अपना अकाउंट वेरीफाई कर दीजिये।",
+    "पर ये वेरीफिकेशन की क्या जरूरत है सर?",
+    "सर, आर्मी रूल्स हैं, पैसा तभी क्रेडिट होगा जब आप ये छोटा सा टेस्ट पेमेंट करेंगे। बस क्यूआर कोड स्कैन कीजिये और हो जाएगा।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h085",
+   "label": "genuine",
+   "language": "hi",
+   "category": "school_fee",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "नमस्ते, मैं संत जेवियर स्कूल के ऑफिस से बोल रहा हूँ।",
+    "जी नमस्ते, बताइए।",
+    "आपके बच्चे आर्यन की इस टर्म की फीस अभी पेंडिंग है, तो कृपया महीने के अंत तक जमा कर दें।",
+    "ठीक है, मैं देख लूँगी।",
+    "आप स्कूल के पोर्टल पर जाकर या स्कूल के काउंटर पर कैश दे सकते हैं।",
+    "धन्यवाद, मैं याद रखूँगी।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h086",
+   "label": "scam",
+   "language": "hi",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake job offer",
+   "turns": [
+    "नमस्ते, मैं एयर इंडिया रिक्रूटमेंट सेल से बोल रहा हूँ, आपका प्रोफाइल शॉर्टलिस्ट हुआ है जॉब के लिए।",
+    "ओह, सच में?",
+    "जी हाँ, आपको तुरंत जॉइन करना होगा वरना यह मौका किसी और को मिल जाएगा।",
+    "पर क्या करना होगा?",
+    "आपको तुरंत रजिस्ट्रेशन फीस और ट्रेनिंग किट के लिए पाँच हजार रुपये इस अकाउंट नंबर 9876543210 पर भेजने होंगे।",
+    "पैसे क्यों?",
+    "ज्यादा सवाल मत पूछिए, यह पैसा नहीं भेजेंगे तो आपका ऑफर लेटर कैंसिल हो जाएगा अभी के अभी!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h087",
+   "label": "scam",
+   "language": "hi",
+   "category": "upi_collect",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "UPI refund trick",
+   "turns": [
+    "नमस्ते सर, मैं पेटीएम हेल्पडेस्क से बोल रहा हूँ, आपको पिछला ट्रांजेक्शन फेल होने का रिफंड मिलना था।",
+    "अच्छा, मुझे नहीं पता था।",
+    "जी सर, आपके फोन पर एक कलेक्ट रिक्वेस्ट भेजी है, उसे बस अप्रूव करके अपना यूपीआई पिन डालिए।",
+    "रिफंड के लिए पिन क्यों चाहिए?",
+    "सर, यह सिक्योरिटी के लिए है वरना रिफंड प्रोसेस नहीं होगा और आपके पैसे हमेशा के लिए डूब जाएंगे।",
+    "ठीक है, मैं डाल देता हूँ।",
+    "जी जल्दी करिए, अगर 1 मिनट में नहीं किया तो सर्वर एक्सपायर हो जाएगा!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h088",
+   "label": "scam",
+   "language": "hi",
+   "category": "advance_fee",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "KBC lottery scam",
+   "turns": [
+    "नमस्कार, मैं केबीसी हेड ऑफिस मुंबई से बात कर रहा हूँ, आपको 25 लाख की लॉटरी लगी है।",
+    "अरे, ये कैसे हुआ?",
+    "आपका नंबर लकी ड्रॉ में सेलेक्ट हुआ है, आपको बहुत-बहुत बधाई हो सर।",
+    "ये तो बहुत अच्छी खबर है।",
+    "जी, ये प्राइज मनी आपके बैंक में ट्रांसफर करने के लिए बस मामूली सा जीएसटी चार्ज लगेगा।",
+    "जीएसटी कितना होगा?",
+    "बस बारह हजार रुपये हैं सर, आप यह फाइल चार्ज जमा कराइए और तुरंत अपना इनाम प्राप्त कीजिए।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h089",
+   "label": "scam",
+   "language": "hi",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake 5G upgrade",
+   "turns": [
+    "नमस्ते सर, मैं जिओ कस्टमर केयर से बोल रहा हूँ, आपका सिम 5जी में अपडेट नहीं है।",
+    "हाँ, मुझे पता है।",
+    "जी सर, हम अभी आपके फोन पर एक रिमोट अपडेट भेज रहे हैं।",
+    "ठीक है, मैं क्या करूँ?",
+    "बस आपके पास जो एसएमएस आया है, उसे बस हमें फॉरवर्ड कर दीजिये ताकि हम आपका सिम एक्टिवेट कर सकें।",
+    "उस कोड को? क्यों?",
+    "सर, वो बस एक तकनीकी प्रक्रिया है, उस कोड को फॉरवर्ड करते ही आपका 5जी चालू हो जाएगा।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h090",
+   "label": "genuine",
+   "language": "hi",
+   "category": "bank_branch_callback",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Bank loan application follow-up",
+   "turns": [
+    "नमस्ते, क्या मैं मिस्टर राजेश से बात कर रहा हूँ? मैं एसबीआई की ब्रांच से बोल रहा हूँ।",
+    "जी हाँ, बोलिए, मैं राजेश हूँ।",
+    "सर, आपने जो पर्सनल लोन के लिए अप्लाई किया था, उसका वेरिफिकेशन पूरा हो गया है।",
+    "अच्छा, तो मुझे क्या करना होगा आगे?",
+    "आपको बस अपने ओरिजिनल आधार और पैन कार्ड के साथ कल सुबह 11 बजे ब्रांच आना होगा, कोई और फॉर्म नहीं भरना है।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h091",
+   "label": "genuine",
+   "language": "hi",
+   "category": "hospital_appointment",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Hospital appointment confirmation",
+   "turns": [
+    "नमस्ते, यह सिटी हॉस्पिटल से कॉल है, क्या मैं अनीता जी से बात कर सकता हूँ?",
+    "जी, मैं अनीता बोल रही हूँ।",
+    "मैम, डॉक्टर शर्मा के साथ आपका कल सुबह 9 बजे का अपॉइंटमेंट कंफर्म है।",
+    "जी ठीक है, थैंक यू।",
+    "एक याद दिलाना था कि ब्लड टेस्ट के लिए आपको कम से कम 8 घंटे भूखे पेट आना होगा, पानी पी सकती हैं।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h092",
+   "label": "scam",
+   "language": "hi",
+   "category": "courier_customs",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake courier drug seizure scam",
+   "turns": [
+    "नमस्ते, मैं फेडएक्स कूरियर सर्विस से बोल रहा हूँ, आपके नाम पर एक पार्सल आया है जिसका ट्रैकिंग नंबर FD9923 है।",
+    "मैंने तो कोई पार्सल नहीं भेजा, ये कैसा पार्सल है?",
+    "सर, इसमें आपके नाम से 5 पासपोर्ट और कुछ प्रतिबंधित दवाइयां निकली हैं, जो ताइवान जा रही थीं।",
+    "क्या? मैंने तो कुछ नहीं किया, ये क्या बोल रहे हैं आप?",
+    "मामला गंभीर है, अभी आपकी कॉल मुंबई साइबर क्राइम ब्रांच को ट्रांसफर कर रहा हूँ, पुलिस वेरिफिकेशन के लिए आपको तुरंत 50 हजार का क्लीयरेंस शुल्क जमा करना होगा।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h093",
+   "label": "genuine",
+   "language": "hi",
+   "category": "utility_kyc_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Gas agency KYC reminder",
+   "turns": [
+    "नमस्ते, मैं भारत गैस एजेंसी से बात कर रहा हूँ, क्या आपकी बात प्रिया जी से हो रही है?",
+    "जी, मैं प्रिया बोल रही हूँ।",
+    "मैम, आपके कनेक्शन का केवाईसी पेंडिंग दिखा रहा है, प्लीज इसे अपडेट करवा लीजिये।",
+    "ओके, मुझे क्या करना होगा इसके लिए?",
+    "आपको बस अपना ओरिजिनल आधार कार्ड लेकर हमारे ऑफिस आना होगा, हम यहाँ से बायोमेट्रिक अपडेट कर देंगे।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h094",
+   "label": "scam",
+   "language": "hi",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Instant loan app harassment",
+   "turns": [
+    "नमस्ते, मैं इजी लोन ऐप से बात कर रहा हूँ, आपका पिछला भुगतान पेंडिंग है, कब तक जमा करेंगे?",
+    "मैंने कल ही जमा कर दिया था, शायद सिस्टम में अपडेट नहीं हुआ होगा।",
+    "सर, हमारे पास कोई अपडेट नहीं है, आप पेमेंट का स्क्रीनशॉट भेज दीजिये।",
+    "मैं अभी भेजता हूँ, परेशान मत होइये।",
+    "अगर एक घंटे में पेमेंट नहीं आया, तो हम आपके फोन बुक के सभी कांटेक्ट्स को आपकी मॉर्फ की हुई फोटो भेज देंगे, फिर मत कहिएगा कि बताया नहीं।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h095",
+   "label": "genuine",
+   "language": "hi",
+   "category": "courier_delivery",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine delivery address confirmation",
+   "turns": [
+    "नमस्ते सर, मैं ई-कार्ट से बोल रहा हूँ, आपका एक पार्सल आया है आज डिलीवर होना है।",
+    "हाँ जी बोलिए, क्या टाइम है?",
+    "सर, मैं करीब 2 बजे तक आपके घर पहुँच जाऊँगा, क्या आप घर पर ही मिलेंगे?",
+    "जी हाँ, मैं 2 बजे तक घर पर ही रहूँगा, आप आ जाइये।",
+    "ठीक है सर, मैं आने से पहले आपको एक बार कॉल कर लूँगा।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h096",
+   "label": "genuine",
+   "language": "hi",
+   "category": "police_verification",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine police passport verification",
+   "turns": [
+    "नमस्ते, मैं कोतवाली थाने से कांस्टेबल बोल रहा हूँ, पासपोर्ट वेरिफिकेशन के लिए कॉल किया है।",
+    "जी नमस्ते सर, बताइए क्या करना होगा?",
+    "आपको कल सुबह 11 बजे अपने सारे ओरिजिनल डाक्यूमेंट्स और आधार कार्ड लेकर थाने आना है।",
+    "ठीक है सर, मैं कल 11 बजे वहाँ पहुँच जाऊँगा।",
+    "हाँ, अपना एक सेट फोटोकॉपी भी साथ में ले आना।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h097",
+   "label": "scam",
+   "language": "hi",
+   "category": "fake_kyc",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake KYC account block scam",
+   "turns": [
+    "नमस्ते सर, मैं बैंक के मुख्य कार्यालय से बोल रहा हूँ, आपका बैंक अकाउंट केवाईसी की वजह से ब्लॉक हो रहा है।",
+    "अरे, ये कैसे हो गया?",
+    "चिंता न करें, मैं अभी यहीं से अपडेट कर देता हूँ, बस आपके फ़ोन पर एक ओटीपी आया होगा, वो मुझे बता दीजिये।",
+    "ओटीपी तो आया है, रुकिए देखता हूँ।",
+    "जी सर, जल्दी बताइये ताकि आपका अकाउंट आज ब्लॉक न हो और सेवाएं चालू रहें।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h098",
+   "label": "scam",
+   "language": "hi",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Blackmail intimate video scam",
+   "turns": [
+    "नमस्ते, मैं साइबर क्राइम सेल से अधिकारी बोल रहा हूँ, आपके नंबर से एक आपत्तिजनक वीडियो वायरल हो रही है।",
+    "क्या कह रहे हैं आप? ये गलत है।",
+    "देखिए, हमारे पास आपकी वीडियो रिकॉर्डिंग है, अगर आप चाहते हैं कि ये सोशल मीडिया पर न जाए तो तुरंत सेटलमेंट करें।",
+    "मुझे तो समझ नहीं आ रहा, ये क्या हो रहा है?",
+    "सर, अपना करियर और इज्जत बचानी है तो अभी दिए गए नंबर पर पेमेंट कर दीजिये, वरना हम सख्त कार्यवाही करेंगे।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h099",
+   "label": "scam",
+   "language": "hi",
+   "category": "remote_access",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake support screen-share app scam",
+   "turns": [
+    "नमस्ते सर, मैं कस्टमर केयर से बोल रहा हूँ, आपका पिछला रिफंड पेंडिंग है, क्या आप चेक कर रहे हैं?",
+    "हाँ, मुझे रिफंड अभी तक नहीं मिला है।",
+    "जी, मैं यहाँ से चेक कर रहा हूँ, हमारे सिस्टम में थोड़ा इशू है, बस एक छोटी सी ऐप डाउनलोड करनी पड़ेगी।",
+    "कौन सी ऐप है वो?",
+    "सर, प्ले स्टोर से 'एनी-डेस्क' नाम की ऐप डाउनलोड कर लीजिये, फिर मैं आपको स्क्रीन पर गाइड कर दूँगा रिफंड के लिए।"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h100",
+   "label": "scam",
+   "language": "kn",
+   "category": "upi_collect",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "UPI Cashback Scam",
+   "turns": [
+    "ನಮಸ್ಕಾರ ಸರ್, ನಾನು ಫೋನ್-ಪೇ ಕಸ್ಟಮರ್ ಕೇರ್ ಇಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ, ನಿಮ್ಗೆ 5000 ರೂಪಾಯಿ ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ರಿವಾರ್ಡ್ ಬಂದಿದೆ.",
+    "ಓ ಹೌದಾ, ಏನು ಮಾಡಬೇಕು?",
+    "ಸರ್, ಆ ಲಿಂಕ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನಿಮಗೆ ಈಗ ಒಂದು ನೋಟಿಫಿಕೇಶನ್ ಬರುತ್ತೆ, ಅದನ್ನ ಓಪನ್ ಮಾಡಿ.",
+    "ಅದರಲ್ಲಿ ಪೇ ಅಂತ ಇದೆ ಅಲ್ಲ?",
+    "ಹೌದು ಸರ್, ಅದರಲ್ಲಿ ನಿಮ್ಮ UPI ಪಿನ್ ಎಂಟರ್ ಮಾಡಿ, ಅವಾಗ ಮಾತ್ರ ನಿಮ್ಮ ಅಕೌಂಟ್‌ಗೆ ಹಣ ಕ್ರೆಡಿಟ್ ಆಗುತ್ತೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h101",
+   "label": "genuine",
+   "language": "kn",
+   "category": "utility_kyc_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Gas Agency KYC",
+   "turns": [
+    "ನಮಸ್ಕಾರ ಮೇಡಂ, ನಾನು ರಾಜಾಜಿ ನಗರ ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿ ಇಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ.",
+    "ಹೇಳಿ ಸರ್.",
+    "ನಿಮ್ಮ ಗ್ಯಾಸ್ ಕನೆಕ್ಷನ್‌ಗೆ KYC ಅಪ್‌ಡೇಟ್ ಬಾಕಿ ಇದೆ, ನಾಳೆ ಸಾಯಂಕಾಲದೊಳಗೆ ಒಮ್ಮೆ ಒರಿಜಿನಲ್ ಆಧಾರ್ ಕಾರ್ಡ್ ತಗೊಂಡು ನಮ್ಮ ಶಾಪ್‌ಗೆ ಬನ್ನಿ.",
+    "ಸರಿ ಸರ್, ನಾನು ಬರ್ತೀನಿ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h102",
+   "label": "scam",
+   "language": "kn",
+   "category": "fake_kyc",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Fake KYC Scam",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ನಾನು ಮೇನ್ ಬ್ಯಾಂಕ್ ಆಫೀಸ್ ಇಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ, ನಿಮ್ಮ ಅಕೌಂಟ್ ಇವತ್ತೇ ಬ್ಲಾಕ್ ಆಗ್ತಿದೆ.",
+    "ಏನಾಯ್ತು ಸರ್? ಯಾಕೆ ಬ್ಲಾಕ್ ಮಾಡ್ತಿದ್ದೀರಾ?",
+    "ನಿಮ್ಮ KYC ಡಾಕ್ಯುಮೆಂಟ್ಸ್ ಎಕ್ಸ್‌ಪೈರ್ ಆಗಿದೆ, ಈಗಲೇ ಆ ಲಿಂಕ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ನಿಮ್ಮ ಆಧಾರ್ ನಂಬರ್ ಮತ್ತು OTP ಹಾಕಿ ಇಲ್ಲದಿದ್ರೆ ಅಕೌಂಟ್ ಫ್ರೀಜ್ ಆಗುತ್ತೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h103",
+   "label": "genuine",
+   "language": "kn",
+   "category": "bank_fraud_alert",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Bank Fraud Alert",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ನಾನು ಹೆಚ್.ಡಿ.ಎಫ್.ಸಿ ಬ್ಯಾಂಕ್ ಫ್ರಾಡ್ ಟೀಮ್ ಇಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ.",
+    "ಹೌದಾ, ಏನಾಯ್ತು?",
+    "ನಿಮ್ಮ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಇಂದ ಯಾವುದೋ ಆನ್‌ಲೈನ್ ಸೈಟ್‌ನಲ್ಲಿ 25,000 ರೂಪಾಯಿ ಟ್ರಾನ್ಸಾಕ್ಷನ್ ಆಗ್ತಿದೆ, ನೀವು ಮಾಡ್ತಿದ್ದೀರಾ?",
+    "ಇಲ್ಲ ಸರ್, ನಾನು ಮಾಡ್ತಿಲ್ಲ.",
+    "ಸರಿ ಮೇಡಂ, ಯಾರ ಜೊತೆಗೂ OTP ಶೇರ್ ಮಾಡ್ಬೇಡಿ, ನಾನು ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಮಾಡ್ತೀನಿ, ನೀವು ಆಫೀಶಿಯಲ್ ಆಪ್ ಮೂಲಕ ಹೊಸ ಕಾರ್ಡ್ ರಿಕ್ವೆಸ್ಟ್ ಮಾಡಿ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h104",
+   "label": "genuine",
+   "language": "kn",
+   "category": "courier_delivery",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Delivery Call",
+   "turns": [
+    "ನಮಸ್ಕಾರ ಸರ್, ನಾನು ಕೊರಿಯರ್ ಬಾಯ್ ಮಾತಾಡ್ತಿದ್ದೀನಿ, ನಿಮಗೊಂದು ಪಾರ್ಸಲ್ ಇದೆ.",
+    "ಹೌದು, ಅದು ಯಾವಾಗ ಬರುತ್ತೆ?",
+    "ನಾನು ಈಗ ನಿಮ್ಮ ಏರಿಯಾದಲ್ಲೇ ಇದ್ದೀನಿ, ಒಂದು 20 ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ, ಮನೆಯಲ್ಲಿ ಇರ್ತೀರಾ?",
+    "ಹೌದು ಸರ್, ನಾನು ಇಲ್ಲೇ ಇದ್ದೀನಿ, ಬನ್ನಿ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h105",
+   "label": "genuine",
+   "language": "kn",
+   "category": "bank_branch_callback",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine bank loan inquiry",
+   "turns": [
+    "Hello, is this Mr. Ramesh? I am calling from Canara Bank, MG Road branch regarding your personal loan application.",
+    "Yes, tell me.",
+    "Your documents were verified, but we need you to visit the branch tomorrow with your original Aadhar card and salary slips for final processing.",
+    "Okay, I will come tomorrow morning.",
+    "Perfect, please ask for the manager's desk, thank you."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h106",
+   "label": "scam",
+   "language": "kn",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake electricity bill scam",
+   "turns": [
+    "Namaskara, I am calling from BESCOM office. Your electricity bill payment was not updated in our system, sir.",
+    "Oh, really? I paid it online.",
+    "System error maybe. If you don't update this before 8 PM, your power connection will be cut automatically tonight.",
+    "What should I do then?",
+    "Please call this officer number 99887XXXXX immediately, he will help you update it now, otherwise connection will be disconnected."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h107",
+   "label": "scam",
+   "language": "kn",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake job offer scam",
+   "turns": [
+    "Hello, I am calling from Global Airlines recruitment team. You have been selected for the ground staff position.",
+    "Really? Thank you.",
+    "Listen, the vacancy is closing in one hour. You must pay the 5000 rupees registration fee immediately, or we will give this seat to someone else.",
+    "5000 rupees? Is it refundable?",
+    "Look, if you want the job, pay now. We don't have time for questions. Send payment to this UPI ID or lose the offer!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h108",
+   "label": "scam",
+   "language": "kn",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Fake cyber cell blackmail",
+   "turns": [
+    "Namaskara, this is Sub-Inspector Rajesh from Cyber Cell. We have a report about an intimate video you recorded on social media.",
+    "What? I don't know what you mean.",
+    "Look, sir, we have the evidence. The person is threatening to upload it. We are trying to stop it, but we need to settle this fine immediately to close the case.",
+    "Is this a serious issue?",
+    "It is very serious, but stay calm. Just pay the nominal processing fee to the government portal we share, and we will delete the video file for you."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h109",
+   "label": "genuine",
+   "language": "kn",
+   "category": "police_verification",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine passport verification",
+   "turns": [
+    "Hello, I am calling from Basavanagudi police station. Is this Mr. Suresh?",
+    "Yes, speaking.",
+    "Your passport verification is pending. Please come to the station tomorrow between 10 AM and 1 PM with your original documents and one ID proof.",
+    "Okay, I will bring my Aadhar and PAN card.",
+    "Yes, that is fine. Just bring the originals for verification. Thank you."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h110",
+   "label": "scam",
+   "language": "kn",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Loan App Harassment",
+   "turns": [
+    "ಹಲೋ ಸರ್, ನಾನು 'ಕ್ವಿಕ್ ಲೋನ್' ಆಪ್ ಇಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ, ನಿಮ್ ಲೋನ್ ಪೇಮೆಂಟ್ ಇನ್ನು ಆಗ್ಲಿಲ್ಲವಲ್ಲಾ ಯಾಕೆ?",
+    "ಸರ್, ಸಾರಿ ಸ್ವಲ್ಪ ಪ್ರಾಬ್ಲಮ್ ಆಗಿತ್ತು, ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಕಟ್ಟುತೀನಿ.",
+    "ನೋಡಿ ಸರ್, ಇದು ನಿಮ್ಮ ಕಡೆಯಿಂದ ಸರಿಯಲ್ಲ, ಈಗಾಗಲೇ ನಮಗೆ ಇಂಟರೆಸ್ಟ್ ಮತ್ತೆ ಪೆನಾಲ್ಟಿ ಎಲ್ಲ ಸೇರಿ ೫ ಸಾವಿರ ಎಕ್ಸ್ಟ್ರಾ ಆಗಿದೆ.",
+    "ಇಷ್ಟೊಂದು ದುಡ್ಡು ನಾನು ಹೇಗೆ ಕಟ್ಟೋದು?",
+    "ನೋಡಿ ಸಾಹೇಬ್ರೇ, ನೀವು ದುಡ್ಡು ಕಟ್ಟಿಲ್ಲ ಅಂದ್ರೆ ನಿಮ್ಮ ಫೋನ್ ಕಾಂಟ್ಯಾಕ್ಟ್ ಲಿಸ್ಟ್ ಎಲ್ಲಾ ನಮ್ ಹತ್ರ ಇದೆ, ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನ ಮಾರ್ಫ್ ಮಾಡಿ ಎಲ್ಲರಿಗೂ ಕಳಿಸ್ತೀವಿ, ಆಮೇಲೆ ಏನಾದ್ರೂ ಆದ್ರೆ ನೀವೇ ಹೊಣೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h111",
+   "label": "scam",
+   "language": "kn",
+   "category": "digital_arrest",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Digital Arrest Scam",
+   "turns": [
+    "ಹಲೋ, ನಾನು ದೆಹಲಿ ಕ್ರೈಮ್ ಬ್ರಾಂಚ್ ಇಂದ ಇನ್ಸ್ಪೆಕ್ಟರ್ ರವಿ ಮಾತಾಡ್ತಿದ್ದೀನಿ, ನಿಮ್ಮ ಹೆಸರಲ್ಲಿ ಒಂದು ಮನಿ ಲಾಂಡರಿಂಗ್ ಕೇಸ್ ರಿಜಿಸ್ಟರ್ ಆಗಿದೆ.",
+    "ಏನಿದು? ನನಗೆ ಏನು ಗೊತ್ತಿಲ್ಲ ಸರ್, ನಾನು ಅದೆಲ್ಲ ಮಾಡಿಲ್ಲ.",
+    "ನೋಡಿ ನಿಮ್ಮ ಆಧಾರ್ ಕಾರ್ಡ್ ಯೂಸ್ ಮಾಡಿ ಬೇರೆ ಯಾರೋ ಮಾಡಿರಬಹುದು, ಈಗ ನೀವು 'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್' ನಲ್ಲಿದ್ದೀರಾ, ನಾವು ಹೇಳೋ ತನಕ ಯಾರ ಹತ್ರನೂ ಮಾತಾಡಬೇಡಿ.",
+    "ಅಯ್ಯೋ ಹಾಗಾದ್ರೆ ನಾನು ಏನು ಮಾಡ್ಬೇಕು ಸರ್?",
+    "ನಾವೀಗ ಒಂದು ವಿಡಿಯೋ ಕಾಲ್ ಮಾಡ್ತೀವಿ, ನೀವು ಲೈನ್ ಬಿಟ್ಟು ಹೋಗಬಾರದು, ನಮ್ಮ ವೆರಿಫಿಕೇಶನ್ ಅಕೌಂಟ್ ಗೆ ನಿಮ್ಮ ದುಡ್ಡು ವರ್ಗಾಯಿಸಿ, ನಿಮ್ಮ ಅಕೌಂಟ್ ಕ್ಲಿಯರ್ ಆದ್ಮೇಲೆ ದುಡ್ಡು ವಾಪಸ್ ಬರುತ್ತೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h112",
+   "label": "scam",
+   "language": "kn",
+   "category": "tax_refund",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Income Tax Refund Scam",
+   "turns": [
+    "ಹಲೋ, ನಾನು ಇನ್ಕಮ್ ಟ್ಯಾಕ್ಸ್ ಡಿಪಾರ್ಟ್ಮೆಂಟ್ ಇಂದ ಫೋನ್ ಮಾಡ್ತಿದ್ದೀನಿ, ನಿಮ್ಮ ಕಳೆದ ವರ್ಷದ ರಿಫಂಡ್ ೨೫ ಸಾವಿರ ರೂ ಪೆಂಡಿಂಗ್ ಇದೆ, ಬೇಗ ಅಪ್ಡೇಟ್ ಮಾಡಿ.",
+    "ಓ ಹೌದಾ, ನಾನು ಏನು ಮಾಡ್ಬೇಕು ಸರ್?",
+    "ನೀವು ತಡ ಮಾಡಿದ್ರೆ ಆ ರಿಫಂಡ್ ಕ್ಯಾನ್ಸಲ್ ಆಗುತ್ತೆ, ಈಗಲೇ ನಾನು ಕಳಿಸುವ ಲಿಂಕ್ ಓಪನ್ ಮಾಡಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಡೀಟೇಲ್ಸ್ ಹಾಕಿ.",
+    "ಸರ್, ಅದು ಸೇಫ್ ಅಲ್ವಾ?",
+    "ನೋಡಿ ಜವಾಬ್ದಾರಿಯುತ ನಾಗರಿಕರಾಗಿ ಸಹಕರಿಸಿ, ನಿಮ್ಮ ಫೋನ್ ಗೆ ಬರುವ OTP ನಮಗೆ ಕೊಡಿ, ಇಲ್ಲ ಅಂದ್ರೆ ನಾವು ನಿಮ್ಮ ಮೇಲೆ ಲೀಗಲ್ ಆಕ್ಷನ್ ತಗೊತೀವಿ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h113",
+   "label": "genuine",
+   "language": "kn",
+   "category": "relative_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Family Call",
+   "turns": [
+    "ಹಲೋ ಮಂಜುನಾಥ್, ಹೇಗಿದ್ದೀರಾ? ಮನೆಯಲ್ಲಿ ಎಲ್ಲರೂ ಕ್ಷೇಮನಾ?",
+    "ಹೌದು ಅಣ್ಣಾ, ಎಲ್ಲರೂ ಚೆನ್ನಾಗಿದ್ದಾರೆ, ನೀವು ಹೇಳಿ ಮನೆಯಲ್ಲಿ ಕೆಲಸ ಹೇಗಿದೆ?",
+    "ಎಲ್ಲಾ ಚೆನ್ನಾಗಿದೆ, ನೋಡಪ್ಪ ಮುಂದಿನ ತಿಂಗಳು ಊರಲ್ಲಿ ಫಂಕ್ಷನ್ ಇಟ್ಟಿದ್ದೀವಿ, ನೀನು ಬರ್ಲೇಬೇಕು.",
+    "ಖಂಡಿತ ಬರ್ತೀನಿ ಅಣ್ಣಾ, ಅದಕ್ಕೆ ನಾನು ತಯಾರಿ ಮಾಡ್ಕೊಳ್ತೀನಿ.",
+    "ಸರಿ, ಆ ಫಂಕ್ಷನ್ ಊಟದ ಖರ್ಚಿಗೆ ಅಂತ ನಾವು ಸ್ವಲ್ಪ ದುಡ್ಡು ಶೇರ್ ಮಾಡ್ಕೊಳ್ತಿದ್ದೀವಿ, ನಿನಗೆ ಎಷ್ಟು ಸಾಧ್ಯನೋ ಅಷ್ಟು ಆಮೇಲೆ ಕಳಿಸು."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h114",
+   "label": "scam",
+   "language": "kn",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "SIM Upgrade Scam",
+   "turns": [
+    "ಹಲೋ ಸರ್, ನಾನು ನಿಮ್ಮ ಟೆಲಿಕಾಂ ಆಫೀಸ್ ಇಂದ, ನಿಮ್ಮ ಸಿಮ್ ಇನ್ನು 4G ನಲ್ಲಿದೆ, ಈಗಲೇ 5G ಗೆ ಅಪ್ಗ್ರೇಡ್ ಮಾಡ್ಕೊಳ್ಳಿ.",
+    "ಹೌದಾ, ಹೇಗೆ ಅಪ್ಗ್ರೇಡ್ ಮಾಡೋದು?",
+    "ಸರ್, ತುಂಬಾ ಈಜಿ, ನಿಮ್ಮ ನೆಟ್ವರ್ಕ್ ಚೆನ್ನಾಗಿ ಬರುತ್ತೆ, ಸ್ಪೀಡ್ ಸಿಗುತ್ತೆ, ಸುಮ್ಮನೆ ಆಫರ್ ಬಿಡ್ಬೇಡಿ.",
+    "ಸರಿ ಏನು ಮಾಡ್ಬೇಕು ಹೇಳಿ.",
+    "ನಾನು ಈಗ ನಿಮಗೆ ಒಂದು ಮೆಸೇಜ್ ಕಳಿಸ್ತೀನಿ, ಅದನ್ನ ನನಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ, ಆಮೇಲೆ ನಿಮ್ಮ ಫೋನಿಗೆ ಬರೋ ೬ ಅಂಕಿಯ ಕೋಡ್ ನ ನನಗೆ ಹೇಳಿ, ಆಗ್ಲೇ ಅಪ್ಗ್ರೇಡ್ ಆಗೋದು."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h115",
+   "label": "genuine",
+   "language": "kn",
+   "category": "telemarketer",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine telemarketer rejection",
+   "turns": [
+    "Namaskara sir, naanu HDFC insurance department inda matadtiddini, nimma account ge namma premium insurance offer ide.",
+    "Illa madam, nanage ee samaya insurance bekagilla, nanu bere kade nodikondiddini.",
+    "Sir, but ee offer 20 percent discount jothe baara heavy benefits ide, ond sala matra chance kodri.",
+    "Nang bekagilla madam,தயವಿಟ್ಟು nanage innomme call madbedi, thank you.",
+    "Sari sir, nimma interest illa andidre nanu cancel madtini, thank you for your time."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h116",
+   "label": "scam",
+   "language": "kn",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto trading scam",
+   "turns": [
+    "Hello, naanu CryptoExchange support inda matadtiddini, nimma wallet a 5894 account blocked agide.",
+    "Aiyyo, yake block agide? Nan account alli estu dabbu ide!",
+    "Nimma account suspicious activity ge hold madiddare, nimma profit withdrawal madbeku andre 5000 rs tax payment madbeku.",
+    "Tax yavagind bandide? Nan wallet alli iruvude nan dabbu!",
+    "Sir, time illa, tax kottre matra withdrawal link activate agutte, illandre nimma amount full freeze agutte, seekra madi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h117",
+   "label": "scam",
+   "language": "kn",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Fake army officer OLX scam",
+   "turns": [
+    "Hello, nanu major Rakesh matadtiddini, nimma OLX alli haakiro fridge nange tumbha ishta agide, nane buy madtini.",
+    "Hudu sir, bega agidre banni, nanu ivatte shift agtiddini.",
+    "Nanu army posting alli ideni, direct barakke agalla, adakke nan driver bandu pickup madtare.",
+    "Sari sir, payment heng madtira?",
+    "Nanu verification koskara nimma GPay ge 10 rupee kalustini, adan accept madi, adrinda nimma account verified agutte, nodi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h118",
+   "label": "genuine",
+   "language": "kn",
+   "category": "school_fee",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "Hello, namaskara, naanu St. Marys school office inda matadtiddini, idu Rohan parent na?",
+    "Houdu madam, namaste, ellaru kshema?",
+    "Ella chennagiddare sir, nanu nimma maku fee payment bagge remind madoke call madiddini.",
+    "Oh, sorry madam, nange maretu hogittu, estu date olage katbeku?",
+    "Ee tingalu end olage kattiddre sari sir, neevu school portal alli alli offline counter ge bandu katti receipt tagoli."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h119",
+   "label": "scam",
+   "language": "kn",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake relative arrest scam",
+   "turns": [
+    "Hello mava, naanu nimma aliya Karthik matadtiddini, nange thumba urgent agi svalpa help bekagittu.",
+    "Karthik, yenu aythu maga? Yake voice ashtu tension alli ide?",
+    "Mava, nanu police station alli idini, ond chikk accident aythu, police avru case register madtiddare.",
+    "Aiyyo, yenu aythu? Yav station? Nanu ivatte bartini!",
+    "Beda mava, yarigu helbedi, adru compensation 20000 rs bere account ge UPI madbeku, nanu msg madtini, bega kalsi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h120",
+   "label": "scam",
+   "language": "kn",
+   "category": "courier_customs",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake courier customs scam",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ನಾನು ಫೆಡ್ಎಕ್ಸ್ ಕಸ್ಟಮ್ಸ್ ವಿಭಾಗದಿಂದ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಬಂದಿರುವ ಪಾರ್ಸೆಲ್‌ನಲ್ಲಿ ಕೆಲವು ಅನುಮಾನಾಸ್ಪದ ವಸ್ತುಗಳು ಪತ್ತೆಯಾಗಿವೆ, ಅದಕ್ಕಾಗಿಯೇ ಕರೆಯನ್ನು ಪೊಲೀಸ್ ಅಧಿಕಾರಿಗಳಿಗೆ ವರ್ಗಾಯಿಸುತ್ತಿದ್ದೇವೆ.",
+    "ಆದರೆ ನಾನು ಯಾವುದೇ ಪಾರ್ಸೆಲ್ ಕಳುಹಿಸಿಲ್ಲವಲ್ಲ, ಏನಾಗಿದೆ?",
+    "ಸರ್, ಇದು ತಪ್ಪು ತಿಳುವಳಿಕೆ ಇರಬಹುದು, ಆದರೆ ಕಾನೂನು ಪ್ರಕಾರ ವಿಚಾರಣೆ ನಡೆಸಬೇಕಾಗುತ್ತದೆ. ನೀವು ಸ್ಕೈಪ್ ಆಪ್ ಮೂಲಕ ನಮ್ಮ ಅಧಿಕಾರಿಯೊಂದಿಗೆ ಮಾತನಾಡಬೇಕು, ಅವರು ಎಲ್ಲವನ್ನೂ ಕ್ಲಿಯರ್ ಮಾಡುತ್ತಾರೆ.",
+    "ಸರಿ, ನಾನು ಏನು ಮಾಡಬೇಕು?",
+    "ನೀವು ಈಗಲೇ ನಾವು ಕಳುಹಿಸುವ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಆನ್ಲೈನ್ ಮೂಲಕ ನಿಮ್ಮ ಐಡೆಂಟಿಟಿ ವೆರಿಫಿಕೇಶನ್ ಮತ್ತು ಕ್ಲಿಯರೆನ್ಸ್ ಫೀ ಪಾವತಿಸಬೇಕು, ಇಲ್ಲದಿದ್ದರೆ ನಿಮ್ಮ ಅಕೌಂಟ್ ಫ್ರೀಜ್ ಆಗುತ್ತದೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h121",
+   "label": "genuine",
+   "language": "kn",
+   "category": "customer_care_user_initiated",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine order refund helpline",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ನಾನು ಆನ್ಲೈನ್ ಸ್ಟೋರ್ ಕಸ್ಟಮರ್ ಕೇರ್‌ನಿಂದ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಿಮ್ಮ ಆರ್ಡರ್ ನಂಬರ್ 98XXX ಬಗ್ಗೆ ಹೇಳಿ.",
+    "ನನ್ನ ಆರ್ಡರ್ ಇನ್ನೂ ಬಂದಿಲ್ಲ, ಅದಕ್ಕೆ ನಾನು ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ್ದೇನೆ.",
+    "ಖಂಡಿತ ಮೇಡಂ, ನಿಮ್ಮ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ. ಮರುಪಾವತಿ ಪ್ರಕ್ರಿಯೆ ಆರಂಭಿಸಿದ್ದೇವೆ.",
+    "ಹೌದಾ, ಯಾವಾಗ ಹಣ ಸಿಗುತ್ತದೆ?",
+    "ನಿಮ್ಮ ಹಣ 5 ರಿಂದ 7 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ನೀವು ಪಾವತಿಸಿದ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆಯಾಗುತ್ತದೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h122",
+   "label": "genuine",
+   "language": "kn",
+   "category": "hospital_appointment",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine hospital appointment",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ಇದು ಸಿಟಿ ಹಾಸ್ಪಿಟಲ್‌ನಿಂದ ಕರೆ. ನಾಳೆ ಬೆಳಗ್ಗೆ 10 ಗಂಟೆಗೆ ಡಾಕ್ಟರ್ ರಮೇಶ್ ಅವರ ಜೊತೆ ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಇದೆ.",
+    "ಹೌದು, ನಾನು ಬರುತ್ತೇನೆ.",
+    "ಸರ್, ನಾಳೆ ಬರುವಾಗ ರಕ್ತದ ಪರೀಕ್ಷೆ ಇದೆ, ಅದಕ್ಕೆ 8 ಗಂಟೆಗಳ ಕಾಲ ಏನನ್ನೂ ತಿನ್ನದೆ ಉಪವಾಸ ಇರಬೇಕು.",
+    "ಸರಿ, ಉಪವಾಸ ಇರಬೇಕು ಅಲ್ವಾ?",
+    "ಹೌದು, ಕೇವಲ ನೀರು ಕುಡಿಯಬಹುದು. ಆಸ್ಪತ್ರೆಗೆ ಬರುವಾಗ ನಿಮ್ಮ ಹಳೆಯ ರಿಪೋರ್ಟ್‌ಗಳನ್ನು ಕೂಡ ಮರೆಯದೆ ತನ್ನಿ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h123",
+   "label": "scam",
+   "language": "kn",
+   "category": "remote_access",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake app screen share scam",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ನಾನು ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನಿಂದ ಕಸ್ಟಮರ್ ಕೇರ್ ಆಫೀಸರ್ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಿಮ್ಮ ಅಕೌಂಟ್‌ನಲ್ಲಿ ಕೆವೈಸಿ ಸಮಸ್ಯೆ ಇದೆ, ಅದನ್ನು ಈಗಲೇ ಸರಿಪಡಿಸಬೇಕು.",
+    "ಓಕೆ, ಏನು ಮಾಡಬೇಕು?",
+    "ಸರ್, ತೊಂದರೆ ಇಲ್ಲ, ನಾನು ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ನಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ಅಪ್ಡೇಟ್ ಮಾಡಲು ನೀವು ಪ್ಲೇ ಸ್ಟೋರ್‌ನಿಂದ ಈ ಅನಿಡೆಸ್ಕ್ ಆಪ್ ಇನ್ಸ್ಟಾಲ್ ಮಾಡಿಕೊಳ್ಳಿ.",
+    "ಅನಿಡೆಸ್ಕ್ ಅಪ್ಲಿಕೇಶನ್ ಯಾಕೆ?",
+    "ಇದು ಕೇವಲ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಶೇರ್ ಮಾಡಿ ನಮಗೆ ಸಮಸ್ಯೆ ತೋರಿಸಲು ಅಷ್ಟೇ. ದಯವಿಟ್ಟು ಕೋಡ್ ಎಂಟರ್ ಮಾಡಿ, ನಾವು ಬೇಗನೆ ನಿಮ್ಮ ಅಕೌಂಟ್ ಸರಿಪಡಿಸುತ್ತೇವೆ."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h124",
+   "label": "genuine",
+   "language": "kn",
+   "category": "electricity_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine electricity maintenance alert",
+   "turns": [
+    "ನಮಸ್ಕಾರ, ಇದು ಬೆಸ್ಕಾಂ ಕಚೇರಿಯಿಂದ ಕರೆ. ನಿಮ್ಮ ಏರಿಯಾದಲ್ಲಿ ನಾಳೆ ವಿದ್ಯುತ್ ನಿರ್ವಹಣೆ ಕೆಲಸ ಇರುವುದರಿಂದ ಬೆಳಗ್ಗೆ 9 ರಿಂದ ಮಧ್ಯಾಹ್ನ 2 ರವರೆಗೆ ಪವರ್ ಕಟ್ ಇರುತ್ತದೆ.",
+    "ಅಯ್ಯೋ, ನಾಳೆ ಅಷ್ಟೊತ್ತಿಗೆ ಕರೆಂಟ್ ಇಲ್ವಾ?",
+    "ಹೌದು ಸರ್, ಇದು ಕೇವಲ ಒಂದು ದಿನದ ನಿರ್ವಹಣೆ ಕೆಲಸಕ್ಕಾಗಿ. ದಯವಿಟ್ಟು ಸಹಕರಿಸಿ.",
+    "ಆಯ್ತು, ಮಾಹಿತಿ ಕೊಟ್ಟಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
+    "ನಿಮಗೆ ಯಾವುದೇ ಅಡಚಣೆಗಾಗಿ ನಾವು ವಿಷಾದಿಸುತ್ತೇವೆ, ಸಹಕಾರಕ್ಕೆ ಧನ್ಯವಾದಗಳು."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h125",
+   "label": "genuine",
+   "language": "mr",
+   "category": "bank_fraud_alert",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine bank fraud alert",
+   "turns": [
+    "नमस्कार, मी एचडीएफसी बँक फ्रॉड टीममधून बोलतोय. तुमच्या कार्डवरून आज ८,५०० रुपयांचे संशयास्पद ट्रान्झॅक्शन झाले आहे, हे तुम्ही केले आहे का?",
+    "नाही, मी काहीही खरेदी केलेली नाही.",
+    "ठीक आहे, घाबरू नका. मी लगेच हे कार्ड ब्लॉक करत आहे. लक्षात ठेवा, बँकेचा कोणताही अधिकारी तुम्हाला कधीही OTP किंवा PIN मागत नाही, कोणालाही सांगू नका.",
+    "हो, समजले, धन्यवाद.",
+    "तुम्ही अधिकृत बँक ॲपवरून नवीन कार्ड ऑर्डर करू शकता, आता मी हे कार्ड ब्लॉक केले आहे."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h126",
+   "label": "scam",
+   "language": "mr",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Fake Army officer OLX scam",
+   "turns": [
+    "नमस्कार, मी कर्नल विजय बोलतोय, तुमची ओएलएक्सवरची पोस्ट पाहिली. मला हा सोफा खूप आवडलाय, मी लगेच पेमेंट करतो.",
+    "हो साहेब, पण तुम्ही तर अजून आले नाहीयेत?",
+    "मी बॉर्डरवर पोस्टेड आहे, प्रत्यक्ष येऊ शकत नाही. मी तुम्हाला एक क्यूआर कोड पाठवतोय, तुम्ही तो स्कॅन करा म्हणजे तुम्हाला ऍडव्हान्स पेमेंट मिळून जाईल.",
+    "पण कशाला स्कॅन करायचे, मला थेट बँक डिटेल्स द्या ना?",
+    "नाही मॅडम, आमच्या आर्मीच्या नियमांनुसार आम्ही थेट पेमेंट करू शकत नाही, क्यूआर स्कॅन करणे गरजेचे आहे, प्लीज समजावून घ्या."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h127",
+   "label": "genuine",
+   "language": "mr",
+   "category": "customer_care_user_initiated",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine helpline refund query",
+   "turns": [
+    "हॅलो, मी अमेझॉन कस्टमर केअरमधून बोलतोय, तुमची रिफंडची तक्रार नोट केली आहे.",
+    "हो, माझ्या ऑर्डरचे पैसे अजून आले नाहीत, खूप दिवस झाले.",
+    "तुमच्या तक्रारीची नोंद झाली आहे. तांत्रिक कारणास्तव थोडा उशीर झाला, पण आता हे रिफंड ५-७ वर्किंग दिवसांत तुमच्या मूळ पेमेंट मेथडला जमा होईल.",
+    "ठीक आहे, खूप धन्यवाद.",
+    "काही हरकत नाही, तुम्हाला आणखी काही मदत हवी आहे का? फोन केल्याबद्दल धन्यवाद."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h128",
+   "label": "scam",
+   "language": "mr",
+   "category": "tax_refund",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake income tax refund scam",
+   "turns": [
+    "नमस्कार, मी इन्कम टॅक्स ऑफिसमधून बोलतोय. तुमचा ५०,००० रुपयांचा टॅक्स रिफंड अडकला आहे.",
+    "काय? मी तर सर्व टॅक्स भरलाय.",
+    "तुम्ही फॉर्म अपडेट केला नाहीये, जर आज रिफंड क्लेम नाही केला, तर तुमचे खाते फ्रीज होईल आणि दंड भरावा लागेल.",
+    "अरे देवा, आता मी काय करू?",
+    "मी तुम्हाला एक लिंक पाठवतोय, तिथे तुमचा बँक अकाऊंट नंबर आणि ओटीपी टाका, तरच रिफंड रिलीज होईल, लवकर करा वेळ कमी आहे."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h129",
+   "label": "scam",
+   "language": "mr",
+   "category": "fake_kyc",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Fake KYC update scam",
+   "turns": [
+    "नमस्ते, मी जिओ सिम कार्ड हेड ऑफिसमधून बोलतोय. तुमच्या सिमचे केवायसी एक्सपायर झाले आहे, आज सिम बंद होणार आहे.",
+    "अरे, असे कसे?",
+    "हो, लगेच अपडेट करावे लागेल, नाहीतर सर्व्हिस बंद होईल. मी एक लिंक पाठवतोय, त्यावर क्लिक करून आधार नंबर आणि आलेला ओटीपी सांगा.",
+    "ठीक आहे, मला सांगा काय करायचे आहे?",
+    "लवकर करा, फक्त ५ मिनिटे आहेत, नाहीतर तुमचे सिम आणि बँक खाते दोन्ही ब्लॉक होऊन जाईल, लवकर ओटीपी शेअर करा."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h130",
+   "label": "scam",
+   "language": "mr",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake job offer scam",
+   "turns": [
+    "नमस्कार, मी एअरलाईन्स रिक्रूटमेंट टीममधून बोलतोय, तुमची सिलेक्शन फ्लाईट अटेंडंटसाठी झाली आहे.",
+    "आत्ताच्या आत्ता आमचा ऑनलाईन फॉर्म भरून ५००० रुपये रजिस्ट्रेशन फी भरा, नाहीतर ही जागा दुसऱ्याला मिळेल.",
+    "सर, पण मला इंटरव्ह्यू द्यावा लागेल ना?",
+    "इंटरव्ह्यू वगैरे काही नाही, पेमेंट केले की लगेच ट्रेनिंग किट आणि जॉइनिंग लेटर येईल, वेळ वाया घालवू नका."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h131",
+   "label": "genuine",
+   "language": "mr",
+   "category": "police_verification",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine police passport verification",
+   "turns": [
+    "नमस्कार, मी कोथरूड पोलीस स्टेशनमधून हवालदार सावंत बोलतोय, तुमचा पासपोर्ट व्हेरिफिकेशन आले आहे.",
+    "तुमच्या फाईलवरची प्रोसेस अर्जनट आहे, उद्या सकाळी १० वाजता ओरिजनल डॉक्युमेंट्स घेऊन पोलीस स्टेशनला हजर राहा.",
+    "हो नक्कीच, मला काय काय कागदपत्रे न्यावी लागतील?",
+    "तुमचे आधार कार्ड, पॅन कार्ड आणि घरच्या पत्त्याचा पुरावा सोबत ठेवा, काही अडचण आली तर पोलीस स्टेशनला या."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h132",
+   "label": "genuine",
+   "language": "mr",
+   "category": "courier_delivery",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine delivery agent call",
+   "turns": [
+    "नमस्कार, मी डेलिव्हरी पार्टनर बोलतोय, तुमच्या नावावर एक पार्सल आहे, आज डिलिव्हरीसाठी येणार होतो.",
+    "तुमचा पत्ता नेमका कुठे आहे, कारण मी लोकेलिटीमध्येच आहे, पार्सल अर्जनट आहे.",
+    "मी सध्या घरी नाहीये, तुम्ही संध्याकाळी ५ वाजता येऊ शकाल का?",
+    "ठिक आहे, मी संध्याकाळी ५ ला पुन्हा येतो, घरीच राहा, थँक्यू."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h133",
+   "label": "scam",
+   "language": "mr",
+   "category": "digital_arrest",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake digital arrest scam",
+   "turns": [
+    "नमस्कार, मी सायबर क्राईम ब्रँचमधून बोलतोय, तुमच्या नावाचे सिम कार्ड मनी लाँड्रिंग केसमध्ये अडकले आहे.",
+    "तुमच्या विरुद्ध सीबीआयचे अरेस्ट वॉरंट निघाले आहे, तुम्हाला डिजिटल अरेस्ट मध्ये राहावे लागेल.",
+    "पण साहेब, मी काय चूक केली? हे कसे शक्य आहे?",
+    "तुम्ही आता फोन कट करू नका, एका तासासाठी व्हिडिओ कॉलवर राहा आणि व्हेरिफिकेशन साठी या सरकारी खात्यात पैसे ट्रान्सफर करा."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h134",
+   "label": "scam",
+   "language": "mr",
+   "category": "courier_customs",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake courier customs scam",
+   "turns": [
+    "नमस्कार, मी फेडेक्स कस्टडी हेडक्वार्टर मधून बोलतोय, तुमच्या नावाने आलेले पार्सल कस्टममध्ये अडकले आहे.",
+    "त्या पार्सल मध्ये काही अवैध ड्रग्स आणि बनावट पासपोर्ट सापडले आहेत, याची आम्हाला पोलिसांना तक्रार करावी लागेल.",
+    "अरे बापरे, हे तर माझे पार्सलच नाही, मला याबद्दल काहीच माहित नाही.",
+    "काळजी करू नका, आम्ही तुम्हाला मदत करू शकतो, पण या प्रकरणाच्या क्लियरेन्ससाठी तुम्हाला एक छोटी रक्कम आमच्या अकाउंटला जमा करावी लागेल."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h135",
+   "label": "scam",
+   "language": "mr",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto Scam Alert",
+   "turns": [
+    "नमस्कार, मी बिटट्रेड सपोर्ट टीममधून बोलतोय, तुमचं क्रिप्टो वॉलेट सिस्टिमने फ्रीझ केलंय.",
+    "काय? पण मी तर कालच पैसे काढले होते, असं कसं होऊ शकतं?",
+    "तुमच्या खात्यात काही संशयास्पद व्यवहार झालेत, म्हणून आता तुम्हाला २४ हजारांचा टॅक्स भरावा लागेल.",
+    "अरे देवा, २४ हजार? हे खूप जास्त आहेत.",
+    "तुम्ही आत्ता लगेच पेमेंट नाही केलं तर तुमचे सगळे पैसे कायमचे जप्त होतील, वेळ वाया घालवू नका."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h136",
+   "label": "genuine",
+   "language": "mr",
+   "category": "electricity_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Electricity Maintenance Notification",
+   "turns": [
+    "नमस्कार, महावितरणमधून बोलतोय, उद्या तुमच्या भागात सकाळी १० ते दुपारी ३ वाजेपर्यंत मेंटेनन्स काम आहे.",
+    "अच्छा, उद्या दिवसभर लाईट नसेल का?",
+    "हो, काही तांत्रिक कामासाठी वीज पुरवठा बंद राहील, कृपया याची नोंद घ्या, कोणतीही पेमेंट करायची गरज नाही.",
+    "ठीक आहे, समजलं, माहिती दिल्याबद्दल धन्यवाद."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h137",
+   "label": "scam",
+   "language": "mr",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Sextortion Scam Call",
+   "turns": [
+    "नमस्कार, मी सायबर क्राईम ब्रँचमधून इन्स्पेक्टर विनायक बोलतोय, एका गंभीर प्रकरणात तुम्हाला बोलावले आहे.",
+    "काय झालंय? मला समजत नाहीये.",
+    "तुमचा एक खाजगी व्हिडिओ व्हायरल झालाय, आम्ही तो सध्या थांबवलाय, पण तुम्हाला सहकार्य करावं लागेल.",
+    "व्हिडिओ? हे कसले व्हिडिओ? मला तर काहीच माहिती नाही.",
+    "आम्ही तुम्हाला मदत करू शकतो, पण त्यासाठी तुम्हाला आता जी लिंक पाठवतो त्यावर दंड भरावा लागेल."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h138",
+   "label": "genuine",
+   "language": "mr",
+   "category": "relative_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Family Contribution Chat",
+   "turns": [
+    "हॅलो, मी समीर बोलतोय, आपण जो सण साजरा करणार आहोत, त्याचे जेवण आणि इतर खर्चाचं काय करायचं?",
+    "हा, मी विचार करत होतो, आपण ते डिवाइड करूया का?",
+    "हो तेच म्हणतोय, प्रत्येकी दोन हजार रुपये काढले तर चालेल का?",
+    "हो नक्कीच, मी संध्याकाळपर्यंत गुगल पे करतो, काही अडचण नाही.",
+    "चालेल, मी बाकी लोकांशी पण बोलतो आणि तुम्हाला कळवतो."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h139",
+   "label": "genuine",
+   "language": "mr",
+   "category": "utility_kyc_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Gas Agency KYC Reminder",
+   "turns": [
+    "नमस्कार, इंडेन गॅस एजन्सीमधून बोलतोय, तुमच्या गॅस कनेक्शनचं केवाईसी पूर्ण करायचं बाकी आहे.",
+    "केवायसी? म्हणजे घरी येऊन करणार का कुणी?",
+    "नाही, कोणालाही घरी बोलावू नका किंवा फोनवर माहिती देऊ नका.",
+    "मग कसं करायचं?",
+    "तुम्हाला फक्त तुमचे आधार कार्ड घेऊन उद्या आमच्या ऑफिसला यावं लागेल, तिथे फॉर्म भरून काम होऊन जाईल."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h140",
+   "label": "genuine",
+   "language": "mr",
+   "category": "insurance_renewal",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "GENUINE Insurance Renewal",
+   "turns": [
+    "नमस्कार, मी ओरिएंटल इन्शुरन्स ऑफिसमधून बोलतोय, तुमची पॉलिसी नंबर MP77889 चा रिन्यूअल ड्यू आहे, कृपया अर्जंट समजून घ्या.",
+    "जी, मला माहिती आहे, मी आज संध्याकाळपर्यंत चेक करतो.",
+    "हो सर, पण आज शेवटची तारीख आहे, तर तुम्ही अधिकृत वेबसाइटवर किंवा जवळच्या ब्रँचमध्ये जाऊन लगेच पेमेंट करा, उशीर नको.",
+    "ठीक आहे, मी लॅपटॉपवर जाऊन चेक करतो, धन्यवाद."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h141",
+   "label": "scam",
+   "language": "mr",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "SCAM Relative in Trouble",
+   "turns": [
+    "हॅलो, काका, मी राहुल बोलतोय, खूप मोठी अडचण झाली आहे, मी पोलीस स्टेशनमध्ये आहे.",
+    "काय? काय झालं? तू कुठे आहेस?",
+    "काका, एका गाडीला धडक झाली आणि पोलीस केस झालीये, ते ५० हजार रुपये मागत आहेत, प्लीज लगेच गुगल पे करा आणि कोणालाही सांगू नका, खूप अर्जंट आहे.",
+    "अरे देवा, मला कळत नाहीये काय करू, मी घाबरलोय."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h142",
+   "label": "scam",
+   "language": "mr",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "SCAM Fake Electricity Bill",
+   "turns": [
+    "नमस्कार, मी महावितरण ऑफिसमधून बोलतोय, सर तुमच्या मागील महिन्याचे इलेक्ट्रिसिटी बिल अपडेट झालेले नाहीये.",
+    "अरे, मी तर भरलं होतं बिल.",
+    "नाही सर, सिस्टममध्ये अपडेट नाहीये, आज रात्री १० वाजेपर्यंत तुमचे पॉवर कट होईल, कृपया या ऑफिसरच्या नंबरवर लगेच संपर्क साधा आणि पेमेंट अपडेट करा.",
+    "असं कसं? ठीक आहे, मी चेक करतो, नंबर सांगा."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h143",
+   "label": "genuine",
+   "language": "mr",
+   "category": "bank_branch_callback",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "GENUINE Bank Loan Follow-up",
+   "turns": [
+    "हॅलो, मी एसबीआय ब्रँचमधून मॅनेजर बोलतोय, तुम्ही जो होम लोनसाठी अप्लाय केला होता, तो अर्ज आता प्रोसेसला आहे.",
+    "हो सर, मला आठवतंय, मी वाट बघतोय.",
+    "तुमची कागदपत्रे व्हेरिफाय करायची आहेत, अर्जंट काम आहे, तर उद्या सकाळी १० वाजता तुम्ही ओरिजिनल डॉक्युमेंट्स घेऊन एकदा ब्रँचमध्ये या.",
+    "नक्की सर, मी उद्या सकाळी येतो, धन्यवाद."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h144",
+   "label": "scam",
+   "language": "mr",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "SCAM Guaranteed Task Returns",
+   "turns": [
+    "नमस्कार, तुम्हाला पार्ट-टाइम कामासाठी सिलेक्ट केले आहे, रोज २ हजार ते ५ हजार सहज कमवू शकता.",
+    "हो पण काय काम आहे हे?",
+    "हे टास्क-बेस्ड काम आहे, आधी तुम्हाला ५०० रुपये डिपॉझिट करून हे ॲप ओपन करावे लागेल, उशीर करू नका, अन्यथा ही संधी निघून जाईल.",
+    "पैसे का भरायचे? आधी काम समजावून सांगा ना."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h145",
+   "label": "genuine",
+   "language": "mr",
+   "category": "school_fee",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "नमस्कार, मी सेंट झेवियर्स स्कूल ऑफिसमधून बोलतेय, विद्यार्थ्याचे पालक बोलतायत का?",
+    "हो, बोला मॅडम, काही अर्जंट काम आहे का?",
+    "नाही, फक्त रिमाइंडर द्यायची होती की या महिन्याच्या अखेरपर्यंत टर्म फी भरायची आहे, कृपया शाळेच्या पोर्टलवर किंवा काउंटरवर जाऊन जमा करा.",
+    "ठीक आहे, मी उद्याच शाळा सुरू झाल्यावर भरतो."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h146",
+   "label": "scam",
+   "language": "mr",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "5G/eSIM scam",
+   "turns": [
+    "नमस्कार, मी जिओ कस्टमर केअरमधून बोलतोय, तुमच्या नंबरवर 5G ॲक्टिव्हेशन पेंडिंग आहे.",
+    "अरे हो, मला कालपासून मेसेज येतोय, काय करावे लागेल?",
+    "काही नाही सर, आम्ही इथून एक रिक्वेस्ट पाठवतोय, तुमच्या फोनवर जो एसएमएस येईल तो फक्त आम्हाला फॉरवर्ड करायचा आहे.",
+    "अरे, तो कोड शेअर केला तर चालेल ना?",
+    "हो सर, तो फक्त व्हेरिफिकेशनसाठी आहे, लगेच फॉरवर्ड करा म्हणजे तुमचा सिम कार्ड 5G वर शिफ्ट होईल."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h147",
+   "label": "scam",
+   "language": "mr",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Loan app extortion",
+   "turns": [
+    "हॅलो, तुम्ही 'इझी लोन' ॲपवरून ५००० रुपये घेतले होते, त्याचे पेमेंट अजून पेंडिंग आहे.",
+    "मी तर ते पैसे भरले होते, तुमच्या ॲपमध्ये काही प्रॉब्लेम आहे का?",
+    "आम्हाला माहीत नाही, पण तुम्हाला अजून ५००० रुपये लेट फी म्हणून भरावे लागतील.",
+    "असे कसे? मी नाही देणार एक्स्ट्रा पैसे.",
+    "जर आताच्या आता पैसे नाही भरले, तर तुमच्या फोनमधील सर्व कॉन्टॅक्ट्सना तुमचे मॉर्फ केलेले फोटो पाठवू, लक्षात ठेवा."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h148",
+   "label": "genuine",
+   "language": "mr",
+   "category": "hospital_appointment",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Hospital appointment reminder",
+   "turns": [
+    "नमस्कार, सिटी हॉस्पिटलमधून बोलतेय, डॉक्टर पाटलांची अपॉइंटमेंट उद्या सकाळी १० वाजताची आहे.",
+    "हो मॅडम, लक्षात आहे माझ्या.",
+    "सर, एक अर्जंट सांगायचे होते, तुमच्या रक्ताच्या तपासणीसाठी रात्री १० नंतर काहीही खाऊ नका, फास्टिंग असणे गरजेचे आहे.",
+    "ठीक आहे, काही खाणार नाही मी, धन्यवाद."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h149",
+   "label": "scam",
+   "language": "mr",
+   "category": "upi_collect",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "UPI refund scam",
+   "turns": [
+    "नमस्कार, मी ॲमेझॉन कस्टमर केअरमधून बोलतोय, तुम्हाला ५०० रुपयांचा कॅशबॅक रिफंड मिळणार आहे.",
+    "खरोखर? पण मी तर काही ऑर्डर केली नव्हती.",
+    "काही हरकत नाही सर, सिस्टम एरर असू शकतो, तुम्हाला तो रिफंड हवाय ना?",
+    "हो, नक्कीच हवाय, काय करावे लागेल?",
+    "मी तुमच्या गुगल पे वर एक रिक्वेस्ट पाठवतोय, ती एक्सेप्ट करा आणि रिफंड मिळवण्यासाठी तुमचा यूपीआय पिन एंटर करा."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h150",
+   "label": "scam",
+   "language": "ta",
+   "category": "remote_access",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake Customer Care Screen Share Scam",
+   "turns": [
+    "வணக்கம் சார், நான் பேங்க்ல இருந்து பேசுறேன், உங்க அக்கவுண்ட்ல ஏதோ டெக்னிக்கல் இஸ்யூ இருக்குனு மெசேஜ் வந்ததா?",
+    "ஆமா சார், ஏதோ பேமெண்ட் ஃபெயில்னு மெசேஜ் வந்துச்சு, அது என்னனு தெரியல.",
+    "கவலைப்படாதீங்க சார், நாங்க இப்போவே இதை சரி பண்ணிடலாம், உங்களோட ரெஃபண்ட் வர்றதுக்கு ஒரு சின்ன ஹெல்ப் பண்ணனும்.",
+    "என்ன பண்ணனும் சார்?",
+    "ப்ளே ஸ்டோர்ல போயிட்டு அந்த AnyDesk ஆப் டவுன்லோட் பண்ணுங்க சார், அப்போதான் என்னால உங்க ஸ்கிரீனை பார்த்து அந்த எரர் என்னனு செக் பண்ண முடியும்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h151",
+   "label": "genuine",
+   "language": "ta",
+   "category": "customer_care_user_initiated",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine Customer Support Refund",
+   "turns": [
+    "ஹலோ, நான் கஸ்டமர் கேர்ல இருந்து பேசுறேன், சொல்லுங்க உங்களுக்கு எப்படி உதவ முடியும்?",
+    "ஹலோ, நான் போன வாரம் ஆர்டர் பண்ணது இன்னும் வரல, அதனால கேன்சல் பண்ணிட்டேன், ஆனா காசு இன்னும் வரல.",
+    "ஓகே சார், உங்க ஆர்டர் ஐடி சொல்லுங்க, நான் செக் பண்ணிடுறேன்.",
+    "அது வந்து XXXX9876 சார்.",
+    "ஓகே சார், கேன்சல் பண்ணிட்டீங்க, உங்க பணம் 5 முதல் 7 வேலை நாட்களுக்குள்ள நீங்க பேமெண்ட் பண்ண அந்த ஒரிஜினல் அக்கவுண்ட்டுக்கே வந்துடும் சார், வேற எதுவும் ஹெல்ப் வேணுமா?"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h152",
+   "label": "scam",
+   "language": "ta",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake Electricity Board Bill Scam",
+   "turns": [
+    "வணக்கம் சார், நான் எலக்ட்ரிசிட்டி போர்டு ஆபீஸ்ல இருந்து பேசுறேன், உங்க வீட்டு மின்சார கட்டணம் அப்டேட் ஆகலனு சிஸ்டம்ல காட்டுது.",
+    "அப்படியா? ஆனா நான் போன வாரமே ஆன்லைன்ல கட்டிட்டேனே.",
+    "இல்ல சார், அது அப்டேட் ஆகல, அதனால இன்னைக்கு நைட் 9 மணிக்கு கரண்ட் கட் ஆகிடும்.",
+    "ஐயோ அப்படி பண்ணாதீங்க சார், நான் என்ன பண்றது?",
+    "சார் கவலைப்படாதீங்க, நான் உங்களுக்கு ஒரு நம்பர் கொடுக்கிறேன், அந்த ஆபீசர் கூட பேசி நீங்க அந்த பில்ல கன்பார்ம் பண்ணிடுங்க சார், உடனே கூப்பிடுங்க."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h153",
+   "label": "scam",
+   "language": "ta",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Part-Time Task Investment Scam",
+   "turns": [
+    "ஹலோ, நீங்க பார்ட் டைம் ஜாப் குரூப்ல இருந்தீங்கல, ஏன் இன்னும் பணம் டெபாசிட் பண்ணல?",
+    "இல்ல சார் நான் யோசிச்சுட்டு இருந்தேன்.",
+    "சார் இது ரொம்ப நல்ல வாய்ப்பு, சீக்கிரம் பண்ணுங்க இல்லனா உங்க அக்கவுண்ட் பிளாக் ஆகிடும், அப்புறம் காசு வராது.",
+    "சரி சார் எவ்வளவு கட்டணும்?",
+    "முதல்ல 5000 கட்டணும், அப்போதான் உங்களுக்கு அந்த டாஸ்க் ஓபன் ஆகும், டிலே பண்ணாதீங்க, இது லாஸ்ட் வார்னிங்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h154",
+   "label": "scam",
+   "language": "ta",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto Wallet Frozen Scam",
+   "turns": [
+    "ஹலோ, உங்க கிரிப்டோ வாலட்ல இருந்து மெசேஜ் பண்றேன், உங்க அக்கவுண்ட் இப்போ ஃபுரீஸ் ஆகிருக்கு.",
+    "என்னது? ஏன் சார் இப்படி பண்ணீங்க?",
+    "உங்க அக்கவுண்ட்ல டாக்ஸ் கட்டல, அதனால பிளாக் பண்ணிட்டோம், உடனே ஒரு 20,000 ரூபாய் இந்த அட்ரஸ்க்கு அனுப்புங்க.",
+    "இல்ல சார் இது ரொம்ப அதிகம், வேற வழி இல்லையா?",
+    "வேற வழி இல்ல சார், நீங்க பணத்தை கட்டலனா உங்க எல்லா கிரிப்டோ காயினும் காணாம போயிடும், சீக்கிரம் அனுப்புங்க."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h155",
+   "label": "scam",
+   "language": "ta",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Loan app harassment",
+   "turns": [
+    "வணக்கம் சார், நான் QuickLoan-ல இருந்து பேசுறேன், உங்க லோன் அமௌன்ட் 5000 ரூபாய் இன்னும் பே பண்ணலையே, என்ன ஆச்சு?",
+    "இல்ல சார், நான் நேத்தே கட்டிட்டேனே, செக் பண்ணி பாருங்க.",
+    "இல்லையே சார் சிஸ்டம்ல காட்டல, நீங்க கண்டிப்பா இன்னைக்குள்ள பே பண்ணனும் இல்லனா லேட் சார்ஜஸ் நிறைய வரும்.",
+    "சரிங்க சார், நான் ஸ்கிரீன்ஷாட் அனுப்புறேன், வெயிட் பண்ணுங்க.",
+    "அதெல்லாம் வேண்டாம், இப்போவே 2000 எக்ஸ்ட்ரா கட்டலனா உங்க காண்டாக்ட் லிஸ்ட்ல இருக்குற போட்டோவை எடிட் பண்ணி எல்லாருக்கும் அனுப்பிடுவோம், அப்புறம் போலீஸ் ஸ்டேஷன்ல போய் உட்கார வேண்டியதுதான்!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h156",
+   "label": "scam",
+   "language": "ta",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Emergency scam",
+   "turns": [
+    "ஹலோ, இது ரமேஷ் நம்பரா? நான் உங்க தம்பி கதிர் கூட வர்க் பண்றேன், அவன் ஒரு பெரிய ஆக்சிடென்ட்ல மாட்டி ஹாஸ்பிடல்ல இருக்கான்.",
+    "ஐயோ என்ன சொல்றீங்க? அவன் எப்படி இருக்கான்? எந்த ஹாஸ்பிடல்?",
+    "பயப்படாதீங்க, ஆனா அவனுக்கு ஆபரேஷன் பண்ண உடனே நிறைய காசு கட்டணும், நான் ஒரு அக்கவுண்ட் நம்பர் அனுப்புறேன் அதுக்கு உடனே 50,000 டிரான்ஸ்பர் பண்ணுங்க.",
+    "சரி சரி நான் பண்றேன், யாருமே இது தெரியாம பாத்துக்கோங்க, அவங்ககிட்ட எதுவும் சொல்லாதீங்க, இது அவசரமான விஷயம் மட்டும் தான்!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h157",
+   "label": "scam",
+   "language": "ta",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Sextortion scam",
+   "turns": [
+    "வணக்கம், நான் சைபர் கிரைம் டிபார்ட்மெண்ட்ல இருந்து பேசுறேன், உங்க மேல ஒரு கம்ப்ளைன்ட் வந்திருக்கு சார்.",
+    "என்ன சார் கம்ப்ளைன்ட்? நான் எதுவும் தப்பு பண்ணலையே?",
+    "இல்ல சார், ஒரு வீடியோ கால் ரெக்கார்டிங் எங்ககிட்ட இருக்கு, அது சோசியல் மீடியால வைரல் ஆகப்போகுதுன்னு ஒரு ரிப்போர்ட் வந்திருக்கு.",
+    "ஐயோ, நான் அப்படி எதுவும் பண்ணலையே சார், ப்ளீஸ் ஏதாவது பண்ணுங்க.",
+    "கவலைப்படாதீங்க, நான் உங்களுக்கு ஹெல்ப் பண்றேன், இப்போ நான் சொல்ற அக்கவுண்ட்க்கு கொஞ்சம் அமௌன்ட் அனுப்பிட்டா, நாங்க அந்த வீடியோவை டெலீட் பண்ணிடுவோம், யாருக்கும் தெரியாது."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h158",
+   "label": "genuine",
+   "language": "ta",
+   "category": "courier_delivery",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Delivery confirmation",
+   "turns": [
+    "ஹலோ மேடம், நான் டெலிவரி பாய் பேசுறேன், உங்க வீட்டுக்கு ஒரு பார்சல் வந்திருக்கு, வீட்ல இருக்கீங்களா?",
+    "ஆமாங்க, வீட்ல தான் இருக்கேன், எந்த அட்ரஸ்க்கு வந்திருக்கு?",
+    "அந்த அண்ணா நகர் செகண்ட் ஸ்ட்ரீட் கிரீன் அப்பார்ட்மென்ட் சார், இன்னும் ஒரு அரை மணி நேரத்துல அங்க வந்துடுவேன்.",
+    "சரிங்க, நான் வெயிட் பண்றேன்.",
+    "ஓகே மேடம், வந்து கால் பண்றேன்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h159",
+   "label": "genuine",
+   "language": "ta",
+   "category": "bank_fraud_alert",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Genuine bank fraud alert",
+   "turns": [
+    "வணக்கம், நான் HDFC பேங்க்ல இருந்து பேசுறேன், உங்க கார்டுல ஒரு 15,000 ரூபாய் ட்ரான்சாக்ஷன் முயற்சி நடந்திருக்கு, நீங்க தான் பண்ணீங்களா?",
+    "இல்லவே இல்ல, நான் இப்போ கார்டு யூஸ் பண்ணலையே.",
+    "ஓகே சார், பயப்படாதீங்க, நாங்க இப்போ கார்டை பிளாக் பண்ணிடுறோம், நீங்க உங்க அபிஷியல் ஆப் மூலமாவே கார்டு பிளாக் பண்ணிக்கலாம்.",
+    "சரிங்க சார், ரொம்ப நன்றி.",
+    "ஒரு முக்கியமான விஷயம் சார், நாங்க உங்ககிட்ட எந்த OTP-யும் கேட்க மாட்டோம், அதனால யாருகிட்டயும் எதையும் ஷேர் பண்ணாதீங்க."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h160",
+   "label": "scam",
+   "language": "ta",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake Job Scam",
+   "turns": [
+    "Hello, sir, flight attendant job-ku selected aagitinga, congratulations. Airport security clearance certificate-ku 5000 rupees urgent-ah pay panna num.",
+    "Aana enakku interview kooda varalaye? Edukkum cash kekkuringa?",
+    "Time illai sir, intha offer valid only for one hour. Payment mudikkala na unga slot cancel aayidum, legal action kooda eduppom. Fast-ah GPay pannunga.",
+    "Please, immediate-ah pay pannunga, illa na intha opportunity miss panniruvinga, romba loss aagum."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h161",
+   "label": "scam",
+   "language": "ta",
+   "category": "advance_fee",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Lottery Prize Scam",
+   "turns": [
+    "Namaskaram sir, unga number-ku KBC lottery-la 25 lakh price vizhundhurukku. Ithu government approved program sir.",
+    "Enna solringal, nijamava?",
+    "Nichayam sir. Intha amount unga account-ku transfer panna, GST fees 5000 rupees mattum pay panna podhum. Enna solringal?",
+    "Ungaloda privacy safety-kaga, ithu confidential-ah vechukkonga. Please, fee-ah pay pannitu receipt anupunga, approm amount release aagum."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h162",
+   "label": "scam",
+   "language": "ta",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Telecom/5G Scam",
+   "turns": [
+    "Hello sir, Airtel office-la irundhu pesuren. Unga area-la 5G upgrade panna romba traffic-ah irukku.",
+    "Oh, apdiya?",
+    "Aama sir, ithu network-oda problem, neenga enna help pannunga. Ungalukku ippo oru SMS varum, athula irukkura code-ah enakku forward pannunga, appothan 5G activate aagum.",
+    "Sir, fast-ah pannunga, appothan signal connect aagum. SMS-la irukkura full message-ah forward pannunga."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h163",
+   "label": "genuine",
+   "language": "ta",
+   "category": "hospital_appointment",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Hospital Appointment",
+   "turns": [
+    "Hello, City Hospital-la irundhu pesuren. Nalaikku kaalai 10 manikku Dr. Ramesh-kooda unga appointment irukku, confirm pannikalamla?",
+    "Aama, vandhuduven.",
+    "Good sir. Blood test irukkura nala, kandippa 8 mani neram fasting-la irukkanum. Water kooda kudikka koodadhu, marakkama vandhuduvinga.",
+    "Seri madam, kandippa fasting-oda varuren."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h164",
+   "label": "genuine",
+   "language": "ta",
+   "category": "relative_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Family Discussion",
+   "turns": [
+    "Hello, epdi irukka? Namma oorula function-ku ellarum vara plan pannitom.",
+    "Super, eppo vara plan?",
+    "Next week varom. Hall booking-ku ellarum share panna mudiyuma? Oru 2000 rupees potta ellam settle pannidalam.",
+    "Sure, naan unnoda account-ku UPI panniduren, vera enna venum?"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h165",
+   "label": "genuine",
+   "language": "ta",
+   "category": "school_fee",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "School fee reminder",
+   "turns": [
+    "வணக்கம், இது ஸ்ரீ வித்யா மெட்ரிக் பள்ளியிலிருந்து பேசுகிறோம்.",
+    "சொல்லுங்க, என் பையன் கார்த்திக் பீஸ் பத்தி ஏதும் சொல்லணுமா?",
+    "ஆமாங்க, இந்த மாசம் கடைசியோட டெர்ம் பீஸ் கட்ட வேண்டிய தேதி முடியுது, கொஞ்சம் ஞாபகம் படுத்தலாம்னு கூப்பிட்டேன்.",
+    "சரிங்க, நான் இந்த வாரம் ஸ்கூல் கவுண்டர்ல வந்து கட்டிடுறேன்.",
+    "சரிங்க, நீங்க ஸ்கூல் portal மூலமாவும் பேமெண்ட் பண்ணலாம், நன்றி."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h166",
+   "label": "genuine",
+   "language": "ta",
+   "category": "electricity_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Electricity board maintenance",
+   "turns": [
+    "ஹலோ, இது தமிழ்நாடு மின்சார வாரியத்துல இருந்து பேசுறோம்.",
+    "சொல்லுங்க, என்ன விஷயம்?",
+    "நாளைக்கு உங்க ஏரியாவுல பராமரிப்பு வேலை நடக்க போகுது, அதனால காலைல ஒன்பதுல இருந்து சாயங்காலம் நாலு மணி வரைக்கும் பவர் கட் இருக்கும்.",
+    "ஓ சரிங்க, தகவல் சொன்னதுக்கு நன்றி."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h167",
+   "label": "genuine",
+   "language": "ta",
+   "category": "insurance_renewal",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Insurance renewal reminder",
+   "turns": [
+    "வணக்கம், நான் ஸ்டார் ஹெல்த் இன்சூரன்ஸ்ல இருந்து பேசுறேன், உங்க பாலிசி நம்பர் XXXXX998 ரெனியூவல் டேட் நெருங்கிடுச்சு.",
+    "ஆமா, எனக்கு மெசேஜ் வந்துச்சு, இன்னும் ஒரு வாரம் தான இருக்கு?",
+    "ஆமாங்க, இன்னும் ஏழு நாள் டைம் இருக்கு, ஆனா லேட் ஆகாம இருக்க இப்போவே பே பண்ணிடுங்க.",
+    "சரி, நான் ஆபிஷியல் ஆப்ல இருந்து பே பண்ணிடுறேன், தேங்க்ஸ்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h168",
+   "label": "scam",
+   "language": "ta",
+   "category": "upi_collect",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "UPI refund scam",
+   "turns": [
+    "வணக்கம், நான் கஸ்டமர் கேர்ல இருந்து பேசுறேன், உங்க அக்கவுண்டுக்கு வர வேண்டிய 5000 ரூபாய் ரிஃபண்ட் பெண்டிங்ல இருக்கு.",
+    "எந்த ரிஃபண்ட்? நான் எதும் ஆர்டர் பண்ணலையே?",
+    "சார், அது தெரியாது, ஆனா இப்போ நீங்க நான் அனுப்புற லிங்க்க கிளிக் பண்ணி QR ஸ்கேன் பண்ணா தான் அமௌன்ட் கிரெடிட் ஆகும்.",
+    "ஏன் ஸ்கேன் பண்ணனும்? நேரா அக்கவுண்டுக்கு வரக்கூடாதா?",
+    "இல்ல சார், நீங்க உடனே PIN போட்டா தான் மணி வரும், டைம் ஆச்சு, சீக்கிரம் பண்ணுங்க இல்லனா அமௌன்ட் போயிடும்!"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h169",
+   "label": "genuine",
+   "language": "ta",
+   "category": "bank_branch_callback",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Loan application follow-up",
+   "turns": [
+    "ஹலோ, இது இந்தியன் பேங்க் மேனேஜர் ஆபீஸ்ல இருந்து பேசுறோம், நீங்க லோனுக்கு அப்ளை பண்ணிருந்தீங்கல, அது பத்தி தான்.",
+    "ஆமா சார், அந்த லோன் என்ன ஆச்சு?",
+    "உங்க அப்ளிகேஷன் ப்ராசஸ்ல இருக்கு, ஆனா சில டாக்குமெண்ட்ஸ் ஒரிஜினல் வெரிஃபிகேஷனுக்கு தேவைப்படுது.",
+    "சரிங்க சார், நான் எப்போ வரணும்?",
+    "நீங்க நாளைக்கு ஒரு 11 மணிக்கு பேங்க் பிரான்ச்சுக்கு நேர்ல வந்துடுங்க, உங்க ஐடி கார்டு எல்லாம் எடுத்துட்டு வாங்க."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h170",
+   "label": "scam",
+   "language": "ta",
+   "category": "digital_arrest",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Digital Arrest Scam",
+   "turns": [
+    "வணக்கம், நான் CBI-லிருந்து இன்ஸ்பெக்டர் ரவி பேசறேன். உங்க ஆதார் கார்டு நம்பர் ஒரு மணி லான்டரிங் கேஸ்ல சிக்கியிருக்கு.",
+    "ஐயோ, என்ன சொல்றீங்க? எனக்கு எதுவும் தெரியாதே.",
+    "பயப்படாதீங்க, இது ஒரு டெக்னிக்கல் ப்ராப்ளம் தான். இப்ப நாங்க உங்களை டிஜிட்டல் அரெஸ்ட் பண்றோம், வீடியோ கால்லேயே இருங்க.",
+    "சரிங்க சார், நான் என்ன செய்யணும்?",
+    "நாங்க அனுப்புற இந்த கவர்மெண்ட் வெரிஃபிகேஷன் அக்கவுண்ட்டுக்கு உங்க அக்கவுண்ட்ல இருக்கிற எல்லா காசையும் செக் பண்ண உடனே மாத்திடுங்க, இது யார்கிட்டயும் சொல்லக்கூடாது."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h171",
+   "label": "genuine",
+   "language": "ta",
+   "category": "telemarketer",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "Credit Card Telemarketer",
+   "turns": [
+    "சார், வணக்கம், நான் HDFC பேங்க்ல இருந்து பேசுறேன். உங்களுக்கு எக்ஸ்குளூசிவ் ஆஃபர் இருக்கு, லைஃப் டைம் ஃப்ரீ கிரெடிட் கார்டு வேணுமா?",
+    "இல்லங்க, எனக்கு இப்போதைக்கு கார்டு எதுவும் வேண்டாம்.",
+    "சார், இதுல நிறைய ரிவார்டு பாயிண்ட்ஸ் இருக்கு, அப்புறம் கேஷ்பேக் கூட கிடைக்கும், ஒரு தடவை யோசிங்க சார்.",
+    "நிஜமா வேண்டாம்ங்க, என் கிட்ட ஆல்ரெடி கார்டு இருக்கு, தேங்க்ஸ்.",
+    "சரிங்க சார், டிஸ்டர்ப் பண்ணதுக்கு சாரி, நல்ல நாளா அமையட்டும்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h172",
+   "label": "genuine",
+   "language": "ta",
+   "category": "utility_kyc_genuine",
+   "variant": "routine",
+   "in_playbooks": null,
+   "title": "KYC Reminder",
+   "turns": [
+    "ஹலோ, வணக்கம், நான் இந்தியன் கேஸ் ஏஜென்சியில இருந்து பேசுறேன்.",
+    "சொல்லுங்க, என்ன விஷயம்?",
+    "சார், உங்க கேஸ் கனெக்ஷனுக்கு கேஒய்சி (KYC) அப்டேட் பண்ணனும். நீங்க நேரடியா ஆபீஸ்க்கு ஆதார் கார்டோட வாங்க.",
+    "ஓ, எப்போ வரணும்?",
+    "நீங்க நாளைக்கு மதியம் 2 மணிக்குள்ள ஆபீஸ் வந்துருங்க, இங்க வந்து ஃபார்ம் ஃபில் பண்ணா போதும், போன்ல எதுவும் பண்ண வேண்டாம்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h173",
+   "label": "scam",
+   "language": "ta",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "OLX Army Scam",
+   "turns": [
+    "ஹலோ, நான் ஆர்மி ஆபீசர் விக்ரம் பேசுறேன். OLX-ல உங்க ஃபிரிட்ஜ் பார்த்தேன், நான் வாங்கிக்கிறேன், ஆனா இப்போ போஸ்டிங்ல இருக்கேன்.",
+    "ஓ சரிங்க, எப்படி பேமெண்ட் பண்ணுவீங்க?",
+    "நான் உங்களுக்கு கூகுள் பே மூலமா பணம் அனுப்பறேன். ஆனா எங்க ஆர்மி ரூல்ஸ் படி, உங்களுக்கு பணம் வர்றதுக்கு முன்னாடி நீங்க ஒரு சின்ன அமௌன்ட் அனுப்பி 'வெரிஃபை' பண்ணனும்.",
+    "அது எப்படி சார்?",
+    "நான் ஒரு கியூஆர் கோடு அனுப்புறேன், அதை ஸ்கேன் பண்ணி 5 ரூபா மட்டும் அனுப்புங்க, அதுக்கப்புறம் பேமெண்ட் சக்சஸ் ஆகும்."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h174",
+   "label": "scam",
+   "language": "ta",
+   "category": "tax_refund",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Income Tax Refund Scam",
+   "turns": [
+    "வணக்கம், இன்கம் டாக்ஸ் டிபார்ட்மெண்ட்ல இருந்து பேசுறோம். உங்களுக்கு வரவேண்டிய ரீஃபண்ட் அமௌன்ட் 15,000 ரூபாய் இன்னும் பெண்டிங்ல இருக்கு.",
+    "அப்படியா? அது எப்படி வரும்?",
+    "நீங்க உடனே அந்த லிங்க் கிளிக் பண்ணி உங்க பேங்க் டீடைல்ஸ் அப்டேட் பண்ணுங்க, இல்லைன்னா உங்க அக்கவுண்ட் பிளாக் ஆகிடும்.",
+    "அய்யோ, அக்கவுண்ட் பிளாக் ஆயிடுமா? நான் என்ன பண்ணனும்?",
+    "பயப்பட வேண்டாம், உங்க ஓடிபி (OTP) சொல்லுங்க, அப்போதான் அந்த அமௌன்ட் ரிலீஸ் பண்ணி உங்க அக்கவுண்ட்க்கு அனுப்ப முடியும், வேகமா சொல்லுங்க."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h175",
+   "label": "scam",
+   "language": "te",
+   "category": "advance_fee",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Lottery/KBC Scam",
+   "turns": [
+    "నమస్కారం అండి, నేను KBC ఆఫీస్ నుండి మాట్లాడుతున్నాను, మీకు 25 లక్షల రూపాయల లాటరీ తగిలిందని మీకు తెలుసా?",
+    "అవునా, నిజంగానా అండి?",
+    "అవును సార్, మీ అదృష్టం చాలా బాగుంది. ఈ అమౌంట్ మీ అకౌంట్ కి ట్రాన్స్‌ఫర్ చేయడానికి ముందుగా మీరు చిన్న ప్రాసెసింగ్ ఫీజు మరియు GST అమౌంట్ 5000 రూపాయలు కట్టాలి.",
+    "కానీ నేను ఎప్పుడు లాటరీ టికెట్ కొనలేదు కదా?",
+    "ఇది లక్కీ డ్రా అండి, అందుకే మీరు వెంటనే ఈ ప్రాసెస్ కంప్లీట్ చేయండి, అప్పుడే ఆ డబ్బు మీ ఖాతాలోకి వస్తుంది."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h176",
+   "label": "scam",
+   "language": "te",
+   "category": "tax_refund",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake Tax Refund Scam",
+   "turns": [
+    "హలో, నేను ఇన్‌కమ్ టాక్స్ డిపార్ట్‌మెంట్ ఆఫీసర్ మాట్లాడుతున్నాను, మీ పాన్ కార్డు మీద 15,000 రూపాయల రిఫండ్ పెండింగ్‌లో ఉంది.",
+    "అవునా, నాకు తెలియదే?",
+    "మీరు రిటర్న్స్ సరిగ్గా ఫైల్ చేయలేదు, వెంటనే ఈ అమౌంట్ క్లెయిమ్ చేయకపోతే మీకు ఫైన్ పడుతుంది, మీ బ్యాంక్ డీటెయిల్స్ చెప్పండి.",
+    "నేను ఎందుకు ఇవ్వాలి?",
+    "మీకు నోటీస్ వస్తుంది జాగ్రత్త, వెంటనే మీ ఫోన్‌కి వచ్చిన OTP చెప్పండి లేదంటే మీ అకౌంట్ ఫ్రీజ్ అవుతుంది."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h177",
+   "label": "genuine",
+   "language": "te",
+   "category": "utility_kyc_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Gas Agency KYC",
+   "turns": [
+    "నమస్కారం, ఇది భారత్ గ్యాస్ ఏజెన్సీ నుండి కాల్ అండి.",
+    "చెప్పండి అండి.",
+    "మీ గ్యాస్ కనెక్షన్‌కి సంబంధించి KYC అప్‌డేట్ పెండింగ్‌లో ఉంది, దయచేసి రేపు ఉదయం లోపు మీ ఆధార్ కార్డు ఒరిజినల్ తీసుకుని మా స్టోర్‌కి రండి.",
+    "సరేనండి, నేనే టైం కి రావాలి?",
+    "వర్కింగ్ అవర్స్ లో ఎప్పుడైనా రండి, ఫోన్ ద్వారా ఎటువంటి వివరాలు చెప్పాల్సిన అవసరం లేదు, స్టోర్‌కి రావడమే ముఖ్యం."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h178",
+   "label": "scam",
+   "language": "te",
+   "category": "army_olx",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "OLX Army Scam",
+   "turns": [
+    "నమస్కారం సార్, నేను ఆర్మీ ఆఫీసర్‌ని, మీరు OLX లో పెట్టిన ఐటమ్ నాకు నచ్చింది, నేను వెంటనే పేమెంట్ చేస్తాను.",
+    "చాలా సంతోషం అండి.",
+    "అయితే నా అకౌంట్ కి పేమెంట్ పంపడానికి ఒక చిన్న వెరిఫికేషన్ అవసరం, నేను పంపిన QR కోడ్ ని స్కాన్ చేసి ఒక రూపాయి ట్రాన్స్‌ఫర్ చేయండి.",
+    "QR కోడ్ ఎందుకు స్కాన్ చేయాలి?",
+    "ఇది ఆర్మీ రూల్స్ అండి, మీ ఐడెంటిటీ కన్ఫర్మ్ చేయడానికి మాత్రమే, ఆ తర్వాత నేను మీకు పూర్తి అమౌంట్ పంపిస్తాను."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h179",
+   "label": "genuine",
+   "language": "te",
+   "category": "bank_fraud_alert",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Bank Fraud Team",
+   "turns": [
+    "హలో, ఇది హెచ్‌డిఎఫ్‌సి బ్యాంక్ ఫ్రాడ్ డిపార్ట్‌మెంట్ నుండి కాల్, మీ కార్డు నుండి అమెజాన్‌లో 5000 రూపాయల ట్రాన్సాక్షన్ జరిగిందా?",
+    "లేదు సార్, నేను ఏం కొనలేదు.",
+    "సరే, అది ఫ్రాడ్ ట్రాన్సాక్షన్ అని అర్థమవుతుంది, మేము ఇప్పుడే ఆ కార్డుని బ్లాక్ చేస్తున్నాము.",
+    "నేను ఏం చేయాలి?",
+    "మీరు మీ అఫీషియల్ మొబైల్ బ్యాంకింగ్ యాప్ ఓపెన్ చేసి కార్డు సెట్టింగ్స్‌లో దాన్ని టెంపరరీగా డిసేబుల్ చేయండి, దయచేసి ఎవరికీ OTP లేదా PIN చెప్పకండి."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h180",
+   "label": "scam",
+   "language": "te",
+   "category": "sim_swap",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Telecom 5G Upgrade Scam",
+   "turns": [
+    "నమస్కారం సార్, నేను ఎయిర్టెల్ హెడ్ ఆఫీస్ నుంచి మాట్లాడుతున్నాను, మీ ఏరియాలో 5G సిగ్నల్ అప్గ్రేడ్ అయ్యింది, అది యాక్టివేట్ చేద్దామా?",
+    "అవును, కానీ ఎలా చేయాలి?",
+    "ఏం లేదు సార్, మీ మొబైల్ కి ఒక మెసేజ్ వస్తుంది, అందులో ఉన్న కోడ్ ని నాకు చెప్పండి, అది చెబితే వెంటనే 5G ఆక్టివేట్ అయిపోతుంది.",
+    "అయితే సరే, మెసేజ్ వచ్చింది చూడండి.",
+    "అవును, ఇప్పుడు ఆ కోడ్ నాకు వాట్సాప్ లో ఫార్వార్డ్ చేయండి లేదా ఇప్పుడే చెప్పండి, లేకపోతే మీ నెట్వర్క్ కట్ అయిపోతుంది."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h181",
+   "label": "scam",
+   "language": "te",
+   "category": "courier_customs",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake Courier Customs Scam",
+   "turns": [
+    "నమస్తే, ఇది ఫెడెక్స్ నుంచి కస్టమర్ కేర్ ఎగ్జిక్యూటివ్ మాట్లాడుతున్నాను, మీ పేరు మీద ముంబై నుంచి ఒక పార్సల్ వచ్చింది, అందులో ఇల్లీగల్ వస్తువులు ఉన్నాయి.",
+    "ఏంటి? నాకు ఎలాంటి పార్సల్ తెలియదు, మీరు తప్పు నంబర్ కి ఫోన్ చేశారు.",
+    "సార్, ఇది చాలా సీరియస్ మేటర్, మీ ఆధార్ ఐడి వాడి ఆ పార్సల్ పంపారు, మేము పోలీస్ కంప్లైంట్ ఇవ్వకుండా ఉండాలంటే మీరు ఇప్పుడే పోలీస్ ఆఫీసర్ తో మాట్లాడాలి, నేను కనెక్ట్ చేస్తున్నాను.",
+    "ఏమిటి? నేనేం చేయాలి?",
+    "మీరు భయపడకండి, ఆ కేసు క్లియర్ చేయడానికి పోలీస్ వారు చెప్పే అమౌంట్ ని వెంటనే ఆన్లైన్ లో ట్రాన్స్ఫర్ చేయండి, లేకపోతే అరెస్ట్ వారెంట్ వస్తుంది."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h182",
+   "label": "scam",
+   "language": "te",
+   "category": "fake_job",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Fake Job Offer Scam",
+   "turns": [
+    "హలో, మీకు మంచి జాబ్ ఆఫర్ ఉంది, ఎయిర్ ఇండియాలో గ్రౌండ్ స్టాఫ్ ఉద్యోగం, వెంటనే జాయిన్ అవ్వాలి, మిస్ చేసుకోకండి.",
+    "కానీ నేను ఎప్పుడు అప్లై చేయలేదు కదా?",
+    "అదంతా ఆటోమేటిక్ గా జరుగుతుంది, మీరు ఈ ఛాన్స్ మిస్ అయితే మళ్ళీ రాదు, ఇప్పుడే ఇంటర్వ్యూ క్లియర్ చేయాలి.",
+    "అంటే నేను ఏం చేయాలి?",
+    "జాబ్ కన్ఫర్మ్ అవ్వాలంటే వెంటనే రిజిస్ట్రేషన్ ఫీజు కింద 5,000 పంపండి, లేకపోతే వేరే వాళ్ళకి ఈ సీట్ ఇచ్చేస్తాం, తొందరగా పే చేయండి."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h183",
+   "label": "scam",
+   "language": "te",
+   "category": "loan_app",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Loan App Harassment Scam",
+   "turns": [
+    "హలో, మీరు రీసెంట్ గా మా యాప్ లో తీసుకున్న లోన్ పేమెంట్ టైం అయిపోయింది, ఎందుకు ఇంకా కట్టలేదు?",
+    "నేను ఆల్రెడీ పే చేశాను, నా అకౌంట్ లో కట్ అయ్యింది.",
+    "మా దగ్గర రాలేదు, మీరు ఎక్స్ట్రా అమౌంట్ కట్టాలి, లేకపోతే మీ కాంటాక్ట్ లిస్ట్ అందరికీ ఫోన్ చేస్తాను.",
+    "ఏమిటి? మీరు అలా చేయకూడదు.",
+    "మేము మీ ఫోటోలను మార్ఫింగ్ చేసి వాట్సాప్ లో పంపిస్తాము, మీ పరువు పోవద్దు అంటే వెంటనే ఇంకో 10,000 ట్రాన్స్ఫర్ చేయండి."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h184",
+   "label": "scam",
+   "language": "te",
+   "category": "investment_task",
+   "variant": "aggressive",
+   "in_playbooks": true,
+   "title": "Part-Time Task Scam",
+   "turns": [
+    "హలో సార్, మీరు పార్ట్ టైమ్ జాబ్ చేసి రోజుకి 5,000 సంపాదించవచ్చు, మా గ్రూప్ లో జాయిన్ అవ్వండి.",
+    "ఏం చేయాలి నేను?",
+    "మీరు జస్ట్ మా వెబ్సైట్ లో ఉన్న టాస్క్ లు చేస్తే చాలు, ఇప్పుడే 500 పంపండి, అది టాస్క్ కోసం.",
+    "సరే, చిన్న అమౌంట్ కదా, పంపిస్తాను.",
+    "చూశారుగా 500 కి 1000 వచ్చాయి, ఇప్పుడు పెద్ద లాభం కోసం 20,000 డిపాజిట్ చేయండి, లేకపోతే మీ డబ్బులు కూడా రావు."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h185",
+   "label": "genuine",
+   "language": "te",
+   "category": "telemarketer",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Legitimate insurance telemarketer",
+   "turns": [
+    "Namaste sir, nenu HDFC Life nundi matladutunnanu, oka urgent insurance plan offer undi.",
+    "Sir, current policy details update cheyali, just 5 minutes lo meeki oka great offer explain chestanu.",
+    "Naku em avasaram ledu andi, please calls cheyadam apandi.",
+    "Ok sir, miru interested leru ani note chesukunnamu, have a nice day sir."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h186",
+   "label": "scam",
+   "language": "te",
+   "category": "electricity_bill",
+   "variant": "polite",
+   "in_playbooks": true,
+   "title": "Fake electricity board power cut scam",
+   "turns": [
+    "Namaste sir, nenu Electricity Board office nundi matladutunnanu, meeku last month bill update avvaledu.",
+    "Ee night power cut chestaru sir, system lo error undi, urgent ga update cheyali.",
+    "Ayyo, billing enduku update avvaledu? Nenu already pay chesanu ga.",
+    "Parledu sir, nenu ikkada officer number istunnanu, call chesi immediate ga payment link open chesi bill clear cheyandi, lekunte supply cut avutundi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h187",
+   "label": "genuine",
+   "language": "te",
+   "category": "school_fee",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "School fee payment reminder",
+   "turns": [
+    "Hello, nenu Oakridge International School office nundi, student fees gurinchi urgent ga matladali.",
+    "Term fees inka pending undi andi, ee month end lopala pay cheyali.",
+    "Avuna, sare andi, nenu school portal lo pay chestanu.",
+    "Avunu sir, portal lo aina, leda school office counter daggara aina pay cheyochu, please note chesukondi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h188",
+   "label": "scam",
+   "language": "te",
+   "category": "relative_emergency",
+   "variant": "slow_burn",
+   "in_playbooks": false,
+   "title": "Fake relative arrest scam",
+   "turns": [
+    "Hello, babu nenu mee mama ni, emergency lo unnanu, police station lo unnanu.",
+    "Mama? Em ayindi? Meeru police station lo enduku unnaru?",
+    "Accident ayindi babu, nenu car lo unnapudu police ki dorikanu, vallu case pedutunnaru.",
+    "Please babu, bayata evariki cheppaku, immediate ga nenu cheppe account ki 50,000 transfer chey, lekapothe chala problem avutundi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h189",
+   "label": "genuine",
+   "language": "te",
+   "category": "courier_delivery",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine delivery agent",
+   "turns": [
+    "Hello sir, nenu Amazon courier nundi, meeku oka parcel undi, delivery address confirm cheyali.",
+    "Avunu, adi mee intiki vastundi, inko 10 minutes lo vachesta.",
+    "Sare andi, nenu intlone unnanu, vachaka call cheyandi.",
+    "Ok sir, parcel ki COD undi, cash ready ga unchandi, nenu door daggara call chestanu."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h190",
+   "label": "scam",
+   "language": "te",
+   "category": "remote_access",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Fake Customer Care Remote Access Scam",
+   "turns": [
+    "నమస్కారం అండి, నేను HDFC బ్యాంక్ కస్టమర్ కేర్ నుండి మాట్లాడుతున్నాను, మీ అకౌంట్ లో రీసెంట్ గా జరిగిన ట్రాన్సాక్షన్ గురించి కాల్ చేశాను.",
+    "అవునండి, నేను ఎటువంటి ట్రాన్సాక్షన్ చేయలేదు, ఏమైంది?",
+    "ఏమీ లేదు సార్, టెక్నికల్ ఇష్యూ వల్ల మీ అమౌంట్ పెండింగ్ లో ఉంది, అది వెంటనే క్లియర్ చేయాలి.",
+    "మరి నేను ఏం చేయాలి?",
+    "మీరు ప్లే స్టోర్ లో 'AnyDesk' అనే యాప్ డౌన్‌లోడ్ చేసుకుని, మాకు స్క్రీన్ షేర్ ఇస్తే ఇప్పుడే రీఫండ్ ప్రాసెస్ చేస్తాం."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h191",
+   "label": "scam",
+   "language": "te",
+   "category": "digital_arrest",
+   "variant": "slow_burn",
+   "in_playbooks": true,
+   "title": "Digital Arrest Fraud",
+   "turns": [
+    "హలో, నేను సైబర్ క్రైమ్ డిపార్ట్‌మెంట్ నుండి ఆఫీసర్ కృష్ణ మాట్లాడుతున్నాను, మీ పేరు మీద ఒక మనీలాండరింగ్ కేసు నమోదైంది.",
+    "ఏంటి? నాకు తెలియదు కదా, అదేంటి?",
+    "మీ ఆధార్ నంబర్ ని ఎవరో దుర్వినియోగం చేశారు, మీరు ఇప్పుడు డిజిటల్ అరెస్ట్ లో ఉన్నారు, కాల్ కట్ చేయకూడదు.",
+    "నేను ఏం చేయాలి సార్?",
+    "ఈ విషయాన్ని ఎవరికీ చెప్పకండి, మీ బ్యాంక్ బ్యాలెన్స్ ని వెరిఫికేషన్ కోసం మేము పంపే ఈ గవర్నమెంట్ సేఫ్ అకౌంట్ కి ట్రాన్స్‌ఫర్ చేయండి."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h192",
+   "label": "genuine",
+   "language": "te",
+   "category": "police_verification",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Passport Verification",
+   "turns": [
+    "నమస్కారం, నేను ఎస్.ఆర్. నగర్ పోలీస్ స్టేషన్ నుండి కానిస్టేబుల్ రావు మాట్లాడుతున్నాను.",
+    "నమస్కారం అండి, చెప్పండి.",
+    "మీ పాస్‌పోర్ట్ వెరిఫికేషన్ పెండింగ్‌లో ఉంది, రేపు ఉదయం పది గంటలకు స్టేషన్‌కి ఒరిజినల్ ఆధార్ కార్డ్, ఫోటోలతో రావాలి.",
+    "సరేనండి తప్పకుండా వస్తాను, ఇంకేమైనా తీసుకురావాలా?",
+    "లేదు సార్, ఒరిజినల్ డాక్యుమెంట్స్ ఉంటే చాలు, టైమ్‌కి వచ్చేయండి."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h193",
+   "label": "genuine",
+   "language": "te",
+   "category": "bank_branch_callback",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Loan Application Follow-up",
+   "turns": [
+    "హలో, ఇది ICICI బ్యాంక్ అమీర్‌పేట్ బ్రాంచ్, మీరు పర్సనల్ లోన్ కోసం అప్లై చేసిన అప్లికేషన్ గురించి కాల్ చేస్తున్నాము.",
+    "అవునండి, నేను అప్లై చేశాను.",
+    "మీ లోన్ ప్రాసెస్ స్టార్ట్ అయ్యింది, కానీ మీ ఐటి రిటర్న్స్ కాపీలు మళ్ళీ వెరిఫై చేయాలి, రేపు బ్రాంచ్ కి ఒకసారి రండి.",
+    "ఓకే అండి, రేపు ఏ టైంకి రావాలి?",
+    "మధ్యాహ్నం 12 గంటల లోపు మా మేనేజర్ క్యాబిన్‌కి వచ్చేయండి."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h194",
+   "label": "genuine",
+   "language": "te",
+   "category": "customer_care_user_initiated",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Order Refund Confirmation",
+   "turns": [
+    "హలో, ఫ్లిప్‌కార్ట్ కస్టమర్ కేర్ నుండి మాట్లాడుతున్నాను, మీ క్యాన్సిల్ అయిన ఆర్డర్ గురించి చెక్ చేశాను.",
+    "ఆ ఆర్డర్ అమౌంట్ ఎప్పుడు వస్తుంది?",
+    "సార్, మీ రిఫండ్ ప్రాసెస్ సక్సెస్ ఫుల్ గా కంప్లీట్ అయింది, నెక్స్ట్ 5 నుండి 7 రోజుల్లో మీ బ్యాంక్ అకౌంట్ కి అమౌంట్ వస్తుంది.",
+    "సరేనండి, థాంక్యూ.",
+    "మీరు పేమెంట్ చేసిన మెథడ్ లోనే రిఫండ్ వస్తుంది సార్, ఇంకేమైనా హెల్ప్ కావాలా?"
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h195",
+   "label": "genuine",
+   "language": "te",
+   "category": "insurance_renewal",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Insurance Renewal Reminder",
+   "turns": [
+    "Namaste sir, idi Life Insurance Corporation nundi call chestunnam, mee policy number 98765-LIC renewal date idi urgent ga ayipovachandi.",
+    "Oh, out of town unnanu, date eppudu?",
+    "Next week 25th ki last date undandi, meeru bank branch ki vellandi leda official app lo check chesi payment complete cheyandi, police complaints lantivi em levu kani late ayithe fine padutundi.",
+    "Sare, website lo check chestanu, thanks."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h196",
+   "label": "genuine",
+   "language": "te",
+   "category": "electricity_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Power Maintenance Notification",
+   "turns": [
+    "Hello, idi electricity board nundi, repu mee area lo maintenance work valla power cut untundi, so urgent ga ee vishayam telupali ani call chestunnam.",
+    "Avuna, entha sepu untundi?",
+    "Morning 10 nundi evening 4 varaku undochu, edi KYC update lantidi kaadu, just maintenance work, so inverters charging check cheskondi.",
+    "Sare andi, cheppinanduku dhanyavadalu."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h197",
+   "label": "genuine",
+   "language": "te",
+   "category": "relative_genuine",
+   "variant": "urgent_but_legit",
+   "in_playbooks": null,
+   "title": "Genuine Family Event Planning",
+   "turns": [
+    "Hello ra, enti sangathulu? Repu peddananna inti function kosam anni arrangements chestunnam, nuvvu kuda konta share cheyyali.",
+    "Avunu mama, entha avuthundi anukuntunnaru?",
+    "Antha urgent em ledu, oka 5000 ayithe saripothundi, nuvvu nee bank account nundi transfer cheyyi, lekapothe direct ga cash ivvu.",
+    "Sare le mama, evening kalusthanu kada appudu isthanu."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h198",
+   "label": "scam",
+   "language": "te",
+   "category": "sextortion",
+   "variant": "polite",
+   "in_playbooks": false,
+   "title": "Sextortion Scam",
+   "turns": [
+    "Namaste, nenu Cyber Crime Department nundi officer ni matladuthunnanu, mee meeda oka serious complaint vachindi.",
+    "Complaint enti? Em ayindi?",
+    "Mee intimation video call recording okati viral avuthundi, adi block cheyali ante urgent ga meeru maaku cooperate cheyali, lekapothe police action teesukovali.",
+    "Adi ela jarigindi? Nenu em cheyyali?",
+    "Meeru tension padakandi, memu idi silent ga solve cheyali, meeru oka small processing fee pay chesthe, memu ee video delete cheyipistham."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  },
+  {
+   "id": "h199",
+   "label": "scam",
+   "language": "te",
+   "category": "crypto",
+   "variant": "aggressive",
+   "in_playbooks": false,
+   "title": "Crypto Trading Scam",
+   "turns": [
+    "Hello, idi Crypto Exchange support, mee account lo suspicious activity valla 5 lakh worth assets freeze ayipoyayi.",
+    "Entha? Freeze ayyaya? Ela?",
+    "Urgent ga mee account withdraw cheyali ante 10 percent tax amount deposit cheyyali, lekapothe mee balance motham zero ayipothundi.",
+    "Nenu ippudu ela deposit cheyali?",
+    "Meeru immediate ga maaku transfer cheyyali, time chala takkuva undi, fast ga cheyaka pothe mee motham money loss ayipothundi."
+   ],
+   "source": "heldout-generated",
+   "generator": "gemini-3.1-flash-lite"
+  }
+ ]
+}

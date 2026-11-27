@@ -83,6 +83,18 @@ export type ServerEvent =
       analysis: Analysis;
       playbooks: Playbook[];
       turns: number;
+      stage?: "fast" | "second_opinion";
+      model?: string | null;
+      decision?: { p_scam: number; model: string } | null;
+      held?: boolean;
+    }
+  | {
+      type: "second_opinion";
+      model: string | null;
+      latency_ms: number;
+      risk_level: RiskLevel | null;
+      risk_score: number | null;
+      final_level: RiskLevel;
     }
   | { type: "intervene"; text: string; risk_score: number }
   | { type: "verification"; check: ClaimCheck }

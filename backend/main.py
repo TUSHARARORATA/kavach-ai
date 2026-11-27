@@ -3,8 +3,10 @@
 Run locally:   uvicorn main:app --reload --port 8080
 On Cloud Run:  the Dockerfile starts it and Cloud Run provides $PORT.
 """
+import asyncio
 import json
 import logging
+import random
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -106,6 +108,54 @@ def eval_results():
     if not path.exists():
         return {"available": False}
     return {"available": True, **json.loads(path.read_text())}
+
+
+_live_eval_lock = asyncio.Lock()
+HELDOUT_PATH = Path(__file__).parent / "eval" / "datasets" / "heldout.json"
+
+
+@app.post("/api/eval/live")
+async def live_eval(request: Request, n: int = 8):
+    """Run Kavach right now on N random held-out calls it was never tuned on (half scam, half genuine)."""
+    rate_limit(request, limit=3)
+    need_gemini()
+    if _live_eval_lock.locked():
+        raise HTTPException(status_code=429, detail="A live evaluation is already running - try again in a few seconds")
+    from eval.run_eval import flagged, run_call  # noqa: PLC0415 - eval code is only needed here
+
+    items = json.loads(HELDOUT_PATH.read_text(encoding="utf-8"))["items"]
+    n = max(2, min(n, 12))
+    rng = random.Random()
+    pool = {lbl: [i for i in items if i["label"] == lbl] for lbl in ("scam", "genuine")}
+    chosen = rng.sample(pool["scam"], n // 2) + rng.sample(pool["genuine"], n - n // 2)
+    rng.shuffle(chosen)
+    started = time.perf_counter()
+    sem = asyncio.Semaphore(4)
+
+    async def one(item: dict) -> dict:
+        async with sem:
+            try:
+                row = await run_call(gemini, item)
+            except Exception as e:
+                row = {k: item.get(k) for k in ("id", "label", "language", "category", "title")} | {"error": str(e)[:120]}
+            flag = None if row.get("error") else flagged(row, "kavach")
+            return {
+                **{k: row.get(k) for k in ("id", "label", "language", "category", "in_playbooks", "title", "fast_level", "p_scam", "second_model", "final_level", "rules_level", "error")},
+                "flagged": flag,
+                "correct": None if flag is None else flag == (row["label"] == "scam"),
+                "first_line": (item["turns"] or [""])[0][:160],
+            }
+
+    async with _live_eval_lock:
+        results = await asyncio.gather(*[one(i) for i in chosen])
+    scored = [r for r in results if r["correct"] is not None]
+    return {
+        "n": len(results),
+        "scored": len(scored),
+        "correct": sum(r["correct"] for r in scored),
+        "elapsed_s": round(time.perf_counter() - started, 1),
+        "items": results,
+    }
 
 
 @app.post("/api/guardian/new")

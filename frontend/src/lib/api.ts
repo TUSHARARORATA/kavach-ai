@@ -51,23 +51,68 @@ export const api = {
     }).then((r) => parse<Complaint>(r)),
   playbookLibrary: () => fetch(`${API_BASE}/api/playbooks`).then((r) => parse<Playbook[]>(r)),
   evalResults: () => fetch(`${API_BASE}/api/eval-results`).then((r) => parse<EvalResults>(r)),
+  liveEval: (n = 8) => fetch(`${API_BASE}/api/eval/live?n=${n}`, { method: "POST" }).then((r) => parse<LiveEval>(r)),
 };
+
+export interface Score {
+  n: number;
+  confusion: { tp: number; fn: number; fp: number; tn: number };
+  detection_rate: number | null;
+  detection_ci: [number, number] | null;
+  false_alarm_rate: number | null;
+  false_alarm_ci: [number, number] | null;
+  precision: number | null;
+  f1: number | null;
+  accuracy: number;
+}
+
+export interface EvalSet {
+  set: string;
+  mode: "call" | "stream";
+  n: number;
+  scams: number;
+  genuine: number;
+  systems: Record<string, Score | null>;
+  slices: Record<string, Record<string, Score | null>>;
+  latency?: {
+    first_warning_s: { p50: number; p95: number; n: number } | null;
+    gemini_confirm_s: { p50: number; p95: number; n: number } | null;
+    gemini_share: number | null;
+    analyses_total: number;
+  };
+}
 
 export interface EvalResults {
   available: boolean;
-  model?: string;
   generated_at?: string;
-  scam_count?: number;
-  genuine_count?: number;
-  detection_rate?: number;
-  false_alarm_rate?: number;
-  caution_on_genuine_rate?: number;
-  first_warning_p50_s?: number;
-  first_warning_p95_s?: number;
-  within_5s_rate?: number;
-  gemini_confirm_p50_s?: number;
-  gemini_share?: number;
-  analyses_total?: number;
-  analyses_from_gemini?: number;
-  mode?: string;
+  systems?: Record<string, string>;
+  models?: { fast: string[]; decision: string; second_opinion: string[]; embeddings: string };
+  sets?: Record<string, EvalSet>;
+  noise_pairs?: { pairs: number; same_verdict_rate: number } | null;
+}
+
+export interface LiveEvalItem {
+  id: string;
+  label: "scam" | "genuine";
+  language: string;
+  category: string;
+  in_playbooks: boolean | null;
+  title: string;
+  fast_level?: string;
+  p_scam?: number | null;
+  second_model?: string | null;
+  final_level?: string;
+  rules_level?: string;
+  error?: string | null;
+  flagged: boolean | null;
+  correct: boolean | null;
+  first_line: string;
+}
+
+export interface LiveEval {
+  n: number;
+  scored: number;
+  correct: number;
+  elapsed_s: number;
+  items: LiveEvalItem[];
 }

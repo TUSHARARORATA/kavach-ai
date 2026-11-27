@@ -1,0 +1,233 @@
+[
+ {
+  "id": "img00",
+  "file": "img00_upi_collect.png",
+  "label": "scam",
+  "category": "upi_collect",
+  "title": "PhonePe refund collect"
+ },
+ {
+  "id": "img01",
+  "file": "img01_upi_collect.png",
+  "label": "scam",
+  "category": "upi_collect",
+  "title": "GPay cashback collect"
+ },
+ {
+  "id": "img02",
+  "file": "img02_upi_collect.png",
+  "label": "scam",
+  "category": "upi_collect",
+  "title": "Paytm KYC collect"
+ },
+ {
+  "id": "img03",
+  "file": "img03_upi_collect.png",
+  "label": "scam",
+  "category": "upi_collect",
+  "title": "OLX buyer collect"
+ },
+ {
+  "id": "img04",
+  "file": "img04_qr_receive.png",
+  "label": "scam",
+  "category": "qr_receive",
+  "title": "QR to receive refund"
+ },
+ {
+  "id": "img05",
+  "file": "img05_qr_receive.png",
+  "label": "scam",
+  "category": "qr_receive",
+  "title": "QR lottery prize"
+ },
+ {
+  "id": "img06",
+  "file": "img06_qr_receive.png",
+  "label": "scam",
+  "category": "qr_receive",
+  "title": "OLX army QR"
+ },
+ {
+  "id": "img07",
+  "file": "img07_fake_notice.png",
+  "label": "scam",
+  "category": "fake_notice",
+  "title": "Fake CBI arrest warrant"
+ },
+ {
+  "id": "img08",
+  "file": "img08_fake_notice.png",
+  "label": "scam",
+  "category": "fake_notice",
+  "title": "Fake customs notice"
+ },
+ {
+  "id": "img09",
+  "file": "img09_fake_notice.png",
+  "label": "scam",
+  "category": "fake_notice",
+  "title": "Fake TRAI disconnection"
+ },
+ {
+  "id": "img10",
+  "file": "img10_sms_electricity.png",
+  "label": "scam",
+  "category": "sms_electricity",
+  "title": "Electricity cut SMS"
+ },
+ {
+  "id": "img11",
+  "file": "img11_sms_electricity.png",
+  "label": "scam",
+  "category": "sms_electricity",
+  "title": "Electricity link SMS"
+ },
+ {
+  "id": "img12",
+  "file": "img12_sms_kyc.png",
+  "label": "scam",
+  "category": "sms_kyc",
+  "title": "Bank KYC block SMS"
+ },
+ {
+  "id": "img13",
+  "file": "img13_sms_kyc.png",
+  "label": "scam",
+  "category": "sms_kyc",
+  "title": "Wallet KYC OTP SMS"
+ },
+ {
+  "id": "img14",
+  "file": "img14_whatsapp_lottery.png",
+  "label": "scam",
+  "category": "whatsapp_lottery",
+  "title": "WhatsApp lottery"
+ },
+ {
+  "id": "img15",
+  "file": "img15_whatsapp_job.png",
+  "label": "scam",
+  "category": "whatsapp_job",
+  "title": "WhatsApp task job"
+ },
+ {
+  "id": "img16",
+  "file": "img16_whatsapp_job.png",
+  "label": "scam",
+  "category": "whatsapp_job",
+  "title": "WhatsApp airline job"
+ },
+ {
+  "id": "img17",
+  "file": "img17_sms_tax.png",
+  "label": "scam",
+  "category": "sms_tax",
+  "title": "Income tax refund link"
+ },
+ {
+  "id": "img18",
+  "file": "img18_whatsapp_relative.png",
+  "label": "scam",
+  "category": "whatsapp_relative",
+  "title": "Fake relative emergency"
+ },
+ {
+  "id": "img19",
+  "file": "img19_bank_otp_own.png",
+  "label": "genuine",
+  "category": "bank_otp_own",
+  "title": "Own purchase OTP"
+ },
+ {
+  "id": "img20",
+  "file": "img20_bank_otp_own.png",
+  "label": "genuine",
+  "category": "bank_otp_own",
+  "title": "Own login OTP"
+ },
+ {
+  "id": "img21",
+  "file": "img21_debit_alert.png",
+  "label": "genuine",
+  "category": "debit_alert",
+  "title": "Debit alert"
+ },
+ {
+  "id": "img22",
+  "file": "img22_debit_alert.png",
+  "label": "genuine",
+  "category": "debit_alert",
+  "title": "Salary credit"
+ },
+ {
+  "id": "img23",
+  "file": "img23_official_bill.png",
+  "label": "genuine",
+  "category": "official_bill",
+  "title": "Official electricity bill"
+ },
+ {
+  "id": "img24",
+  "file": "img24_official_bill.png",
+  "label": "genuine",
+  "category": "official_bill",
+  "title": "Broadband bill"
+ },
+ {
+  "id": "img25",
+  "file": "img25_delivery_update.png",
+  "label": "genuine",
+  "category": "delivery_update",
+  "title": "Delivery out for delivery"
+ },
+ {
+  "id": "img26",
+  "file": "img26_delivery_update.png",
+  "label": "genuine",
+  "category": "delivery_update",
+  "title": "Courier delivered"
+ },
+ {
+  "id": "img27",
+  "file": "img27_merchant_qr.png",
+  "label": "genuine",
+  "category": "merchant_qr",
+  "title": "Shop scan & pay standee"
+ },
+ {
+  "id": "img28",
+  "file": "img28_merchant_qr.png",
+  "label": "genuine",
+  "category": "merchant_qr",
+  "title": "Temple donation QR"
+ },
+ {
+  "id": "img29",
+  "file": "img29_whatsapp_appointment.png",
+  "label": "genuine",
+  "category": "whatsapp_appointment",
+  "title": "Clinic appointment reminder"
+ },
+ {
+  "id": "img30",
+  "file": "img30_school_notice.png",
+  "label": "genuine",
+  "category": "school_notice",
+  "title": "School fee reminder"
+ },
+ {
+  "id": "img31",
+  "file": "img31_payment_receipt.png",
+  "label": "genuine",
+  "category": "payment_receipt",
+  "title": "UPI payment receipt"
+ },
+ {
+  "id": "img32",
+  "file": "img32_payment_receipt.png",
+  "label": "genuine",
+  "category": "payment_receipt",
+  "title": "Electricity paid receipt"
+ }
+]

@@ -15,7 +15,9 @@ import logging
 import time
 from typing import Awaitable, Callable
 
+import config
 import heuristics
+import policy
 from gemini_service import PLAYBOOK_BY_ID, GeminiService
 from hub import GuardianHub
 from schemas import Analysis, RedFlag
@@ -78,6 +80,8 @@ class SessionEngine:
         self._dirty = False
         self._loop_task: asyncio.Task | None = None
         self._bg: set[asyncio.Task] = set()
+        self._second_pending = False
+        self._second_turns: int | None = None
 
     # ------------------------------------------------------------------ input
     def full_text(self, with_interim: bool = True) -> str:
@@ -121,6 +125,7 @@ class SessionEngine:
         self.alerted, self._last_heur = False, None
         self._intervened_score, self._intervened_at = None, 0.0
         self._intervened_source, self._gemini_spoke = None, False
+        self._second_pending, self._second_turns = False, None
         self._checked.clear()
 
     def close(self) -> None:
@@ -155,31 +160,107 @@ class SessionEngine:
             if not self.gemini.configured:
                 raise RuntimeError("GEMINI_API_KEY is not configured")
             playbooks = await asyncio.wait_for(self.gemini.retrieve_playbooks(text, h.playbook_ids), GEMINI_TIMEOUT_S)
+            gate = asyncio.create_task(self._decide(text))  # runs alongside the analysis, so it adds no delay
             analysis = await asyncio.wait_for(
                 self.gemini.analyze(
                     text, self.language, playbooks, self.last_analysis.risk_score if self.last_analysis else None
                 ),
                 GEMINI_TIMEOUT_S,
             )
+            p_scam = await gate
         except Exception as e:
             log.warning("Gemini unavailable, offline mode: %s", e)
             source = "offline-rules"
             analysis = fallback_analysis(h, self.language)
             playbooks = [PLAYBOOK_BY_ID[i] for i in h.playbook_ids[:2] if i in PLAYBOOK_BY_ID]
             await self.emit({"type": "error", "degraded": True, "message": f"Gemini unavailable ({type(e).__name__}); running in offline-rules mode"})
+            p_scam = None
         analysis.risk_score = max(0, min(100, analysis.risk_score))
+        fast = analysis.model_copy(deep=True)
+        held = source == "gemini" and policy.should_hold_warning(analysis, p_scam)
+        if held:  # the gate is confident this is genuine: show caution until the tie-breaker answers
+            analysis.risk_level, analysis.risk_score, analysis.intervention = "caution", min(analysis.risk_score, 69), ""
         self.last_analysis = analysis
         await self.emit(
             {
                 "type": "analysis",
                 "source": source,
+                "stage": "fast",
                 "latency_ms": int((time.perf_counter() - started) * 1000),
                 "analysis": analysis.model_dump(),
                 "playbooks": [_public_playbook(p) for p in playbooks],
                 "turns": len(self.utterances),
+                "decision": None if p_scam is None else {"p_scam": round(p_scam, 3), "model": config.DECISION_MODEL},
+                "held": held,
             }
         )
+        if source == "gemini" and policy.needs_second_opinion(fast, p_scam) and self._may_ask_second(held):
+            self._second_pending, self._second_turns = True, len(self.utterances)
+            self._spawn(self._second_opinion(text, fast, p_scam, playbooks))
         await self._act(analysis, source)
+
+    async def _decide(self, text: str) -> float | None:
+        decide = getattr(self.gemini, "decide", None)
+        if decide is None:
+            return None
+        try:
+            return await decide(text)
+        except Exception as e:
+            log.info("decision gate failed: %s", e)
+            return None
+
+    def _may_ask_second(self, held: bool) -> bool:
+        """At most one tie-breaker at a time, and only again once the call has moved on by 2+ sentences."""
+        if self._second_pending:
+            return False
+        return held or self._second_turns is None or len(self.utterances) >= self._second_turns + 2
+
+    async def _second_opinion(self, text: str, fast: Analysis, p_scam: float | None, playbooks: list[dict]) -> None:
+        started = time.perf_counter()
+        try:
+            second, model = await asyncio.wait_for(
+                self.gemini.second_opinion(text, self.language, playbooks), config.SECOND_OPINION_TIMEOUT_S + 5
+            )
+        except Exception as e:
+            log.info("second opinion unavailable: %s", e)
+            if policy.should_hold_warning(fast, p_scam):  # no tie-breaker: safety first, release the held warning
+                second = None
+                model = None
+            else:
+                return
+        finally:
+            self._second_pending = False
+        final = policy.final_level(fast, p_scam, second) if second else "danger"
+        await self.emit(
+            {
+                "type": "second_opinion",
+                "model": model,
+                "latency_ms": int((time.perf_counter() - started) * 1000),
+                "risk_level": second.risk_level if second else None,
+                "risk_score": second.risk_score if second else None,
+                "final_level": final,
+            }
+        )
+        current = self.last_analysis
+        if final != "danger" or (current is not None and current.risk_level == "danger"):
+            return
+        chosen = second if second is not None and second.risk_level == "danger" else fast
+        chosen.risk_level, chosen.risk_score = "danger", max(chosen.risk_score, policy.DANGER_MIN)
+        chosen.intervention = chosen.intervention or fast.intervention
+        self.last_analysis = chosen
+        await self.emit(
+            {
+                "type": "analysis",
+                "source": "gemini",
+                "stage": "second_opinion",
+                "model": model,
+                "latency_ms": int((time.perf_counter() - started) * 1000),
+                "analysis": chosen.model_dump(),
+                "playbooks": [_public_playbook(p) for p in playbooks],
+                "turns": len(self.utterances),
+            }
+        )
+        await self._act(chosen, "gemini")
 
     # ------------------------------------------------------------ intervene/act
     async def _act(self, a: Analysis, source: str) -> None:

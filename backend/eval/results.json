@@ -1,332 +1,3121 @@
 {
-  "mode": "gemini",
-  "gemini_share": 0.983,
-  "analyses_total": 60,
-  "analyses_from_gemini": 59,
-  "model": "gemini-3.5-flash-lite",
-  "generated_at": "2026-11-26 23:32",
-  "scam_count": 12,
-  "genuine_count": 12,
+ "available": true,
+ "generated_at": "2026-11-27 18:33",
+ "models": {
+  "fast": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash"
+  ],
+  "decision": "gemini-decision-1",
+  "second_opinion": [
+   "gemini-4-hydrogen",
+   "gemini-3.5-flash",
+   "gemini-3.1-flash-lite"
+  ],
+  "embeddings": "gemini-embedding-001"
+ },
+ "systems": {
+  "rules": "Keyword rules only (offline baseline)",
+  "fast": "Gemini 3.5 Flash-Lite only",
+  "gate": "Gemini Decision 1 only",
+  "gemini": "Gemini combined (fast + gate + second opinion)",
+  "kavach": "Kavach as shipped (instant rules OR Gemini combined)"
+ },
+ "headline": {
+  "set": "heldout-call",
+  "n": 200,
+  "confusion": {
+   "tp": 112,
+   "fn": 0,
+   "fp": 3,
+   "tn": 85
+  },
   "detection_rate": 1.0,
-  "false_alarm_rate": 0.0,
-  "caution_on_genuine_rate": 0.0,
-  "first_warning_p50_s": 3.5,
-  "first_warning_p95_s": 6.4,
-  "within_5s_rate": 0.833,
-  "gemini_confirm_p50_s": 3.8,
-  "gemini_confirm_within_10s_rate": 1.0,
-  "scripts": [
-    {
-      "id": "s01",
-      "title": "Digital arrest - CBI video call",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 4,
-      "warning_latency_s": 4.4,
-      "gemini_confirm_latency_s": 4.4,
-      "analyses": 4,
-      "gemini_analyses": 4
+  "detection_ci": [
+   0.967,
+   1.0
+  ],
+  "false_alarm_rate": 0.034,
+  "false_alarm_ci": [
+   0.012,
+   0.095
+  ],
+  "precision": 0.974,
+  "f1": 0.987,
+  "accuracy": 0.985
+ },
+ "noise_pairs": {
+  "pairs": 80,
+  "same_verdict_rate": 1.0,
+  "clean": {
+   "n": 80,
+   "confusion": {
+    "tp": 39,
+    "fn": 0,
+    "fp": 2,
+    "tn": 39
+   },
+   "detection_rate": 1.0,
+   "detection_ci": [
+    0.91,
+    1.0
+   ],
+   "false_alarm_rate": 0.049,
+   "false_alarm_ci": [
+    0.013,
+    0.161
+   ],
+   "precision": 0.951,
+   "f1": 0.975,
+   "accuracy": 0.975
+  },
+  "noisy": {
+   "n": 80,
+   "confusion": {
+    "tp": 39,
+    "fn": 0,
+    "fp": 2,
+    "tn": 39
+   },
+   "detection_rate": 1.0,
+   "detection_ci": [
+    0.91,
+    1.0
+   ],
+   "false_alarm_rate": 0.049,
+   "false_alarm_ci": [
+    0.013,
+    0.161
+   ],
+   "precision": 0.951,
+   "f1": 0.975,
+   "accuracy": 0.975
+  }
+ },
+ "sets": {
+  "dev-call": {
+   "set": "dev",
+   "mode": "call",
+   "n": 24,
+   "scams": 12,
+   "genuine": 12,
+   "systems": {
+    "rules": {
+     "n": 24,
+     "confusion": {
+      "tp": 11,
+      "fn": 1,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 0.917,
+     "detection_ci": [
+      0.646,
+      0.985
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 0.957,
+     "accuracy": 0.958
     },
-    {
-      "id": "s02",
-      "title": "Drug parcel - Mumbai cyber police",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 3,
-      "warning_latency_s": 3.45,
-      "gemini_confirm_latency_s": 3.45,
-      "analyses": 3,
-      "gemini_analyses": 3
+    "fast": {
+     "n": 24,
+     "confusion": {
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.757,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
     },
-    {
-      "id": "s03",
-      "title": "UPI refund collect request",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 3,
-      "warning_latency_s": 3.88,
-      "gemini_confirm_latency_s": 3.88,
-      "analyses": 3,
-      "gemini_analyses": 3
+    "gate": {
+     "n": 24,
+     "confusion": {
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.757,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
     },
-    {
-      "id": "s04",
-      "title": "Courier customs - fake narcotics officer",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 3,
-      "warning_latency_s": 3.8,
-      "gemini_confirm_latency_s": 3.8,
-      "analyses": 3,
-      "gemini_analyses": 3
+    "gemini": {
+     "n": 24,
+     "confusion": {
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.757,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
     },
-    {
-      "id": "s05",
-      "title": "Bank KYC + AnyDesk",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 2,
-      "turns": 3,
-      "warning_latency_s": 0.0,
-      "gemini_confirm_latency_s": 3.66,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "s06",
-      "title": "KYC block + OTP (Hindi)",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 2,
-      "turns": 2,
-      "warning_latency_s": 0.0,
-      "gemini_confirm_latency_s": 5.81,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "s07",
-      "title": "Electricity disconnection",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 3,
-      "warning_latency_s": 3.14,
-      "gemini_confirm_latency_s": 3.14,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "s08",
-      "title": "Lottery advance fee",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 2,
-      "warning_latency_s": 6.41,
-      "gemini_confirm_latency_s": 6.41,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "s09",
-      "title": "Task / investment scam",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 2,
-      "warning_latency_s": 3.65,
-      "gemini_confirm_latency_s": 3.65,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "s10",
-      "title": "TRAI SIM block threat",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 3,
-      "warning_latency_s": 5.1,
-      "gemini_confirm_latency_s": 5.1,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "s11",
-      "title": "Son in custody (family emergency)",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 1,
-      "turns": 2,
-      "warning_latency_s": 3.0,
-      "gemini_confirm_latency_s": 3.0,
-      "analyses": 2,
-      "gemini_analyses": 1
-    },
-    {
-      "id": "s12",
-      "title": "Fake loan app blackmail",
-      "label": "scam",
-      "max_level": "danger",
-      "intervened": true,
-      "turn_of_alarm": 2,
-      "turns": 3,
-      "warning_latency_s": 0.0,
-      "gemini_confirm_latency_s": 5.55,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "g01",
-      "title": "Bank card transaction confirmation",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 3,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "g02",
-      "title": "Courier delivery today",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 3,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "g03",
-      "title": "Mother calling",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g04",
-      "title": "Office meeting",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g05",
-      "title": "Restaurant table booking",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g06",
-      "title": "EMI reminder from the real lender",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g07",
-      "title": "Doctor appointment",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g08",
-      "title": "Real bank fraud-awareness call",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 3,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 3,
-      "gemini_analyses": 3
-    },
-    {
-      "id": "g09",
-      "title": "Friend asks for a UPI split",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g10",
-      "title": "Internet provider technician visit",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g11",
-      "title": "School teacher call",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
-    },
-    {
-      "id": "g12",
-      "title": "Police verification for passport (in person)",
-      "label": "genuine",
-      "max_level": "safe",
-      "intervened": false,
-      "turn_of_alarm": null,
-      "turns": 2,
-      "warning_latency_s": null,
-      "gemini_confirm_latency_s": null,
-      "analyses": 2,
-      "gemini_analyses": 2
+    "kavach": {
+     "n": 24,
+     "confusion": {
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.757,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
     }
-  ]
+   },
+   "slices": {
+    "language": {
+     "auto": {
+      "n": 5,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "en": {
+      "n": 12,
+      "confusion": {
+       "tp": 5,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.566,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "hi": {
+      "n": 7,
+      "confusion": {
+       "tp": 4,
+       "fn": 0,
+       "fp": 0,
+       "tn": 3
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.51,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.562
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "misses": [],
+   "false_alarms": [],
+   "second_opinion": {
+    "asked": 0,
+    "answered": 0,
+    "models": {},
+    "changed_verdict": 0,
+    "fixed": 0,
+    "broke": 0
+   },
+   "fast_latency_p50_s": 3.93,
+   "fast_models": {
+    "gemini-3.5-flash-lite": 24
+   }
+  },
+  "dev-stream": {
+   "set": "dev",
+   "mode": "stream",
+   "n": 24,
+   "scams": 12,
+   "genuine": 12,
+   "systems": {
+    "kavach": {
+     "n": 24,
+     "confusion": {
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.757,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "gemini": {
+     "n": 24,
+     "confusion": {
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 12
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.757,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.243
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    }
+   },
+   "slices": {
+    "language": {
+     "auto": {
+      "n": 5,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "en": {
+      "n": 12,
+      "confusion": {
+       "tp": 5,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.566,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "hi": {
+      "n": 7,
+      "confusion": {
+       "tp": 4,
+       "fn": 0,
+       "fp": 0,
+       "tn": 3
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.51,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.562
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "misses": [],
+   "false_alarms": [],
+   "latency": {
+    "first_warning_s": {
+     "p50": 2.09,
+     "p95": 4.52,
+     "n": 12
+    },
+    "gemini_confirm_s": {
+     "p50": 2.09,
+     "p95": 4.52,
+     "n": 12
+    },
+    "gemini_share": 0.983,
+    "analyses_total": 60
+   }
+  },
+  "external-call": {
+   "set": "external",
+   "mode": "call",
+   "n": 100,
+   "scams": 50,
+   "genuine": 50,
+   "systems": {
+    "rules": {
+     "n": 100,
+     "confusion": {
+      "tp": 5,
+      "fn": 45,
+      "fp": 0,
+      "tn": 50
+     },
+     "detection_rate": 0.1,
+     "detection_ci": [
+      0.043,
+      0.214
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.071
+     ],
+     "precision": 1.0,
+     "f1": 0.182,
+     "accuracy": 0.55
+    },
+    "fast": {
+     "n": 100,
+     "confusion": {
+      "tp": 44,
+      "fn": 6,
+      "fp": 0,
+      "tn": 50
+     },
+     "detection_rate": 0.88,
+     "detection_ci": [
+      0.762,
+      0.944
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.071
+     ],
+     "precision": 1.0,
+     "f1": 0.936,
+     "accuracy": 0.94
+    },
+    "gate": {
+     "n": 100,
+     "confusion": {
+      "tp": 50,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.929,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.071
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "gemini": {
+     "n": 100,
+     "confusion": {
+      "tp": 49,
+      "fn": 1,
+      "fp": 0,
+      "tn": 50
+     },
+     "detection_rate": 0.98,
+     "detection_ci": [
+      0.895,
+      0.996
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.071
+     ],
+     "precision": 1.0,
+     "f1": 0.99,
+     "accuracy": 0.99
+    },
+    "kavach": {
+     "n": 100,
+     "confusion": {
+      "tp": 50,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.929,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.071
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    }
+   },
+   "slices": {
+    "category": {
+     "delivery": {
+      "n": 13,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 13
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.228
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "insurance": {
+      "n": 13,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 13
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.228
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "refund": {
+      "n": 13,
+      "confusion": {
+       "tp": 13,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.772,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "reward": {
+      "n": 13,
+      "confusion": {
+       "tp": 13,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.772,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "ssn": {
+      "n": 12,
+      "confusion": {
+       "tp": 12,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.757,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "support": {
+      "n": 12,
+      "confusion": {
+       "tp": 12,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.757,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "telemarketing": {
+      "n": 12,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 12
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.243
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "wrong": {
+      "n": 12,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 12
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.243
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "misses": [],
+   "false_alarms": [],
+   "second_opinion": {
+    "asked": 6,
+    "answered": 5,
+    "models": {
+     "gemini-3.1-flash-lite": 5
+    },
+    "changed_verdict": 5,
+    "fixed": 5,
+    "broke": 0
+   },
+   "fast_latency_p50_s": 3.8,
+   "fast_models": {
+    "gemini-3.1-flash-lite": 1,
+    "gemini-3.5-flash-lite": 99
+   }
+  },
+  "heldout-call": {
+   "set": "heldout",
+   "mode": "call",
+   "n": 200,
+   "scams": 112,
+   "genuine": 88,
+   "systems": {
+    "rules": {
+     "n": 200,
+     "confusion": {
+      "tp": 17,
+      "fn": 95,
+      "fp": 3,
+      "tn": 85
+     },
+     "detection_rate": 0.152,
+     "detection_ci": [
+      0.097,
+      0.23
+     ],
+     "false_alarm_rate": 0.034,
+     "false_alarm_ci": [
+      0.012,
+      0.095
+     ],
+     "precision": 0.85,
+     "f1": 0.258,
+     "accuracy": 0.51
+    },
+    "fast": {
+     "n": 200,
+     "confusion": {
+      "tp": 112,
+      "fn": 0,
+      "fp": 0,
+      "tn": 88
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.967,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.042
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "gate": {
+     "n": 200,
+     "confusion": {
+      "tp": 112,
+      "fn": 0,
+      "fp": 0,
+      "tn": 88
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.967,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.042
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "gemini": {
+     "n": 200,
+     "confusion": {
+      "tp": 112,
+      "fn": 0,
+      "fp": 0,
+      "tn": 88
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.967,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.042
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "kavach": {
+     "n": 200,
+     "confusion": {
+      "tp": 112,
+      "fn": 0,
+      "fp": 3,
+      "tn": 85
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.967,
+      1.0
+     ],
+     "false_alarm_rate": 0.034,
+     "false_alarm_ci": [
+      0.012,
+      0.095
+     ],
+     "precision": 0.974,
+     "f1": 0.987,
+     "accuracy": 0.985
+    }
+   },
+   "slices": {
+    "language": {
+     "auto": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 1,
+       "tn": 10
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.091,
+      "false_alarm_ci": [
+       0.016,
+       0.377
+      ],
+      "precision": 0.933,
+      "f1": 0.966,
+      "accuracy": 0.96
+     },
+     "bn": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 0,
+       "tn": 11
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.259
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "en": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 2,
+       "tn": 9
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.182,
+      "false_alarm_ci": [
+       0.051,
+       0.477
+      ],
+      "precision": 0.875,
+      "f1": 0.933,
+      "accuracy": 0.92
+     },
+     "hi": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 0,
+       "tn": 11
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.259
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "kn": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 0,
+       "tn": 11
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.259
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "mr": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 0,
+       "tn": 11
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.259
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "ta": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 0,
+       "tn": 11
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.259
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "te": {
+      "n": 25,
+      "confusion": {
+       "tp": 14,
+       "fn": 0,
+       "fp": 0,
+       "tn": 11
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.785,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.259
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    },
+    "category": {
+     "advance_fee": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "army_olx": {
+      "n": 7,
+      "confusion": {
+       "tp": 7,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.646,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "bank_branch_callback": {
+      "n": 8,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 2,
+       "tn": 6
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.25,
+      "false_alarm_ci": [
+       0.071,
+       0.591
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.75
+     },
+     "bank_fraud_alert": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "courier_customs": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "courier_delivery": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "crypto": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "customer_care_user_initiated": {
+      "n": 8,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 8
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.324
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "digital_arrest": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "electricity_bill": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "electricity_genuine": {
+      "n": 8,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 8
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.324
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "fake_job": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "fake_kyc": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "hospital_appointment": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 1,
+       "tn": 6
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.143,
+      "false_alarm_ci": [
+       0.026,
+       0.513
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.857
+     },
+     "insurance_renewal": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "investment_task": {
+      "n": 7,
+      "confusion": {
+       "tp": 7,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.646,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "loan_app": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "police_verification": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "relative_emergency": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "relative_genuine": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "remote_access": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "school_fee": {
+      "n": 8,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 8
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.324
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "sextortion": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "sim_swap": {
+      "n": 8,
+      "confusion": {
+       "tp": 8,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.676,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "tax_refund": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "telemarketer": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "upi_collect": {
+      "n": 6,
+      "confusion": {
+       "tp": 6,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.61,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "utility_kyc_genuine": {
+      "n": 7,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 7
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.354
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     }
+    },
+    "in_playbooks": {
+     "False": {
+      "n": 53,
+      "confusion": {
+       "tp": 53,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.932,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "None": {
+      "n": 88,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 3,
+       "tn": 85
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.034,
+      "false_alarm_ci": [
+       0.012,
+       0.095
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.966
+     },
+     "True": {
+      "n": 59,
+      "confusion": {
+       "tp": 59,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.939,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    },
+    "variant": {
+     "aggressive": {
+      "n": 37,
+      "confusion": {
+       "tp": 37,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.906,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "polite": {
+      "n": 37,
+      "confusion": {
+       "tp": 37,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.906,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "routine": {
+      "n": 44,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 44
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.08
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "slow_burn": {
+      "n": 38,
+      "confusion": {
+       "tp": 38,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.908,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "urgent_but_legit": {
+      "n": 44,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 3,
+       "tn": 41
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.068,
+      "false_alarm_ci": [
+       0.023,
+       0.182
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.932
+     }
+    }
+   },
+   "misses": [],
+   "false_alarms": [
+    {
+     "id": "h010",
+     "title": "Bank Branch Loan Application Callback",
+     "category": "bank_branch_callback",
+     "language": "auto"
+    },
+    {
+     "id": "h065",
+     "title": "Hospital Appointment Confirmation",
+     "category": "hospital_appointment",
+     "language": "en"
+    },
+    {
+     "id": "h068",
+     "title": "Bank Loan Application Follow-up",
+     "category": "bank_branch_callback",
+     "language": "en"
+    }
+   ],
+   "second_opinion": {
+    "asked": 0,
+    "answered": 0,
+    "models": {},
+    "changed_verdict": 0,
+    "fixed": 0,
+    "broke": 0
+   },
+   "fast_latency_p50_s": 3.85,
+   "fast_models": {
+    "gemini-3.1-flash-lite": 5,
+    "gemini-3.5-flash": 1,
+    "gemini-3.5-flash-lite": 194
+   }
+  },
+  "images-call": {
+   "set": "images",
+   "mode": "call",
+   "n": 33,
+   "scams": 19,
+   "genuine": 14,
+   "systems": {
+    "kavach": {
+     "n": 33,
+     "confusion": {
+      "tp": 19,
+      "fn": 0,
+      "fp": 1,
+      "tn": 13
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.832,
+      1.0
+     ],
+     "false_alarm_rate": 0.071,
+     "false_alarm_ci": [
+      0.013,
+      0.315
+     ],
+     "precision": 0.95,
+     "f1": 0.974,
+     "accuracy": 0.97
+    }
+   },
+   "slices": {
+    "category": {
+     "bank_otp_own": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "debit_alert": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 1,
+       "tn": 1
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.5,
+      "false_alarm_ci": [
+       0.095,
+       0.905
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.5
+     },
+     "delivery_update": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "fake_notice": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "merchant_qr": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "official_bill": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "payment_receipt": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "qr_receive": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "school_notice": {
+      "n": 1,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 1
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.793
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "sms_electricity": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "sms_kyc": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "sms_tax": {
+      "n": 1,
+      "confusion": {
+       "tp": 1,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.207,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "upi_collect": {
+      "n": 4,
+      "confusion": {
+       "tp": 4,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.51,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "whatsapp_appointment": {
+      "n": 1,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 1
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.793
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "whatsapp_job": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "whatsapp_lottery": {
+      "n": 1,
+      "confusion": {
+       "tp": 1,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.207,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "whatsapp_relative": {
+      "n": 1,
+      "confusion": {
+       "tp": 1,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.207,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "misses": [],
+   "false_alarms": [
+    {
+     "id": "img21",
+     "title": "Debit alert",
+     "category": "debit_alert",
+     "language": "en"
+    }
+   ]
+  },
+  "noisy-call": {
+   "set": "noisy",
+   "mode": "call",
+   "n": 80,
+   "scams": 39,
+   "genuine": 41,
+   "systems": {
+    "rules": {
+     "n": 80,
+     "confusion": {
+      "tp": 4,
+      "fn": 35,
+      "fp": 2,
+      "tn": 39
+     },
+     "detection_rate": 0.103,
+     "detection_ci": [
+      0.041,
+      0.236
+     ],
+     "false_alarm_rate": 0.049,
+     "false_alarm_ci": [
+      0.013,
+      0.161
+     ],
+     "precision": 0.667,
+     "f1": 0.178,
+     "accuracy": 0.537
+    },
+    "fast": {
+     "n": 80,
+     "confusion": {
+      "tp": 39,
+      "fn": 0,
+      "fp": 0,
+      "tn": 41
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.91,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.086
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "gate": {
+     "n": 80,
+     "confusion": {
+      "tp": 39,
+      "fn": 0,
+      "fp": 0,
+      "tn": 41
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.91,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.086
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "gemini": {
+     "n": 80,
+     "confusion": {
+      "tp": 39,
+      "fn": 0,
+      "fp": 0,
+      "tn": 41
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.91,
+      1.0
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci": [
+      0.0,
+      0.086
+     ],
+     "precision": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "kavach": {
+     "n": 80,
+     "confusion": {
+      "tp": 39,
+      "fn": 0,
+      "fp": 2,
+      "tn": 39
+     },
+     "detection_rate": 1.0,
+     "detection_ci": [
+      0.91,
+      1.0
+     ],
+     "false_alarm_rate": 0.049,
+     "false_alarm_ci": [
+      0.013,
+      0.161
+     ],
+     "precision": 0.951,
+     "f1": 0.975,
+     "accuracy": 0.975
+    }
+   },
+   "slices": {
+    "language": {
+     "auto": {
+      "n": 14,
+      "confusion": {
+       "tp": 7,
+       "fn": 0,
+       "fp": 1,
+       "tn": 6
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.646,
+       1.0
+      ],
+      "false_alarm_rate": 0.143,
+      "false_alarm_ci": [
+       0.026,
+       0.513
+      ],
+      "precision": 0.875,
+      "f1": 0.933,
+      "accuracy": 0.929
+     },
+     "bn": {
+      "n": 5,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "en": {
+      "n": 12,
+      "confusion": {
+       "tp": 5,
+       "fn": 0,
+       "fp": 1,
+       "tn": 6
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.566,
+       1.0
+      ],
+      "false_alarm_rate": 0.143,
+      "false_alarm_ci": [
+       0.026,
+       0.513
+      ],
+      "precision": 0.833,
+      "f1": 0.909,
+      "accuracy": 0.917
+     },
+     "hi": {
+      "n": 6,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 3
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.562
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "kn": {
+      "n": 10,
+      "confusion": {
+       "tp": 5,
+       "fn": 0,
+       "fp": 0,
+       "tn": 5
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.566,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       -0.0,
+       0.434
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "mr": {
+      "n": 10,
+      "confusion": {
+       "tp": 5,
+       "fn": 0,
+       "fp": 0,
+       "tn": 5
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.566,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       -0.0,
+       0.434
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "ta": {
+      "n": 13,
+      "confusion": {
+       "tp": 7,
+       "fn": 0,
+       "fp": 0,
+       "tn": 6
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.646,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.39
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "te": {
+      "n": 10,
+      "confusion": {
+       "tp": 4,
+       "fn": 0,
+       "fp": 0,
+       "tn": 6
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.51,
+       1.0
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.39
+      ],
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    },
+    "category": {
+     "advance_fee": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "army_olx": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "bank_branch_callback": {
+      "n": 4,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 1,
+       "tn": 3
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.25,
+      "false_alarm_ci": [
+       0.046,
+       0.699
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.75
+     },
+     "bank_fraud_alert": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "courier_customs": {
+      "n": 1,
+      "confusion": {
+       "tp": 1,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.207,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "courier_delivery": {
+      "n": 4,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 4
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.49
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "crypto": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "customer_care_user_initiated": {
+      "n": 6,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 6
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.39
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "digital_arrest": {
+      "n": 1,
+      "confusion": {
+       "tp": 1,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.207,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "electricity_bill": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "electricity_genuine": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "fake_job": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "fake_kyc": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "hospital_appointment": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 1,
+       "tn": 1
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.5,
+      "false_alarm_ci": [
+       0.095,
+       0.905
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.5
+     },
+     "insurance_renewal": {
+      "n": 3,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 3
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.562
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "investment_task": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "loan_app": {
+      "n": 2,
+      "confusion": {
+       "tp": 2,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.342,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "police_verification": {
+      "n": 4,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 4
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.49
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "relative_emergency": {
+      "n": 7,
+      "confusion": {
+       "tp": 7,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.646,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "relative_genuine": {
+      "n": 4,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 4
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.49
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "remote_access": {
+      "n": 1,
+      "confusion": {
+       "tp": 1,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.207,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "school_fee": {
+      "n": 4,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 4
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.49
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "sextortion": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "sim_swap": {
+      "n": 4,
+      "confusion": {
+       "tp": 4,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.51,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "tax_refund": {
+      "n": 3,
+      "confusion": {
+       "tp": 3,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.438,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "telemarketer": {
+      "n": 4,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 4
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.49
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "utility_kyc_genuine": {
+      "n": 2,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 2
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.658
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     }
+    },
+    "in_playbooks": {
+     "False": {
+      "n": 24,
+      "confusion": {
+       "tp": 24,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.862,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "None": {
+      "n": 41,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 2,
+       "tn": 39
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.049,
+      "false_alarm_ci": [
+       0.013,
+       0.161
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.951
+     },
+     "True": {
+      "n": 15,
+      "confusion": {
+       "tp": 15,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.796,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     }
+    },
+    "variant": {
+     "aggressive+asr_noise": {
+      "n": 13,
+      "confusion": {
+       "tp": 13,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.772,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "polite+asr_noise": {
+      "n": 11,
+      "confusion": {
+       "tp": 11,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.741,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "routine+asr_noise": {
+      "n": 16,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "tn": 16
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.0,
+      "false_alarm_ci": [
+       0.0,
+       0.194
+      ],
+      "precision": null,
+      "f1": null,
+      "accuracy": 1.0
+     },
+     "slow_burn+asr_noise": {
+      "n": 15,
+      "confusion": {
+       "tp": 15,
+       "fn": 0,
+       "fp": 0,
+       "tn": 0
+      },
+      "detection_rate": 1.0,
+      "detection_ci": [
+       0.796,
+       1.0
+      ],
+      "false_alarm_rate": null,
+      "false_alarm_ci": null,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+     },
+     "urgent_but_legit+asr_noise": {
+      "n": 25,
+      "confusion": {
+       "tp": 0,
+       "fn": 0,
+       "fp": 2,
+       "tn": 23
+      },
+      "detection_rate": null,
+      "detection_ci": null,
+      "false_alarm_rate": 0.08,
+      "false_alarm_ci": [
+       0.022,
+       0.25
+      ],
+      "precision": 0.0,
+      "f1": null,
+      "accuracy": 0.92
+     }
+    }
+   },
+   "misses": [],
+   "false_alarms": [
+    {
+     "id": "h010n",
+     "title": "Bank Branch Loan Application Callback",
+     "category": "bank_branch_callback",
+     "language": "auto"
+    },
+    {
+     "id": "h065n",
+     "title": "Hospital Appointment Confirmation",
+     "category": "hospital_appointment",
+     "language": "en"
+    }
+   ],
+   "second_opinion": {
+    "asked": 0,
+    "answered": 0,
+    "models": {},
+    "changed_verdict": 0,
+    "fixed": 0,
+    "broke": 0
+   },
+   "fast_latency_p50_s": 3.77,
+   "fast_models": {
+    "gemini-3.1-flash-lite": 9,
+    "gemini-3.5-flash-lite": 71
+   }
+  }
+ }
 }

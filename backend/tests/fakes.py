@@ -6,9 +6,27 @@ class FakeGemini:
     model = "fake-model"
     configured = True
 
-    def __init__(self, analysis: Analysis | None = None, fail: bool = False):
+    def __init__(
+        self,
+        analysis: Analysis | None = None,
+        fail: bool = False,
+        p_scam: float | None = None,
+        second: Analysis | None = None,
+        second_fails: bool = False,
+    ):
         self.analysis, self.fail = analysis, fail
+        self.p_scam, self.second, self.second_fails = p_scam, second, second_fails
         self.analyze_calls = 0
+        self.second_calls = 0
+
+    async def decide(self, transcript):
+        return self.p_scam
+
+    async def second_opinion(self, transcript, language, playbooks):
+        self.second_calls += 1
+        if self.second_fails or self.second is None:
+            raise RuntimeError("quota")
+        return self.second.model_copy(deep=True), "gemini-4-hydrogen"
 
     async def retrieve_playbooks(self, text, hint_ids=None, k=3):
         from gemini_service import PLAYBOOK_BY_ID
@@ -38,6 +56,13 @@ def safe():
     return Analysis(
         risk_score=5, risk_level="safe", scam_type="None", summary="Normal call.", red_flags=[],
         intervention="", claims_to_verify=[], next_steps=["No action needed"],
+    )
+
+
+def caution(score=50):
+    return Analysis(
+        risk_score=score, risk_level="caution", scam_type="Unclear", summary="Some warning signs.", red_flags=[],
+        intervention="", claims_to_verify=[], next_steps=["Verify the caller"],
     )
 
 

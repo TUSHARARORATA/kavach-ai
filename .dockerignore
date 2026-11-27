@@ -8,3 +8,7 @@ backend/static
 **/__pycache__
 .pytest_cache
 tools
+backend/eval/images
+backend/eval/runs
+backend/eval/datasets/.heldout_cache.jsonl
+backend/tests

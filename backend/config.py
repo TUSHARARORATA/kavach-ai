@@ -35,4 +35,8 @@ def chain_for(available: list[str]) -> list[str]:
 
 TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
 EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
+DECISION_MODEL = os.getenv("GEMINI_DECISION_MODEL", "gemini-decision-1")
+# Tie-breaker when the fast analyst is unsure. Free tier allows hydrogen 20 calls/day, so it falls back down the list.
+SECOND_OPINION_CHAIN = ["gemini-4-hydrogen", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
+SECOND_OPINION_TIMEOUT_S = 40.0
 TTS_VOICE = os.getenv("GEMINI_TTS_VOICE", "Kore")
