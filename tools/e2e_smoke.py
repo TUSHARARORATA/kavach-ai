@@ -73,6 +73,12 @@ def main() -> None:
         user.screenshot(path="/tmp/kavach-complaint.png")
         print("complaint tab: OK")
 
+        # Measured results with per-slice breakdown and the live-eval button
+        user.get_by_text("Measured on data Kavach was never tuned on").wait_for(timeout=10000)
+        user.get_by_role("tab", name="By call type").click()
+        user.get_by_role("button", name="Run live eval").wait_for()
+        print("eval card: OK")
+
         # Screenshot Check tab shows the inspector
         user.get_by_role("tab", name="Screenshot Check").click()
         user.wait_for_selector("text=No item inspected yet")

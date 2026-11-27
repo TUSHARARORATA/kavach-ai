@@ -139,14 +139,14 @@ function SliceRow({ name, m }: { name: string; m: Score }) {
   const label = genuineOnly ? `${pct(m.false_alarm_rate)} false alarms` : scamOnly ? `${pct(m.detection_rate)} caught` : `${pct(m.detection_rate)} caught · ${pct(m.false_alarm_rate)} false alarms`;
   return (
     <li className="flex items-center gap-2 text-xs">
-      <span className="w-40 shrink-0 truncate capitalize text-gray-300" title={name}>
+      <span className="w-28 shrink-0 truncate capitalize text-gray-300 sm:w-44" title={name}>
         {name}
       </span>
-      <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-gray-800" aria-hidden>
+      <span className="relative h-2 min-w-10 flex-1 overflow-hidden rounded-full bg-gray-800" aria-hidden>
         <span className={`absolute inset-y-0 left-0 rounded-full ${genuineOnly ? "bg-sky-400" : "bg-emerald-400"}`} style={{ width: `${Math.round(value * 100)}%` }} />
       </span>
-      <span className="w-48 shrink-0 text-right text-gray-400">
-        {label} <span className="text-gray-600">n={m.n}</span>
+      <span className="shrink-0 whitespace-nowrap text-right text-gray-400">
+        {label} <span className="hidden text-gray-600 sm:inline">n={m.n}</span>
       </span>
     </li>
   );
