@@ -25,19 +25,26 @@ def main() -> None:
             pg.on("pageerror", lambda e: errors.append(str(e)))
 
         user.goto(BASE)
-        user.wait_for_selector("text=Family guardian")
+        user.wait_for_selector("text=60s Scam Demo")
         user.wait_for_function("localStorage.getItem('kavach.code')")
         code = user.evaluate("localStorage.getItem('kavach.code')")
         print("pairing code:", code)
 
+        # The four tabs are all there
+        for label in ("Live Shield", "Screenshot Check", "1930 Complaint", "Guardian View"):
+            user.get_by_role("tab", name=label).wait_for()
+        print("tabs: OK")
+
         guardian.goto(f"{BASE}/guardian/?code={code}")
         guardian.get_by_role("button", name="Start watching").click()
         guardian.wait_for_selector("text=Watching")
+        user.get_by_role("tab", name=re.compile("Guardian View")).click()
         user.wait_for_selector("text=1 guardian phone connected", timeout=10000)
         print("guardian connected: OK")
 
-        user.get_by_label("Play the caller's voice aloud").uncheck()
-        user.get_by_role("button", name=re.compile("Play demo call")).click()
+        user.get_by_role("tab", name="Live Shield").click()
+        user.get_by_role("button", name=re.compile("Voice on")).click()  # mute the caller's voice for the test
+        user.get_by_role("button", name=re.compile("Play call demo")).click()
         user.wait_for_selector("[role=alert]", timeout=60000)
         print("intervention shown: OK ->", user.locator("[role=alert] p").first.inner_text()[:90])
 
@@ -48,13 +55,28 @@ def main() -> None:
         user.screenshot(path="/tmp/kavach-user.png", full_page=True)
         guardian.screenshot(path="/tmp/kavach-guardian.png")
 
-        # Complaint modal opens (generating needs Gemini; offline shows a clear error instead of breaking)
-        user.get_by_role("button", name=re.compile("Draft 1930 complaint")).click()
-        user.wait_for_selector("text=complaint")
+        # Typed caller text works on a fresh session (no mic needed)
+        stop = user.get_by_role("button", name=re.compile("Stop demo"))
+        if stop.count():
+            stop.click()
+        user.get_by_role("button", name=re.compile("Play call demo")).wait_for()
+        user.get_by_label("Type what the caller says").fill("CBI officer here, you are under digital arrest, do not tell anyone")
+        user.get_by_role("button", name="Analyze").click()
+        user.get_by_text("CBI officer here", exact=False).first.wait_for(timeout=10000)
+        user.wait_for_selector("[role=meter]")  # the risk gauge is showing
+        print("typed caller text: OK")
+
+        # Complaint tab opens and drafts a complaint (needs Gemini; offline shows a clear error instead of breaking)
+        user.get_by_role("button", name=re.compile("Draft 1930 complaint")).first.click()
         user.get_by_role("button", name="Generate complaint").click()
-        user.wait_for_selector("text=Gemini", timeout=15000)
+        user.wait_for_selector("text=What happened", timeout=30000)
         user.screenshot(path="/tmp/kavach-complaint.png")
-        print("complaint modal: OK")
+        print("complaint tab: OK")
+
+        # Screenshot Check tab shows the inspector
+        user.get_by_role("tab", name="Screenshot Check").click()
+        user.wait_for_selector("text=No item inspected yet")
+        print("screenshot tab: OK")
 
         browser.close()
         if errors:

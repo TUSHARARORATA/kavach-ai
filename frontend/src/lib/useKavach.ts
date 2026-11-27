@@ -85,6 +85,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
   const lastFinalAtRef = useRef(0);
   const lastInterimSentRef = useRef(0);
   const demoAbortRef = useRef(false);
+  const typedSessionRef = useRef(false); // true while the user is typing caller sentences by hand
   const optsRef = useRef(opts);
   useEffect(() => {
     optsRef.current = opts; // keep the latest guardian code / name available to callbacks
@@ -302,6 +303,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
       }
       stopSpeaking();
       demoAbortRef.current = true;
+      typedSessionRef.current = false;
       langRef.current = language;
       resetView();
       patch({ error: null, listening: true });
@@ -355,6 +357,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
       stopListening();
       stopSpeaking();
       demoAbortRef.current = false;
+      typedSessionRef.current = false;
       langRef.current = script.kavachLang;
       resetView();
       patch({ demoRunning: true, error: null, notice: null });
@@ -379,6 +382,35 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
         patch({ demoRunning: false });
         addTimeline("ok", "Demo call ended");
       }
+    },
+    [addLine, addTimeline, connect, patch, resetView, sendFinal, stopListening, stopSpeaking],
+  );
+
+  /* ------------------------------------------------- typed caller sentences */
+  // Lets you type what a caller says (no mic needed). Sentences keep adding to the same session,
+  // so the risk score builds up exactly like on a real call.
+  const sendTyped = useCallback(
+    async (text: string, language: string) => {
+      const clean = text.trim();
+      if (!clean) return;
+      if (!typedSessionRef.current) {
+        stopListening();
+        stopSpeaking();
+        demoAbortRef.current = true;
+        patch({ demoRunning: false });
+        langRef.current = language;
+        resetView();
+        patch({ error: null, notice: null });
+        try {
+          await connect(language);
+        } catch {
+          return;
+        }
+        typedSessionRef.current = true;
+        addTimeline("info", "Typed-text session started");
+      }
+      addLine(clean, "caller");
+      sendFinal(clean);
     },
     [addLine, addTimeline, connect, patch, resetView, sendFinal, stopListening, stopSpeaking],
   );
@@ -422,5 +454,5 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
     }
   }, [opts.guardianCode]);
 
-  return { state: s, startListening, stopListening, playDemo, stopDemo, alertFamily, dismissIntervention, endSession, speakKavach };
+  return { state: s, startListening, stopListening, playDemo, stopDemo, sendTyped, alertFamily, dismissIntervention, endSession, speakKavach };
 }

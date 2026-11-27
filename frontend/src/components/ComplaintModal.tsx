@@ -6,6 +6,8 @@ import type { Analysis, Complaint, TranscriptLine } from "@/lib/types";
 
 interface Props {
   open: boolean;
+  /** Render as a normal page section (the "1930 Complaint" tab) instead of a pop-up. */
+  inline?: boolean;
   onClose: () => void;
   lines: TranscriptLine[];
   analysis: Analysis | null;
@@ -40,8 +42,10 @@ function toText(c: Complaint, name: string, phone: string): string {
     .join("\n");
 }
 
-export function ComplaintModal({ open, onClose, lines, analysis, userName, language }: Props) {
-  const [name, setName] = useState(userName);
+export function ComplaintModal({ open, inline = false, onClose, lines, analysis, userName, language }: Props) {
+  // Follows the saved name until the user types their own.
+  const [typedName, setName] = useState<string | null>(null);
+  const name = typedName ?? userName;
   const [phone, setPhone] = useState("");
   const [lost, setLost] = useState("No money lost");
   const [busy, setBusy] = useState(false);
@@ -49,7 +53,7 @@ export function ComplaintModal({ open, onClose, lines, analysis, userName, langu
   const [c, setC] = useState<Complaint | null>(null);
   const [copied, setCopied] = useState(false);
 
-  if (!open) return null;
+  if (!open && !inline) return null;
 
   const generate = async () => {
     setBusy(true);
@@ -75,13 +79,18 @@ export function ComplaintModal({ open, onClose, lines, analysis, userName, langu
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Complaint draft">
-      <div className="my-8 w-full max-w-2xl rounded-2xl border border-white/10 bg-gray-900 p-6 shadow-2xl">
+    <div
+      className={inline ? "" : "fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"}
+      {...(inline ? {} : { role: "dialog", "aria-modal": true, "aria-label": "Complaint draft" })}
+    >
+      <div className={inline ? "w-full rounded-2xl border border-white/10 bg-gray-900/70 p-6" : "my-8 w-full max-w-2xl rounded-2xl border border-white/10 bg-gray-900 p-6 shadow-2xl"}>
         <div className="no-print mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold">📝 1930 / cybercrime.gov.in complaint</h2>
-          <button onClick={onClose} className="rounded-lg px-3 py-1 text-gray-400 hover:bg-gray-800" aria-label="Close">
-            ✕
-          </button>
+          {!inline && (
+            <button onClick={onClose} className="rounded-lg px-3 py-1 text-gray-400 hover:bg-gray-800" aria-label="Close">
+              ✕
+            </button>
+          )}
         </div>
 
         {!c && (

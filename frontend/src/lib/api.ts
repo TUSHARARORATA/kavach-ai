@@ -1,4 +1,4 @@
-import type { Analysis, Complaint, ImageVerdict } from "./types";
+import type { Analysis, Complaint, ImageVerdict, Playbook } from "./types";
 
 /** In dev the Python API runs on :8080; in production it is served from the same URL as the page. */
 export const API_BASE = process.env.NODE_ENV === "development" ? "http://localhost:8080" : "";
@@ -49,6 +49,7 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     }).then((r) => parse<Complaint>(r)),
+  playbookLibrary: () => fetch(`${API_BASE}/api/playbooks`).then((r) => parse<Playbook[]>(r)),
   evalResults: () => fetch(`${API_BASE}/api/eval-results`).then((r) => parse<EvalResults>(r)),
 };
 
