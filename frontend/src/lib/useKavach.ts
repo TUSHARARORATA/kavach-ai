@@ -77,6 +77,8 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
   const recRef = useRef<any>(null);
   const wantListenRef = useRef(false);
   const speakingRef = useRef(false);
+  // The browser-voice sentence the demo caller is speaking right now (null when silent).
+  const callerSpeechRef = useRef<Promise<void> | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const speakResolveRef = useRef<(() => void) | null>(null);
   const t0Ref = useRef(0);
@@ -212,9 +214,12 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
           patch({ intervention: { text: ev.text, at: Date.now(), warnedAfterMs } });
           addLine(ev.text, "kavach");
           addTimeline("danger", "Kavach interrupted the call");
-          demoAbortRef.current = true; // stop the scripted scammer: Kavach has taken over
-          patch({ demoRunning: false });
-          speakKavach(ev.text);
+          // Let the caller finish the sentence already being spoken, then Kavach speaks.
+          // The scripted call keeps going, so the demo plays to the end.
+          // (Speaking over the caller would cancel their sentence after two words.)
+          const pendingCaller = callerSpeechRef.current;
+          if (pendingCaller) pendingCaller.then(() => speakKavach(ev.text));
+          else speakKavach(ev.text);
           break;
         }
         case "verification":
@@ -381,11 +386,18 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
       addTimeline("info", `Demo call started: ${script.title}`);
       for (const line of script.lines) {
         await sleep(line.pauseMs ?? 600);
+        // Wait while Kavach is speaking, so the caller's next line does not talk over the warning.
+        while (speakingRef.current && !demoAbortRef.current) await sleep(200);
         if (demoAbortRef.current) return;
         addLine(line.text, "caller", line.translation);
         sendFinal(line.text);
-        if (voiceOn) await browserSpeak(line.text, script.voiceLang, { pitch: 0.8, rate: 0.95 });
-        else await sleep(Math.min(3500, 900 + line.text.length * 35));
+        if (voiceOn) {
+          callerSpeechRef.current = browserSpeak(line.text, script.voiceLang, { pitch: 0.8, rate: 0.95 });
+          await callerSpeechRef.current;
+          callerSpeechRef.current = null;
+        } else {
+          await sleep(Math.min(3500, 900 + line.text.length * 35));
+        }
         if (demoAbortRef.current) return;
       }
       await sleep(2500);
