@@ -233,15 +233,11 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregi
 
 The key is passed through a temporary env file, so it never appears in shell history.
 
-**Rebuild the demo video and deck** (optional):
+**Rebuild the pitch deck** (optional):
 
 ```bash
-python3.12 -m venv demo/.venv && demo/.venv/bin/pip install -r demo/requirements.txt
-demo/.venv/bin/python -m playwright install chromium
-demo/.venv/bin/python demo/capture.py         # records the live app (laptop + phone)
-demo/.venv/bin/python demo/tts.py             # voice-over (Kokoro, runs locally)
-demo/.venv/bin/python demo/build.py           # -> docs/demo/kavach-ai-demo.mp4
-demo/.venv/bin/python docs/make_deck.py       # -> docs/Kavach-AI-Pitch.pptx (numbers from results.json)
+pip install python-pptx
+python3 docs/make_deck.py                     # -> docs/Kavach-AI-Pitch.pptx (numbers from results.json)
 ```
 
 ## 9. Project layout
@@ -258,7 +254,6 @@ backend/                FastAPI app served by Cloud Run
   eval/                 datasets, run_eval.py, REPORT.md, results.json, per-call runs
   tests/                32 unit tests (Gemini faked)
 frontend/               Next.js static-export PWA (Tailwind)
-demo/                   video pipeline: capture.py, tts.py, build.py, script.json
 docs/                   pitch deck, demo video, screenshots
 scripts/deploy.sh       one-command Cloud Run deploy
 tools/e2e_smoke.py      end-to-end browser test (user + guardian)

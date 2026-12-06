@@ -1,9 +1,9 @@
 """Build the pitch deck (docs/Kavach-AI-Pitch.pptx) from the real eval results and real app screenshots.
 
-    demo/.venv/bin/python docs/make_deck.py
+    python3 docs/make_deck.py
 
 Every number on the slides is read from backend/eval/results.json, so the deck can never drift from the report.
-Charts are native PowerPoint charts (editable). Screenshots come from docs/img/ (captured by demo/capture.py).
+Charts are native PowerPoint charts (editable). Screenshots come from docs/img/.
 """
 import json
 from io import BytesIO

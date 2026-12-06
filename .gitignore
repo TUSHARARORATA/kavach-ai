@@ -8,5 +8,4 @@ out/
 backend/static/
 .DS_Store
 backend/eval/datasets/.heldout_cache.jsonl
-demo/.venv/
-demo/work/
+demo/
