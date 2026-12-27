@@ -1,25 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { InstallButton } from "@/components/InstallButton";
-import { wsUrl } from "@/lib/api";
+import { BrowserOnlyNotice } from "@/components/BrowserOnlyNotice";
+import { watchAsGuardian } from "@/lib/local/guardian";
 import type { GuardianAlert } from "@/lib/types";
 
-/** The family member's phone. Open this page, tap "Start watching" and keep it open. */
+/** The guardian's screen. In this browser-only copy it works in a second tab of the same browser. */
 export default function GuardianPage() {
   const [code, setCode] = useState("");
   const [watching, setWatching] = useState(false);
-  const [online, setOnline] = useState(false);
   const [alert, setAlert] = useState<GuardianAlert | null>(null);
-  const wsRef = useRef<WebSocket | null>(null);
+  const stopWatchingRef = useRef<(() => void) | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const beepRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const watchRef = useRef(false);
 
   useEffect(() => {
     // Browser-only value (the ?code= in the link) - can only be read after the page has loaded.
-    // The installed app opens /guardian/ without ?code=, so the last code is remembered on this phone.
+    // Opened without ?code=, the last code used in this browser is filled in.
     const c = new URLSearchParams(window.location.search).get("code") ?? localStorage.getItem("kavach.guardianCode");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (c) setCode(c.toUpperCase());
   }, []);
 
@@ -49,23 +48,19 @@ export default function GuardianPage() {
   }, [stopAlarm]);
 
   const connect = useCallback(
-    function open(c: string) {
-      const ws = new WebSocket(wsUrl(`/ws/guardian/${c}`));
-      wsRef.current = ws;
-      ws.onopen = () => setOnline(true);
-      ws.onmessage = (m) => {
-        const data = JSON.parse(m.data);
-        if (data.type !== "alert") return;
+    (c: string) => {
+      stopWatchingRef.current?.();
+      stopWatchingRef.current = watchAsGuardian(c, (data) => {
         setAlert(data);
         if (!data.replay) startAlarm();
         if ("Notification" in window && Notification.permission === "granted") {
-          new Notification(`🚨 ${data.user_name} may be getting scammed`, { body: data.summary, requireInteraction: true });
+          try {
+            new Notification(`🚨 ${data.user_name} may be getting scammed`, { body: data.summary, requireInteraction: true });
+          } catch {
+            // Android Chrome only allows notifications from a service worker. The on-page alarm still rings.
+          }
         }
-      };
-      ws.onclose = () => {
-        setOnline(false);
-        if (watchRef.current) setTimeout(() => open(c), 2000); // reconnect automatically
-      };
+      });
     },
     [startAlarm],
   );
@@ -76,22 +71,14 @@ export default function GuardianPage() {
     // These need a user tap: sound permission + notification permission.
     audioCtxRef.current = new AudioContext();
     await audioCtxRef.current.resume();
-    if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission();
-    watchRef.current = true;
+    if ("Notification" in window && Notification.permission === "default") void Notification.requestPermission();
     setWatching(true);
     connect(code);
   };
 
-  useEffect(() => {
-    if (!watching) return;
-    const ping = setInterval(() => wsRef.current?.readyState === WebSocket.OPEN && wsRef.current.send("ping"), 20000);
-    return () => clearInterval(ping);
-  }, [watching]);
-
   useEffect(
     () => () => {
-      watchRef.current = false;
-      wsRef.current?.close();
+      stopWatchingRef.current?.();
       stopAlarm();
     },
     [stopAlarm],
@@ -134,12 +121,14 @@ export default function GuardianPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-5 p-6 text-center">
+    <>
+    <BrowserOnlyNotice />
+    <main className="mx-auto flex min-h-[85vh] max-w-md flex-col items-center justify-center gap-5 p-6 text-center">
       <div className="text-6xl">🛡</div>
       <h1 className="text-2xl font-extrabold">Kavach · Guardian</h1>
       {!watching ? (
         <>
-          <p className="text-gray-300">You are the trusted family guardian. Enter the pairing code, tap start, and keep this page open. If a scam call is detected, this phone will ring loudly.</p>
+          <p className="text-gray-300">This is what a trusted family member sees. Tap start and keep this tab open. When Kavach detects a scam call in the other tab, this one rings loudly.</p>
           <input
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -150,18 +139,18 @@ export default function GuardianPage() {
           <button onClick={start} disabled={code.length < 4} className="w-full rounded-xl bg-emerald-600 py-4 text-lg font-bold hover:bg-emerald-500 disabled:opacity-40">
             Start watching
           </button>
-          <InstallButton appName="Kavach Guardian" />
-          <p className="text-xs text-gray-500">Installing puts the guardian alarm on your home screen so it is one tap away.</p>
+          <p className="text-xs text-gray-500">This copy has no server, so both tabs must be in the same browser. The full version rings a separate phone.</p>
         </>
       ) : (
         <>
-          <div className={"flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold " + (online ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300")}>
-            <span className={"h-2.5 w-2.5 rounded-full " + (online ? "animate-pulse bg-emerald-400" : "bg-amber-400")} />
-            {online ? `Watching · code ${code}` : "Reconnecting…"}
+          <div className="flex items-center gap-2 rounded-full bg-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-300">
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" />
+            Watching · code {code}
           </div>
           <p className="text-gray-400">All quiet. Keep this screen open and the volume up. You will be alerted the moment a scam is detected.</p>
         </>
       )}
     </main>
+    </>
   );
 }

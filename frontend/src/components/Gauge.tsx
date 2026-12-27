@@ -42,7 +42,7 @@ export function Gauge({ score, level, pending }: { score: number; level: RiskLev
         <div className="text-xl font-bold" style={{ color }}>
           {LEVEL_WORDS[level]}
         </div>
-        <div className="mt-1 h-5 text-xs text-gray-400">{pending ? "Gemini is thinking…" : "\u00a0"}</div>
+        <div className="mt-1 h-5 text-xs text-gray-400">{pending ? "Checking…" : "\u00a0"}</div>
       </div>
     </div>
   );

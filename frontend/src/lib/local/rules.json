@@ -1,0 +1,169 @@
+{
+ "rules": [
+  {
+   "id": "digital_arrest",
+   "pattern": "digital\\s*arrest|डिजिटल\\s*अरेस्ट|डिजिटल\\s*गिरफ्त|video\\s*call.{0,40}(arrest|custody)|house\\s*arrest",
+   "weight": 60,
+   "label": "Mentions 'digital arrest' (this does not exist in Indian law)",
+   "playbooks": [
+    "digital_arrest"
+   ]
+  },
+  {
+   "id": "authority_threat",
+   "pattern": "(cbi|ed(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))|narcotics|ncb|customs|cyber\\s*crime|police|trai|supreme\\s*court|इंस्पेक्टर|सीबीआई|पुलिस|कस्टम|साइबर\\s*क्राइम|ट्राई).{0,80}(arrest|warrant|case|fir|custody|seize|गिरफ्तार|वारंट|केस|मुकदमा|एफआईआर|girftar)",
+   "weight": 35,
+   "label": "Caller claims to be an officer and threatens arrest or a case",
+   "playbooks": [
+    "digital_arrest",
+    "courier_customs"
+   ]
+  },
+  {
+   "id": "secrecy",
+   "pattern": "(don'?t|do\\s*not|mat|नहीं|मत)\\s*(tell|inform|share|bata|बताना|बताइए|बताएं|बोलना).{0,30}(anyone|family|kisi|किसी|घर)|किसी\\s*को\\s*(भी\\s*)?(मत|नहीं)\\s*बता|kisi\\s*ko\\s*(bhi\\s*)?(mat|nahi)\\s*bata|stay\\s*on\\s*(the\\s*)?(line|call|video)|लाइन\\s*पर\\s*रह|call\\s*(cut|disconnect)\\s*(mat|na)\\s*kar|फोन\\s*मत\\s*काट|keep\\s*this\\s*(confidential|secret)|गोपनीय",
+   "weight": 40,
+   "label": "Caller demands secrecy or says not to hang up",
+   "playbooks": [
+    "digital_arrest"
+   ]
+  },
+  {
+   "id": "safe_account",
+   "pattern": "safe\\s*account|secure\\s*account|verification\\s*account|rbi\\s*account|सुरक्षित\\s*खात|सेफ\\s*अकाउंट|(transfer|ट्रांसफर|भेज).{0,50}(verification|verify|जांच|सत्यापन|investigation)",
+   "weight": 55,
+   "label": "Asks you to move money to a 'safe' or 'verification' account",
+   "playbooks": [
+    "digital_arrest",
+    "fake_kyc"
+   ]
+  },
+  {
+   "id": "otp_pin",
+   "pattern": "(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))otp(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))|ओटीपी|(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))cvv(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))|(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))pin(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_])).{0,20}(share|bata|batao|बता|बताओ|बताइए|daal|dal[oi]|enter)|enter\\s*(your\\s*)?(upi\\s*)?pin|upi\\s*pin\\s*(daal|dal)|card\\s*number|कार्ड\\s*नंबर",
+   "weight": 30,
+   "label": "Asks for OTP, PIN or card details",
+   "playbooks": [
+    "fake_kyc",
+    "upi_collect"
+   ]
+  },
+  {
+   "id": "remote_app",
+   "pattern": "any\\s*desk|team\\s*viewer|quick\\s*support|rustdesk|screen\\s*shar|एनीडेस्क|स्क्रीन\\s*शेयर|remote\\s*(access|app)",
+   "weight": 60,
+   "label": "Asks you to install a screen-sharing / remote-access app",
+   "playbooks": [
+    "fake_kyc",
+    "remote_access"
+   ]
+  },
+  {
+   "id": "arrest_threat",
+   "pattern": "(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))warrant(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))|वारंट|गिरफ्तार|girftar|(will|be)\\s*arrested|arrest\\s*(you|karenge|kar)",
+   "weight": 35,
+   "label": "Threatens arrest or a warrant",
+   "playbooks": [
+    "digital_arrest"
+   ]
+  },
+  {
+   "id": "advance_fee",
+   "pattern": "(processing|clearance|registration|release|verification)\\s*(fee|charge)|fee.{0,30}(release|unlock|prize)",
+   "weight": 35,
+   "label": "Demands a fee before you can get a prize / refund / clearance",
+   "playbooks": [
+    "advance_fee",
+    "courier_customs"
+   ]
+  },
+  {
+   "id": "blackmail",
+   "pattern": "(send|bhej|share).{0,40}(photos?|pictures?|videos?).{0,40}(contacts?|family|relatives)|(morph|viral).{0,30}(photo|video)",
+   "weight": 45,
+   "label": "Threatens to send your photos or shame you to your contacts",
+   "playbooks": [
+    "loan_app"
+   ]
+  },
+  {
+   "id": "parcel_drugs",
+   "pattern": "parcel|courier|fedex|dhl|blue\\s*dart|पार्सल|कूरियर|drugs?|ड्रग|narcotic|passport.{0,30}(found|mil)|aadhaar.{0,40}(misuse|illegal|link)|आधार.{0,40}(गलत|अवैध)",
+   "weight": 25,
+   "label": "Mentions a parcel with drugs / illegal items linked to your ID",
+   "playbooks": [
+    "courier_customs",
+    "digital_arrest"
+   ]
+  },
+  {
+   "id": "kyc_block",
+   "pattern": "kyc|account.{0,30}(block|suspend|freeze|close)|खाता.{0,20}(बंद|ब्लॉक|फ्रीज)|sim.{0,20}(block|band)|सिम.{0,20}बंद|electricity.{0,30}(cut|disconnect)|बिजली.{0,20}(कट|कटेगा)",
+   "weight": 30,
+   "label": "Threatens to block your account / SIM / electricity unless you act now",
+   "playbooks": [
+    "fake_kyc",
+    "electricity_bill"
+   ]
+  },
+  {
+   "id": "money_ask",
+   "pattern": "(pay|transfer|send|deposit|जमा|ट्रांसफर|भेज[ोि]?|भेजना|bhej[oi]?).{0,40}(fee|charge|fine|penalty|amount|rs\\.?|₹|rupee|रुपये|जुर्माना|शुल्क|\\p{Nd}{3,})|(\\p{Nd}[\\p{Nd},]{2,}|rs\\.?|₹).{0,25}(transfer|bhej|ट्रांसफर|भेज)",
+   "weight": 25,
+   "label": "Asks you to send money right now",
+   "playbooks": [
+    "digital_arrest",
+    "fake_kyc",
+    "advance_fee"
+   ]
+  },
+  {
+   "id": "collect_request",
+   "pattern": "collect\\s*request|accept\\s*(the\\s*)?request|accept\\s*(kar|kij)|approve\\s*(the\\s*)?(request|payment)|scan\\s*(this|the)\\s*qr|request\\s*accept\\s*kar|approve\\s*kar|क्यूआर.{0,10}स्कैन|रिक्वेस्ट\\s*(एक्सेप्ट|स्वीकार)|refund.{0,40}(pin|scan|accept)",
+   "weight": 40,
+   "label": "Says you must accept a request / scan a QR / enter PIN to RECEIVE money (you never do)",
+   "playbooks": [
+    "upi_collect"
+   ]
+  },
+  {
+   "id": "prize_refund",
+   "pattern": "lottery|lucky\\s*draw|prize|you\\s*(have\\s*)?won|cashback.{0,20}(claim|pending)|लॉटरी|इनाम|जीत[ाे]|kbc",
+   "weight": 30,
+   "label": "Promises a prize / lottery / cashback you must 'claim'",
+   "playbooks": [
+    "advance_fee",
+    "upi_collect"
+   ]
+  },
+  {
+   "id": "investment_task",
+   "pattern": "guaranteed\\s*(return|profit)|double\\s*(your\\s*)?money|work\\s*from\\s*home|part[\\s-]*time.{0,20}(job|task)|like\\s*(and\\s*)?(subscribe|youtube)|telegram\\s*group|crypto\\s*(trading|invest)|दोगुना|घर\\s*बैठे\\s*कमाएं|टास्क",
+   "weight": 30,
+   "label": "Offers guaranteed returns or easy task-based earnings",
+   "playbooks": [
+    "investment_task"
+   ]
+  },
+  {
+   "id": "loan_app",
+   "pattern": "instant\\s*loan|loan\\s*app|loan.{0,30}(photos?|contacts?|gallery)|लोन\\s*ऐप|कॉन्टैक्ट.{0,20}भेज",
+   "weight": 30,
+   "label": "Instant-loan pressure involving your contacts or photos",
+   "playbooks": [
+    "loan_app"
+   ]
+  },
+  {
+   "id": "urgency",
+   "pattern": "(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))(urgent(ly)?|immediately|right\\s*now|within\\s*\\p{Nd}+\\s*(min|hour)|last\\s*warning|abhi|turant|jaldi)(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))|तुरंत|अभी\\s*के\\s*अभी|जल्दी|फौरन|आधे\\s*घंटे|एक\\s*घंटे\\s*में",
+   "weight": 12,
+   "label": "Creates artificial urgency",
+   "playbooks": []
+  }
+ ],
+ "interventions": {
+  "hi": "रुकिए! यह धोखाधड़ी लग रही है। कोई भी सरकारी एजेंसी वीडियो कॉल पर गिरफ्तार नहीं करती। पैसे या ओटीपी न दें, फोन काटिए और 1930 पर कॉल कीजिए।",
+  "en": "Stop. This looks like a scam. No agency arrests anyone over a call. Do not send money or share any OTP. Hang up and call 1930."
+ }
+}

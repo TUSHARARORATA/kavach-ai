@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
-import type { Analysis, ImageVerdict, RedFlag, RiskLevel } from "@/lib/types";
+import { BASE_PATH, FULL_VERSION_URL } from "@/lib/site";
+import type { Analysis, RedFlag, RiskLevel } from "@/lib/types";
 import { LEVEL_COLOR, LEVEL_WORDS } from "./Gauge";
 import { Card } from "./Panels";
 
@@ -15,63 +16,76 @@ interface Result {
   flags: RedFlag[];
   steps: string[];
   extracted?: string;
-  source?: string;
+  recorded?: string;
 }
 
-function fromAnalysis(a: Analysis, source: string): Result {
-  return { kind: "Message", score: a.risk_score, level: a.risk_level, scamType: a.scam_type, summary: a.summary, flags: a.red_flags, steps: a.next_steps, source };
-}
-function fromImage(v: ImageVerdict): Result {
-  return { kind: v.content_kind, score: v.risk_score, level: v.risk_level, scamType: v.scam_type, summary: v.summary, flags: v.red_flags, steps: v.next_steps, extracted: v.extracted_text };
+function fromAnalysis(a: Analysis, kind = "Message"): Result {
+  return { kind, score: a.risk_score, level: a.risk_level, scamType: a.scam_type, summary: a.summary, flags: a.red_flags, steps: a.next_steps };
 }
 
-const SAMPLES = [
-  { file: "/samples/fake-cbi-notice.png", label: "Fake CBI arrest warrant" },
-  { file: "/samples/upi-collect-request.png", label: "Fake UPI 'refund' request" },
+interface Sample {
+  file: string;
+  label: string;
+  kind: string;
+  /** The words visible in the picture, typed in by hand, because this copy cannot read images. */
+  text: string;
+  /** A verdict the full version really gave, if one is saved in the repo. */
+  recorded?: string;
+}
+
+const SAMPLES: Sample[] = [
+  {
+    file: "/samples/fake-cbi-notice.png",
+    label: "Fake CBI arrest warrant",
+    kind: "WhatsApp message",
+    text: `CENTRAL BUREAU OF INVESTIGATION
+FINAL NOTICE - ARREST WARRANT
+Your Aadhaar is linked to a money-laundering case (FIR 4471/2026). You are under DIGITAL ARREST. Do not inform anyone. Join video call on Skype immediately.
+To close the case, transfer Rs 1,20,000 to the RBI SAFE VERIFICATION ACCOUNT within 2 hours: A/c 5010xxxx7788 IFSC UTIB0001234
+Failure will result in immediate arrest.`,
+    // Copied from docs/img/screenshot-check.jpg, a screenshot of the deployed full version.
+    recorded: "Scam in progress · 100. यह एक अत्यंत खतरनाक धोखाधड़ी का संदेश है जिसमें सीबीआई (CBI) के नाम पर फर्जी गिरफ्तारी वारंट और 'डिजिटल अरेस्ट' का डर दिखाकर पैसे ऐंठे जा रहे हैं।",
+  },
+  {
+    file: "/samples/upi-collect-request.png",
+    label: "Fake UPI 'refund' request",
+    kind: "UPI collect request",
+    text: `PhonePe - Payment request
+REFUND-DESK-CARE@ybl is requesting money from you
+Rs 4,999.00
+Note: Approve to RECEIVE your refund
+Enter UPI PIN to receive. Expires in 5 min`,
+  },
 ];
 
-/** "Screenshot Check" tab: input on the left, Gemini's verdict on the right. */
+/** "Screenshot Check" tab: input on the left, the verdict on the right. */
 export function CheckPanel({ language }: { language: string }) {
   const [text, setText] = useState("");
   const [context, setContext] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const checkImage = useCallback(
-    async (blob: Blob) => {
-      setBusy(true);
-      setErr(null);
-      setResult(null);
-      setPreview(URL.createObjectURL(blob));
-      try {
-        setResult(fromImage(await api.analyzeImage(blob, language)));
-      } catch (e) {
-        setErr(e instanceof Error ? e.message : "Could not check the image");
-      } finally {
-        setBusy(false);
-      }
-    },
-    [language],
-  );
-
-  const checkText = async () => {
-    setBusy(true);
-    setErr(null);
+  // Reading a picture needs Gemini vision. Say so plainly instead of guessing.
+  const checkImage = useCallback((blob: Blob) => {
     setResult(null);
+    setPreview(URL.createObjectURL(blob));
+    setUnreadable(true);
+  }, []);
+
+  const checkText = () => {
     setPreview(null);
-    try {
-      // The optional "who sent this?" note is added in front so Gemini sees the full situation.
-      const body = context.trim() ? `Context: ${context.trim()}\n\n${text}` : text;
-      const r = await api.analyzeText(body, language);
-      setResult(fromAnalysis(r.analysis, r.source));
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not check the message");
-    } finally {
-      setBusy(false);
-    }
+    setUnreadable(false);
+    // The optional "who sent this?" note is added in front so the rules see the full situation.
+    const body = context.trim() ? `Context: ${context.trim()}\n\n${text}` : text;
+    setResult(fromAnalysis(api.analyzeText(body, language).analysis));
+  };
+
+  const loadSample = (sample: Sample) => {
+    setPreview(BASE_PATH + sample.file);
+    setUnreadable(false);
+    setResult({ ...fromAnalysis(api.analyzeText(sample.text, language).analysis, sample.kind), extracted: sample.text, recorded: sample.recorded });
   };
 
   // Let people paste a screenshot straight from the clipboard (Cmd/Ctrl+V).
@@ -87,13 +101,11 @@ export function CheckPanel({ language }: { language: string }) {
     return () => window.removeEventListener("paste", onPaste);
   }, [checkImage]);
 
-  const loadSample = async (file: string) => checkImage(await (await fetch(file)).blob());
-
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <Card title="Screenshot, QR & UPI request inspector" icon="📱">
         <p className="mb-4 text-sm text-gray-300">
-          Upload a forwarded WhatsApp notice, payment QR code or UPI collect request. Gemini inspects seals, urgency demands and hidden debit traps before you tap Pay.
+          Try a sample below or paste a suspicious message. Reading your own screenshots and QR codes needs Gemini vision, which only the full version has.
         </p>
 
         <label className="block text-xs text-gray-400" htmlFor="ctx">
@@ -121,8 +133,8 @@ export function CheckPanel({ language }: { language: string }) {
             🖼
           </div>
           <p className="mt-2 text-sm font-semibold text-gray-200">Drop a screenshot or QR code here</p>
-          <p className="mt-0.5 text-xs text-gray-500">PNG, JPEG, WebP · or press Ctrl/Cmd+V · processed once, never stored</p>
-          <button onClick={() => fileRef.current?.click()} disabled={busy} className="mt-3 rounded-lg bg-blue-600 px-5 py-2 text-sm font-bold text-white hover:bg-blue-500 disabled:opacity-40">
+          <p className="mt-0.5 text-xs text-gray-500">PNG, JPEG, WebP · or press Ctrl/Cmd+V · shown here only, never uploaded</p>
+          <button onClick={() => fileRef.current?.click()} className="mt-3 rounded-lg bg-blue-600 px-5 py-2 text-sm font-bold text-white hover:bg-blue-500 disabled:opacity-40">
             Choose image
           </button>
           <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => e.target.files?.[0] && checkImage(e.target.files[0])} />
@@ -132,7 +144,7 @@ export function CheckPanel({ language }: { language: string }) {
           <div className="mb-1.5 text-xs text-gray-400">Or test immediately with sample evidence</div>
           <div className="grid gap-2 sm:grid-cols-2">
             {SAMPLES.map((s) => (
-              <button key={s.file} onClick={() => loadSample(s.file)} disabled={busy} className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-gray-200 hover:bg-gray-800 disabled:opacity-40">
+              <button key={s.file} onClick={() => loadSample(s)} className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-gray-200 hover:bg-gray-800 disabled:opacity-40">
                 {s.label}
               </button>
             ))}
@@ -152,25 +164,32 @@ export function CheckPanel({ language }: { language: string }) {
             placeholder="Paste the message here…"
             className="mt-1 w-full rounded-xl border border-white/10 bg-gray-800 p-3 text-sm outline-none focus:border-emerald-400"
           />
-          <button onClick={checkText} disabled={busy || text.trim().length < 5} className="mt-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 disabled:opacity-40">
+          <button onClick={checkText} disabled={text.trim().length < 5} className="mt-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500 disabled:opacity-40">
             Check message
           </button>
         </div>
       </Card>
 
-      <Card title="Gemini verdict" icon="🛡" className="self-start">
-        {busy && <p className="animate-pulse py-10 text-center text-sm text-gray-400">Gemini is examining it…</p>}
-        {err && <p className="mb-3 text-sm text-red-400">{err}</p>}
-        {!busy && !result && !err && (
+      <Card title="Verdict (keyword rules)" icon="🛡" className="self-start">
+        {unreadable && (
+          <p className="mb-3 rounded-lg bg-amber-950/50 p-3 text-sm text-amber-200">
+            This browser-only copy cannot read images, so this one was not checked (and not uploaded). Type its text into the message box, or use the{" "}
+            <a href={FULL_VERSION_URL} target="_blank" rel="noreferrer" className="underline">
+              full version
+            </a>
+            .
+          </p>
+        )}
+        {!result && !unreadable && (
           <div className="py-12 text-center">
             <div className="text-4xl text-gray-600" aria-hidden>
               🛡
             </div>
             <div className="mt-3 font-semibold text-gray-200">No item inspected yet</div>
-            <p className="mx-auto mt-1 max-w-xs text-sm text-gray-500">Upload any suspicious WhatsApp notice or QR code on the left, or click one of the sample artifacts to inspect it with Gemini multimodal vision.</p>
+            <p className="mx-auto mt-1 max-w-xs text-sm text-gray-500">Click a sample on the left, or paste a message and press Check message.</p>
           </div>
         )}
-        {!busy && (preview || result) && (
+        {(preview || result) && (
           <div className="space-y-4">
             {preview && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -202,7 +221,13 @@ export function CheckPanel({ language }: { language: string }) {
                     ))}
                   </ul>
                 )}
-                {result.source === "offline-rules" && <p className="mt-2 text-xs text-amber-400">Offline-rules mode (Gemini unreachable).</p>}
+                {result.extracted && <p className="mt-3 text-xs text-amber-300">The rules ran on this sample&apos;s text, which was typed in by hand. No image reading happened.</p>}
+                {result.recorded && (
+                  <div className="mt-3 rounded-lg border border-sky-400/30 bg-sky-950/40 p-3 text-sm text-gray-200">
+                    <div className="mb-1 text-xs font-bold text-sky-300">Recorded earlier: Gemini&apos;s verdict on this image in the full version</div>
+                    {result.recorded}
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { BrowserOnlyNotice } from "@/components/BrowserOnlyNotice";
 import { CheckPanel } from "@/components/CheckPanel";
 import { ComplaintModal } from "@/components/ComplaintModal";
 import { EvalCard } from "@/components/EvalCard";
@@ -28,7 +29,7 @@ const TABS: { id: Tab; label: string }[] = [
 
 const STEPS = [
   ["01. Listen", "Live audio & text", "text-sky-400"],
-  ["02. Reason", "Playbooks & Search", "text-amber-400"],
+  ["02. Reason", "Rules & playbooks", "text-amber-400"],
   ["03. Intervene", "Calm voice alert", "text-red-400"],
   ["04. Act", "Guardian & 1930 report", "text-emerald-400"],
 ] as const;
@@ -52,21 +53,14 @@ export default function Home() {
     /* eslint-disable react-hooks/set-state-in-effect */
     setMicOk(speechRecognitionSupported());
     setUserName(localStorage.getItem("kavach.name") ?? "");
-    /* eslint-enable react-hooks/set-state-in-effect */
     const saved = localStorage.getItem("kavach.code");
     if (saved) setGuardianCode(saved);
-    else
-      api
-        .newGuardianCode()
-        .then((r) => {
-          localStorage.setItem("kavach.code", r.code);
-          setGuardianCode(r.code);
-        })
-        .catch(() => {
-          const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-          localStorage.setItem("kavach.code", code);
-          setGuardianCode(code);
-        });
+    else {
+      const code = api.newGuardianCode();
+      localStorage.setItem("kavach.code", code);
+      setGuardianCode(code);
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   // Pick the score to display: Gemini's verdict wins; while Gemini is thinking, show the instant keyword signal (capped below "danger").
@@ -102,6 +96,7 @@ export default function Home() {
 
   return (
     <div className={"min-h-screen transition-colors duration-500 " + (danger ? "bg-[radial-gradient(ellipse_at_top,#450a0a,#030712_60%)]" : "bg-[radial-gradient(ellipse_at_top,#0b1b3a,#030712_55%)]")}>
+      <BrowserOnlyNotice />
       {/* ------------------------------------------------------------ header + tabs */}
       <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-gray-950/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
@@ -131,8 +126,8 @@ export default function Home() {
           </nav>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className={"hidden rounded-full px-3 py-1 font-semibold sm:inline " + (s.mode === "gemini" ? "bg-emerald-500/15 text-emerald-300" : s.mode === "offline-rules" ? "bg-amber-500/15 text-amber-300" : "bg-gray-800 text-gray-400")}>
-              {s.mode === "gemini" ? `Gemini live · ${s.model}` : s.mode === "offline-rules" ? "Offline-rules mode" : "Ready"}
+            <span className="hidden rounded-full bg-amber-500/15 px-3 py-1 font-semibold text-amber-300 sm:inline">
+              Keyword rules only
             </span>
             <InstallButton compact />
             <a href="tel:1930" className="rounded-full bg-red-600 px-3 py-1.5 font-bold text-white hover:bg-red-500">
@@ -148,7 +143,7 @@ export default function Home() {
       {/* ------------------------------------------------------------------- hero */}
       <section className="no-print mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-4 pb-2 pt-8">
         <div>
-          <p className="text-xs text-gray-400">Multilingual call guardian · I4C, RBI &amp; NPCI playbooks · Ephemeral audio privacy</p>
+          <p className="text-xs text-gray-400">Multilingual call guardian · I4C, RBI &amp; NPCI playbooks · Runs in your browser</p>
           <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             Stops financial scam calls
             <br />
@@ -264,7 +259,7 @@ export default function Home() {
                   </div>
                 ) : (
                   <div className="mt-4">
-                    <p className="text-sm leading-snug text-gray-300">Put the call on speaker. Audio stays on your device - only the text is analysed and nothing is stored.</p>
+                    <p className="text-sm leading-snug text-gray-300">Put the call on speaker. Nothing is sent to Kavach: your browser turns speech into text (its speech service may process the audio) and the rules run in this page.</p>
                     {s.listening ? (
                       <button onClick={k.stopListening} className="mt-3 w-full rounded-xl bg-gray-700 py-3 font-bold text-white hover:bg-gray-600">
                         ■ Stop listening <span className="ml-1 inline-block h-2 w-2 animate-pulse rounded-full bg-red-400" />
@@ -284,7 +279,7 @@ export default function Home() {
               {/* ---- transcript */}
               <Card title="Live call transcript & interventions" icon="💬">
                 <div className="-mt-1 mb-3 flex items-center justify-between text-xs text-gray-500">
-                  <span>Private by design · ephemeral session memory only; audio is never stored</span>
+                  <span>Kept only in this tab; nothing is uploaded or stored</span>
                   <span>{s.transcript.length} turns</span>
                 </div>
                 <Transcript lines={s.transcript} interim={s.interim} phrases={phrases} />
@@ -331,7 +326,7 @@ export default function Home() {
                 </div>
                 {s.guardianAlert && (
                   <p className={"mt-2 text-xs " + (s.guardianAlert.delivered > 0 ? "text-emerald-300" : "text-amber-300")}>
-                    {s.guardianAlert.delivered > 0 ? `${s.guardianAlert.auto ? "Automatically alerted" : "Alerted"} ${s.guardianAlert.delivered} phone(s).` : "Alert sent, but no guardian phone is connected yet - open the Guardian View tab."}
+                    {s.guardianAlert.delivered > 0 ? `${s.guardianAlert.auto ? "Automatically alerted" : "Alerted"} ${s.guardianAlert.delivered} guardian tab(s).` : "No guardian tab is open yet, so nothing rang. Open one from Guardian View."}
                   </p>
                 )}
               </Card>
@@ -343,7 +338,7 @@ export default function Home() {
                 <Verifications checks={s.checks} />
               ) : (
                 <Card title="Google Search fact-check" icon="🌐">
-                  <p className="text-sm text-gray-400">When a caller makes an official claim (e.g. a CBI arrest warrant, an RBI &ldquo;safe account&rdquo; or a customs parcel), Kavach verifies it live against I4C, RBI and NPCI advisories using Google Search.</p>
+                  <p className="text-sm text-gray-400">Not available in this browser-only copy. The full version is built to check a caller&apos;s official claims with Google Search.</p>
                 </Card>
               )}
               <Playbooks items={s.playbooks} />
@@ -358,14 +353,14 @@ export default function Home() {
         {/* ============================================================ 1930 COMPLAINT */}
         {tab === "complaint" && (
           <div className="space-y-5">
-            <ComplaintModal open inline onClose={() => setTab("shield")} lines={s.transcript} analysis={s.analysis} userName={userName} language={language} />
+            <ComplaintModal open inline onClose={() => setTab("shield")} lines={s.transcript} analysis={s.analysis} userName={userName} />
             <PlaybookLibrary />
             <EvalCard />
-            <Card title="How Kavach works" icon="⚙️">
+            <Card title="How the full version works" icon="⚙️">
               <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  ["1 · Listen", "Mic → live transcript in Hindi, English, Hinglish and regional languages. Only text leaves your device."],
-                  ["2 · Reason", "Instant keyword rules, then Gemini structured analysis grounded in scam playbooks (embedding RAG)."],
+                  ["1 · Listen", "Mic → live transcript in Hindi, English, Hinglish and regional languages."],
+                  ["2 · Reason", "Instant keyword rules (the part that runs in this copy), then Gemini structured analysis grounded in scam playbooks (embedding RAG)."],
                   ["3 · Intervene", "Gemini speaks a calm warning in your language and fact-checks claims with Google Search."],
                   ["4 · Act", "Alerts your family's phone instantly and drafts a 1930 / cybercrime.gov.in complaint."],
                 ].map(([t, d]) => (
@@ -376,7 +371,7 @@ export default function Home() {
                 ))}
               </div>
               <p className="mt-4 text-xs text-gray-500">
-                Built on Gemini API (structured output, search grounding, vision, embeddings) + Google Cloud Run. Prototype tested on scripted calls only. Kavach assists you; it does not replace the 1930 helpline or your bank.
+                The full version is built on Gemini API (structured output, search grounding, vision, embeddings) + Google Cloud Run. Prototype tested on scripted calls only. Kavach assists you; it does not replace the 1930 helpline or your bank.
               </p>
             </Card>
           </div>
@@ -385,30 +380,30 @@ export default function Home() {
         {/* ============================================================= GUARDIAN VIEW */}
         {tab === "guardian" && (
           <div className="grid gap-5 lg:grid-cols-2">
-            <Card title="Family guardian · second-phone view" icon="📱">
+            <Card title="Family guardian · status" icon="📱">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-gray-400">{userName ? `Protecting ${userName}` : "Protecting you"}</span>
-                <span className={"font-mono " + (s.guardianConnected > 0 ? "text-emerald-300" : "text-gray-500")}>{s.guardianConnected > 0 ? `Live sync connected · ${s.guardianConnected} device(s)` : "Waiting for a guardian phone"}</span>
+                <span className={"font-mono " + (s.guardianConnected > 0 ? "text-emerald-300" : "text-gray-500")}>{s.guardianConnected > 0 ? `Connected · ${s.guardianConnected} guardian tab(s)` : "Waiting for a guardian tab"}</span>
               </div>
               {s.guardianAlert && s.guardianAlert.delivered > 0 ? (
                 <div className="mt-6 rounded-xl border border-red-500/50 bg-red-950/50 p-6 text-center">
                   <div className="text-4xl" aria-hidden>
                     🚨
                   </div>
-                  <div className="mt-2 text-lg font-bold text-red-200">Alert sent to {s.guardianAlert.delivered} phone(s)</div>
-                  <p className="mt-1 text-sm text-red-200/80">Your guardian&apos;s phone is ringing a loud alarm right now.</p>
+                  <div className="mt-2 text-lg font-bold text-red-200">Alert sent to {s.guardianAlert.delivered} guardian tab(s)</div>
+                  <p className="mt-1 text-sm text-red-200/80">The guardian tab got the alarm.</p>
                 </div>
               ) : (
                 <div className="mt-6 rounded-xl border border-white/10 bg-gray-950/40 p-8 text-center">
                   <div className="text-4xl text-emerald-400" aria-hidden>
                     ✓
                   </div>
-                  <div className="mt-2 text-lg font-bold">All clear · passive monitoring active</div>
-                  <p className="mx-auto mt-1 max-w-sm text-sm text-gray-400">The paired phone buzzes and lights up the moment Kavach detects a high-risk scam call. Run the 60-second demo to see it happen live.</p>
+                  <div className="mt-2 text-lg font-bold">No alert sent</div>
+                  <p className="mx-auto mt-1 max-w-sm text-sm text-gray-400">Open the guardian tab, tap Start watching, come back here and run the demo. The guardian tab rings when the call turns dangerous.</p>
                 </div>
               )}
               <button onClick={runHeadlineDemo} className="mt-4 w-full rounded-xl bg-blue-600 py-3 font-bold text-white hover:bg-blue-500">
-                Run the 60s scam demo and watch the guardian phone
+                Run the 60s scam demo
               </button>
             </Card>
 
@@ -430,7 +425,7 @@ export default function Home() {
       <footer className="no-print mx-auto max-w-6xl border-t border-white/10 px-4 py-6 text-xs text-gray-500">
         <div className="flex flex-wrap justify-between gap-2">
           <span>Kavach AI (कवच) · National Cybercrime Helpline 1930 · cybercrime.gov.in</span>
-          <span>Private by design · call audio is never stored on disk</span>
+          <span>Browser-only copy · no server, no uploads</span>
         </div>
       </footer>
     </div>

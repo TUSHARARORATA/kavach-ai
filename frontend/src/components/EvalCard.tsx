@@ -53,8 +53,13 @@ export function EvalCard() {
   const stream = r.sets["dev-stream"] ?? r.sets["heldout-stream"];
   const sliceRows = held?.slices[slice] ?? {};
 
+  const rules = held?.systems.rules;
+
   return (
-    <Card title="Measured on data Kavach was never tuned on" icon="📊">
+    <Card title="Saved results of the full version (with Gemini)" icon="📊">
+      <p className="mb-4 text-sm text-gray-300">
+        These numbers were measured on the full version, on data it was never tuned on. The keyword rules used by this browser-only copy caught only <b>{pct(rules?.detection_rate)}</b> of the held-out scam calls on their own.
+      </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat big={pct(head?.detection_rate)} small={`scams caught (${held?.scams ?? 0} held-out)`} sub={ci(head?.detection_ci)} />
         <Stat big={pct(head?.false_alarm_rate)} small={`false alarms (${held?.genuine ?? 0} genuine)`} sub={ci(head?.false_alarm_ci)} />
@@ -139,13 +144,13 @@ function SliceRow({ name, m }: { name: string; m: Score }) {
   const label = genuineOnly ? `${pct(m.false_alarm_rate)} false alarms` : scamOnly ? `${pct(m.detection_rate)} caught` : `${pct(m.detection_rate)} caught · ${pct(m.false_alarm_rate)} false alarms`;
   return (
     <li className="flex items-center gap-2 text-xs">
-      <span className="w-28 shrink-0 truncate capitalize text-gray-300 sm:w-44" title={name}>
+      <span className="w-20 shrink-0 truncate capitalize text-gray-300 sm:w-44" title={name}>
         {name}
       </span>
       <span className="relative h-2 min-w-10 flex-1 overflow-hidden rounded-full bg-gray-800" aria-hidden>
         <span className={`absolute inset-y-0 left-0 rounded-full ${genuineOnly ? "bg-sky-400" : "bg-emerald-400"}`} style={{ width: `${Math.round(value * 100)}%` }} />
       </span>
-      <span className="shrink-0 whitespace-nowrap text-right text-gray-400">
+      <span className="w-32 text-right text-gray-400 sm:w-auto sm:whitespace-nowrap">
         {label} <span className="hidden text-gray-600 sm:inline">n={m.n}</span>
       </span>
     </li>
@@ -160,9 +165,9 @@ function LiveEvalPanel() {
     setBusy(true);
     setErr("");
     try {
-      setRes(await api.liveEval(8));
+      setRes(await api.replayEval(8));
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Live evaluation failed");
+      setErr(e instanceof Error ? e.message : "Could not load the recorded run");
     } finally {
       setBusy(false);
     }
@@ -171,27 +176,27 @@ function LiveEvalPanel() {
     <div className="mt-4 rounded-xl border border-white/10 bg-gray-950/50 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="text-sm font-semibold text-gray-100">Don&apos;t trust our numbers? Test it now.</div>
-          <div className="text-xs text-gray-400">Runs Kavach live on 8 random held-out calls (4 scam, 4 genuine).</div>
+          <div className="text-sm font-semibold text-gray-100">Look at the held-out calls</div>
+          <div className="text-xs text-gray-400">Shows the recorded Gemini verdicts for 8 random held-out calls (4 scam, 4 genuine), and runs the keyword rules on them now.</div>
         </div>
         <button
           onClick={run}
           disabled={busy}
           className="rounded-lg bg-emerald-500 px-3 py-2 text-sm font-bold text-gray-950 hover:bg-emerald-400 disabled:opacity-60"
         >
-          {busy ? "Running…" : res ? "Run 8 more" : "Run live eval"}
+          {busy ? "Loading…" : res ? "Show 8 more" : "Show 8 recorded calls"}
         </button>
       </div>
       {err && <p className="mt-2 text-xs text-red-300" role="alert">{err}</p>}
       {res && (
         <div className="mt-3" aria-live="polite">
           <div className="text-sm font-bold text-emerald-300">
-            {res.correct}/{res.scored} correct in {res.elapsed_s}s
+            Recorded run of the full version: {res.correct}/{res.scored} correct
           </div>
           <ul className="mt-2 space-y-1.5">
             {res.items.map((it) => (
               <li key={it.id} className="rounded-lg bg-gray-900/80 p-2 text-xs">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span aria-label={it.correct ? "correct" : it.correct === false ? "wrong" : "not scored"}>
                     {it.correct ? "✅" : it.correct === false ? "❌" : "⚠️"}
                   </span>
@@ -205,6 +210,9 @@ function LiveEvalPanel() {
                   </span>
                 </div>
                 <div className="mt-1 truncate text-gray-500">&ldquo;{it.first_line}&rdquo;</div>
+                <div className="mt-1 text-amber-200/80">
+                  Keyword rules in your browser now: {it.rules_now.level} {it.rules_now.score}/100
+                </div>
               </li>
             ))}
           </ul>

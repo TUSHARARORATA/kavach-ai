@@ -12,7 +12,6 @@ interface Props {
   lines: TranscriptLine[];
   analysis: Analysis | null;
   userName: string;
-  language: string;
 }
 
 function toText(c: Complaint, name: string, phone: string): string {
@@ -42,7 +41,7 @@ function toText(c: Complaint, name: string, phone: string): string {
     .join("\n");
 }
 
-export function ComplaintModal({ open, inline = false, onClose, lines, analysis, userName, language }: Props) {
+export function ComplaintModal({ open, inline = false, onClose, lines, analysis, userName }: Props) {
   // Follows the saved name until the user types their own.
   const [typedName, setName] = useState<string | null>(null);
   const name = typedName ?? userName;
@@ -55,20 +54,19 @@ export function ComplaintModal({ open, inline = false, onClose, lines, analysis,
 
   if (!open && !inline) return null;
 
-  const generate = async () => {
+  const generate = () => {
     setBusy(true);
     setErr(null);
     try {
       const transcript = lines.filter((l) => l.speaker !== "kavach").map((l) => l.text);
       setC(
-        await api.complaint({
+        api.complaint({
           transcript,
           scam_type: analysis?.scam_type ?? "Unknown",
           red_flags: analysis?.red_flags.map((f) => f.quote) ?? [],
           victim_name: name,
           victim_phone: phone,
           money_lost: lost,
-          language,
         }),
       );
     } catch (e) {
@@ -95,7 +93,7 @@ export function ComplaintModal({ open, inline = false, onClose, lines, analysis,
 
         {!c && (
           <div className="no-print space-y-3">
-            <p className="text-sm text-gray-300">Kavach turns this call into a ready-to-file complaint. Add your details, then generate.</p>
+            <p className="text-sm text-gray-300">Kavach fills a complaint template with what was said on this call. Add your details, then generate. (No AI here: the full version drafts it with Gemini.)</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="rounded-lg border border-white/10 bg-gray-800 px-3 py-2 text-sm outline-none focus:border-emerald-400" />
               <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your phone (optional)" className="rounded-lg border border-white/10 bg-gray-800 px-3 py-2 text-sm outline-none focus:border-emerald-400" />
@@ -107,7 +105,7 @@ export function ComplaintModal({ open, inline = false, onClose, lines, analysis,
             </select>
             {err && <p className="text-sm text-red-400">{err}</p>}
             <button onClick={generate} disabled={busy || !lines.length} className="w-full rounded-xl bg-emerald-600 py-3 font-bold text-white hover:bg-emerald-500 disabled:opacity-50">
-              {busy ? "Drafting with Gemini…" : "Generate complaint"}
+              {busy ? "Drafting…" : "Generate complaint"}
             </button>
             {!lines.length && <p className="text-xs text-amber-400">Start a call or demo first so there is something to report.</p>}
           </div>
@@ -115,6 +113,7 @@ export function ComplaintModal({ open, inline = false, onClose, lines, analysis,
 
         {c && (
           <>
+            <p className="no-print mb-4 rounded-lg bg-amber-950/50 p-3 text-xs text-amber-200">Template draft built from the call text, not written by AI. Check every line before you file it.</p>
             <div id="complaint-print" className="space-y-4 text-[15px] text-gray-100">
               <div>
                 <div className="text-xs uppercase tracking-widest text-gray-400">{c.incident_category}</div>

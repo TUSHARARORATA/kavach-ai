@@ -22,7 +22,7 @@ export function WhyPanel({ analysis, flags, offline }: { analysis: Analysis | nu
             <div className="mb-2 inline-block rounded-full bg-red-500/15 px-3 py-1 text-xs font-bold text-red-300">{analysis.scam_type}</div>
           )}
           <p className="text-[15px] leading-relaxed text-gray-100">{analysis.summary}</p>
-          {offline && <p className="mt-2 text-xs text-amber-400">Offline-rules mode: Gemini could not be reached, so only keyword rules are active.</p>}
+          {offline && <p className="mt-2 text-xs text-amber-400">Based on keyword rules only. This copy has no Gemini.</p>}
           <ul className="mt-3 space-y-2">
             {analysis.red_flags.map((f, i) => (
               <li key={i} className="rounded-lg bg-gray-800/70 p-3 text-sm">
@@ -97,7 +97,7 @@ export function Verifications({ checks }: { checks: ClaimCheck[] }) {
 export function Playbooks({ items }: { items: Playbook[] }) {
   if (!items.length) return null;
   return (
-    <Card title="Matched scam playbooks (RAG)" icon="📚">
+    <Card title="Matched scam playbooks" icon="📚">
       <div className="space-y-4">
         {items.map((p) => (
           <div key={p.id}>

@@ -1,8 +1,9 @@
 /* Kavach service worker.
  * Makes the app installable on Android/desktop Chrome and lets the shell open instantly.
- * Live data (/api, /ws) always goes to the network: a scam warning must never come from a stale cache. */
-const CACHE = "kavach-v2";
-const SHELL = ["/", "/guardian/", "/manifest.json", "/guardian-manifest.json", "/icon-192.png", "/icon-512.png"];
+ * Browser-only copy: there is no server, so everything here is a static file. */
+const BASE = "/kavach-ai";
+const CACHE = "kavach-pages-v1";
+const SHELL = ["/", "/guardian/", "/manifest.json", "/guardian-manifest.json", "/icon-192.png", "/icon-512.png"].map((p) => BASE + p);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -15,9 +16,10 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
+    // Other projects share this github.io address, so only Kavach's own old caches are removed.
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("kavach-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -26,10 +28,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ws/")) return;
+  if (!url.pathname.startsWith(`${BASE}/`)) return;
 
   // Build output under /_next/static has a content hash in the name, so it is safe to serve from cache first.
-  if (url.pathname.startsWith("/_next/static/")) {
+  if (url.pathname.startsWith(`${BASE}/_next/static/`)) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>
@@ -54,6 +56,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match("/"))),
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match(`${BASE}/`))),
   );
 });

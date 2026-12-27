@@ -1,57 +1,54 @@
-import type { Analysis, Complaint, ImageVerdict, Playbook } from "./types";
+import { draftComplaint, type ComplaintInput } from "./local/complaint";
+import { PLAYBOOKS, rulesAnalysis, scan } from "./local/heuristics";
+import { BASE_PATH } from "./site";
+import type { Analysis, RiskLevel } from "./types";
 
-/** In dev the Python API runs on :8080; in production it is served from the same URL as the page. */
-export const API_BASE = process.env.NODE_ENV === "development" ? "http://localhost:8080" : "";
+/* Browser-only copy: what the full version asks its server for is answered here, in the page.
+ * The only network requests are for this site's own static files. */
 
-export function wsUrl(path: string): string {
-  if (process.env.NODE_ENV === "development") return `ws://localhost:8080${path}`;
-  const proto = window.location.protocol === "https:" ? "wss" : "ws";
-  return `${proto}://${window.location.host}${path}`;
-}
-
-async function parse<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    let detail = res.statusText;
-    try {
-      detail = (await res.json()).detail ?? detail;
-    } catch {}
-    throw new Error(detail);
-  }
+async function dataFile<T>(name: string): Promise<T> {
+  const res = await fetch(`${BASE_PATH}/data/${name}`);
+  if (!res.ok) throw new Error(`Could not load ${name}`);
   return res.json();
 }
 
+interface RecordedCall {
+  id: string;
+  label: "scam" | "genuine";
+  language: string;
+  category: string;
+  in_playbooks: boolean | null;
+  title: string;
+  turns: string[];
+  recorded: { fast_level: RiskLevel; p_scam: number | null; second_model: string | null; final_level: RiskLevel; rules_level: RiskLevel; rules_score: number };
+}
+
+function sample<T>(items: T[], n: number): T[] {
+  const pool = [...items];
+  return Array.from({ length: Math.min(n, pool.length) }, () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+}
+
 export const api = {
-  health: () => fetch(`${API_BASE}/api/health`).then((r) => parse<{ mode: string; model: string; gemini_configured: boolean }>(r)),
-  newGuardianCode: () => fetch(`${API_BASE}/api/guardian/new`, { method: "POST" }).then((r) => parse<{ code: string }>(r)),
-  analyzeText: (text: string, language: string) =>
-    fetch(`${API_BASE}/api/analyze-text`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, language }),
-    }).then((r) => parse<{ source: string; analysis: Analysis }>(r)),
-  analyzeImage: (file: File | Blob, language: string) => {
-    const form = new FormData();
-    form.append("file", file, (file as File).name || "screenshot.png");
-    form.append("language", language);
-    return fetch(`${API_BASE}/api/analyze-image`, { method: "POST", body: form }).then((r) => parse<ImageVerdict>(r));
+  newGuardianCode: (): string => {
+    const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no look-alike characters
+    return Array.from(crypto.getRandomValues(new Uint32Array(6)), (n) => alphabet[n % alphabet.length]).join("");
   },
-  complaint: (body: {
-    transcript: string[];
-    scam_type: string;
-    red_flags: string[];
-    victim_name: string;
-    victim_phone: string;
-    money_lost: string;
-    language: string;
-  }) =>
-    fetch(`${API_BASE}/api/complaint`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    }).then((r) => parse<Complaint>(r)),
-  playbookLibrary: () => fetch(`${API_BASE}/api/playbooks`).then((r) => parse<Playbook[]>(r)),
-  evalResults: () => fetch(`${API_BASE}/api/eval-results`).then((r) => parse<EvalResults>(r)),
-  liveEval: (n = 8) => fetch(`${API_BASE}/api/eval/live?n=${n}`, { method: "POST" }).then((r) => parse<LiveEval>(r)),
+  analyzeText: (text: string, language: string): { source: string; analysis: Analysis } => ({ source: "offline-rules", analysis: rulesAnalysis(scan(text), language) }),
+  complaint: (body: ComplaintInput) => draftComplaint(body),
+  playbookLibrary: () => PLAYBOOKS,
+  evalResults: () => dataFile<EvalResults>("eval-results.json"),
+
+  /** Replays the verdicts Gemini gave these held-out calls in the saved evaluation, and runs the keyword rules on them now. */
+  replayEval: async (n = 8): Promise<LiveEval> => {
+    const calls = await dataFile<RecordedCall[]>("heldout-recorded.json");
+    const chosen = sample([...sample(calls.filter((c) => c.label === "scam"), n / 2), ...sample(calls.filter((c) => c.label === "genuine"), n / 2)], n);
+    const items = chosen.map(({ turns, recorded, ...c }): LiveEvalItem => {
+      const flagged = recorded.rules_level === "danger" || recorded.final_level === "danger"; // same rule as run_eval.py
+      const now = scan(turns.join("\n"));
+      return { ...c, ...recorded, flagged, correct: flagged === (c.label === "scam"), first_line: (turns[0] ?? "").slice(0, 160), rules_now: { score: now.score, level: now.level } };
+    });
+    return { n: items.length, scored: items.length, correct: items.filter((i) => i.correct).length, items };
+  },
 };
 
 export interface Score {
@@ -107,12 +104,13 @@ export interface LiveEvalItem {
   flagged: boolean | null;
   correct: boolean | null;
   first_line: string;
+  /** The keyword rules, run in this browser just now. */
+  rules_now: { score: number; level: RiskLevel };
 }
 
 export interface LiveEval {
   n: number;
   scored: number;
   correct: number;
-  elapsed_s: number;
   items: LiveEvalItem[];
 }

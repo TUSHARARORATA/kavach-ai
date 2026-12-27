@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import type { Playbook } from "@/lib/types";
 import { Card } from "./Panels";
 
 /** The official scam guidance Kavach grounds its answers in (shown on the Complaint tab, like the reference app). */
 export function PlaybookLibrary() {
-  const [items, setItems] = useState<Playbook[]>([]);
-  useEffect(() => {
-    api.playbookLibrary().then(setItems).catch(() => setItems([]));
-  }, []);
+  const items = api.playbookLibrary();
   if (!items.length) return null;
   return (
     <Card title="Scam-playbook grounding (official sources)" icon="📚">
-      <p className="mb-4 text-sm text-gray-400">Every warning is checked against these advisories from I4C, RBI and NPCI, so Kavach explains the truth instead of guessing.</p>
+      <p className="mb-4 text-sm text-gray-400">Kavach matches what the caller says to these playbooks, written from I4C, RBI and NPCI guidance.</p>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (
           <div key={p.id} className="rounded-xl border border-white/10 bg-gray-950/40 p-4">

@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { API_BASE, wsUrl } from "./api";
 import type { DemoScript } from "./demoScripts";
+import { LocalSession, type ClientMessage } from "./local/session";
 import { browserSpeak, cancelBrowserSpeech, createRecognizer, LANGUAGES, speechRecognitionSupported } from "./speech";
 import type {
   Analysis,
@@ -73,13 +73,12 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
     setS((prev) => ({ ...prev, ...(typeof p === "function" ? p(prev) : p) }));
   }, []);
 
-  const wsRef = useRef<WebSocket | null>(null);
+  const sessionRef = useRef<LocalSession | null>(null);
   const recRef = useRef<any>(null);
   const wantListenRef = useRef(false);
   const speakingRef = useRef(false);
   // The browser-voice sentence the demo caller is speaking right now (null when silent).
   const callerSpeechRef = useRef<Promise<void> | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const speakResolveRef = useRef<(() => void) | null>(null);
   const t0Ref = useRef(0);
   const idRef = useRef(0);
@@ -111,10 +110,6 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
   /* ---------------------------------------------------------------- speaking */
   const stopSpeaking = useCallback(() => {
     cancelBrowserSpeech();
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-    }
     speakResolveRef.current?.();
     speakResolveRef.current = null;
     speakingRef.current = false;
@@ -130,7 +125,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
     }
   }, []);
 
-  /** Kavach's voice: Gemini TTS first, browser voice as a fallback. Mic is paused so it does not hear itself. */
+  /** Kavach's voice: the browser's own voice (the full version uses Gemini TTS). Mic is paused so it does not hear itself. */
   const speakKavach = useCallback(
     async (text: string) => {
       stopSpeaking();
@@ -139,42 +134,20 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
       try {
         recRef.current?.abort();
       } catch {}
-      try {
-        const res = await fetch(`${API_BASE}/api/tts`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text }),
-        });
-        if (!res.ok) throw new Error("tts unavailable");
-        const url = URL.createObjectURL(await res.blob());
-        const audio = new Audio(url);
-        audioRef.current = audio;
-        await new Promise<void>((resolve, reject) => {
-          speakResolveRef.current = resolve;
-          audio.onended = () => resolve();
-          audio.onerror = () => reject(new Error("audio error"));
-          audio.play().catch(reject);
-        });
-      } catch {
-        if (speakingRef.current) {
-          const langObj = LANGUAGES.find((l) => l.code === langRef.current);
-          await new Promise<void>((resolve) => {
-            speakResolveRef.current = resolve;
-            browserSpeak(text, langObj?.speech ?? "en-IN", { pitch: 1.05 }).then(resolve);
-          });
-        }
-      } finally {
-        audioRef.current = null;
-        speakResolveRef.current = null;
-        speakingRef.current = false;
-        patch({ speaking: false });
-        startRecognition();
-      }
+      const langObj = LANGUAGES.find((l) => l.code === langRef.current);
+      await new Promise<void>((resolve) => {
+        speakResolveRef.current = resolve;
+        browserSpeak(text, langObj?.speech ?? "en-IN", { pitch: 1.05 }).then(resolve);
+      });
+      speakResolveRef.current = null;
+      speakingRef.current = false;
+      patch({ speaking: false });
+      startRecognition();
     },
     [patch, startRecognition, stopSpeaking],
   );
 
-  /* ---------------------------------------------------------------- websocket */
+  /* ---------------------------------------------------------------- local session */
   const handleEvent = useCallback(
     (ev: ServerEvent) => {
       switch (ev.type) {
@@ -195,7 +168,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
           });
           addTimeline(
             ev.analysis.risk_level === "danger" ? "danger" : ev.analysis.risk_level === "caution" ? "warn" : "ok",
-            `${ev.stage === "second_opinion" ? `Second opinion (${ev.model ?? "Gemini"})` : ev.source === "gemini" ? "Gemini" : "Offline rules"}: ${ev.analysis.risk_level.toUpperCase()} ${ev.analysis.risk_score}/100 (${(ev.latency_ms / 1000).toFixed(1)}s)${
+            `${ev.stage === "second_opinion" ? `Second opinion (${ev.model ?? "Gemini"})` : ev.source === "gemini" ? "Gemini" : "Keyword rules"}: ${ev.analysis.risk_level.toUpperCase()} ${ev.analysis.risk_score}/100${ev.source === "gemini" ? ` (${(ev.latency_ms / 1000).toFixed(1)}s)` : ""}${
               ev.decision ? ` · Decision gate ${Math.round(ev.decision.p_scam * 100)}% scam` : ""
             }`,
           );
@@ -230,7 +203,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
           patch({ guardianAlert: { delivered: ev.delivered, auto: ev.auto } });
           addTimeline(
             ev.delivered > 0 ? "ok" : "warn",
-            ev.delivered > 0 ? `Family alerted (${ev.delivered} phone${ev.delivered > 1 ? "s" : ""})` : "No family phone connected yet",
+            ev.delivered > 0 ? `Guardian alarm rang (${ev.delivered} tab${ev.delivered > 1 ? "s" : ""})` : "No guardian tab open yet",
           );
           break;
         case "guardian_status":
@@ -246,37 +219,16 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
     [addLine, addTimeline, patch, speakKavach],
   );
 
-  const connect = useCallback(
-    (language: string): Promise<WebSocket> =>
-      new Promise((resolve, reject) => {
-        if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-          wsRef.current.send(JSON.stringify({ type: "reset" }));
-          wsRef.current.send(
-            JSON.stringify({ type: "start", language, guardian_code: optsRef.current.guardianCode, user_name: optsRef.current.userName }),
-          );
-          return resolve(wsRef.current);
-        }
-        const ws = new WebSocket(wsUrl("/ws/session"));
-        wsRef.current = ws;
-        ws.onopen = () => {
-          ws.send(
-            JSON.stringify({ type: "start", language, guardian_code: optsRef.current.guardianCode, user_name: optsRef.current.userName }),
-          );
-          resolve(ws);
-        };
-        ws.onmessage = (m) => handleEvent(JSON.parse(m.data));
-        ws.onerror = () => {
-          patch({ error: "Could not reach the Kavach server." });
-          reject(new Error("ws"));
-        };
-        ws.onclose = () => patch({ connected: false });
-      }),
-    [handleEvent, patch],
-  );
+  const send = useCallback((message: ClientMessage) => sessionRef.current?.send(message), []);
 
-  const send = useCallback((payload: object) => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) wsRef.current.send(JSON.stringify(payload));
-  }, []);
+  /** Starts a fresh session. Everything runs in this page, so there is no server to wait for. */
+  const connect = useCallback(
+    (language: string) => {
+      sessionRef.current ??= new LocalSession(handleEvent);
+      sessionRef.current.send({ type: "start", language, guardian_code: optsRef.current.guardianCode, user_name: optsRef.current.userName });
+    },
+    [handleEvent],
+  );
 
   const sendFinal = useCallback(
     (text: string) => {
@@ -323,12 +275,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
       langRef.current = language;
       resetView();
       patch({ error: null, listening: true });
-      try {
-        await connect(language);
-      } catch {
-        patch({ listening: false });
-        return;
-      }
+      connect(language);
       const lang = LANGUAGES.find((l) => l.code === language)?.speech ?? "hi-IN";
       wantListenRef.current = true;
       recRef.current = createRecognizer(lang, {
@@ -356,7 +303,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
         },
       });
       startRecognition();
-      addTimeline("info", "Listening started (audio stays on this device; only text is analysed)");
+      addTimeline("info", "Listening started (your browser turns speech into text; Kavach checks only the text)");
     },
     [addLine, addTimeline, connect, patch, resetView, send, sendFinal, startRecognition, stopSpeaking],
   );
@@ -377,12 +324,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
       langRef.current = script.kavachLang;
       resetView();
       patch({ demoRunning: true, error: null, notice: null });
-      try {
-        await connect(script.kavachLang);
-      } catch {
-        patch({ demoRunning: false });
-        return;
-      }
+      connect(script.kavachLang);
       addTimeline("info", `Demo call started: ${script.title}`);
       for (const line of script.lines) {
         await sleep(line.pauseMs ?? 600);
@@ -424,11 +366,7 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
         langRef.current = language;
         resetView();
         patch({ error: null, notice: null });
-        try {
-          await connect(language);
-        } catch {
-          return;
-        }
+        connect(language);
         typedSessionRef.current = true;
         addTimeline("info", "Typed-text session started");
       }
@@ -459,23 +397,19 @@ export function useKavach(opts: { guardianCode: string; userName: string }) {
         recRef.current?.abort();
       } catch {}
       cancelBrowserSpeech();
-      wsRef.current?.close();
+      sessionRef.current?.close();
+      sessionRef.current = null;
     },
     [],
   );
 
-  // Connect as soon as the page knows its guardian code, so "guardian connected" and the model name show up before any call starts.
+  // Start as soon as the page knows its guardian code, so open guardian tabs show up before any call starts.
   const guardianCode = opts.guardianCode;
   useEffect(() => {
-    if (guardianCode && !wsRef.current) connect(langRef.current).catch(() => {});
+    if (!guardianCode) return;
+    if (sessionRef.current) sessionRef.current.send({ type: "set_guardian", guardian_code: guardianCode });
+    else connect(langRef.current);
   }, [guardianCode, connect]);
-
-  // Tell the server about a newly chosen guardian code mid-session.
-  useEffect(() => {
-    if (wsRef.current?.readyState === WebSocket.OPEN && opts.guardianCode) {
-      wsRef.current.send(JSON.stringify({ type: "set_guardian", guardian_code: opts.guardianCode }));
-    }
-  }, [opts.guardianCode]);
 
   return { state: s, startListening, stopListening, playDemo, stopDemo, sendTyped, alertFamily, dismissIntervention, endSession, speakKavach };
 }
