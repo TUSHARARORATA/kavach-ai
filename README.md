@@ -98,7 +98,7 @@ Uninstalled it and want it back? Tap **Install app** again. If Chrome holds back
 ```mermaid
 flowchart LR
     subgraph Phone["User's browser (Next.js PWA)"]
-        MIC["Mic → speech-to-text<br/>(text only, audio stays on device)"]
+        MIC["Mic → browser speech-to-text<br/>(Kavach server gets text only)"]
         UI["Risk gauge · transcript<br/>warning voice · complaint"]
     end
     subgraph Run["Google Cloud Run (FastAPI, asia-south1)"]
@@ -187,7 +187,7 @@ curl -X POST "https://kavach-ai-3ea7mvx7oq-el.a.run.app/api/eval/live?n=8"
 
 ## 7. Privacy and human control
 
-- **Audio never leaves the device.** Only the recognised text is sent, and it lives in memory for the length of the call. Nothing is written to disk.
+- **Kavach's server never receives your audio.** The browser turns speech into text, and may use its maker's speech service to do so (Chrome can send audio to Google for this). Only the recognised text is sent to Kavach, which holds it in memory for the length of the call and does not write it to disk. The text is sent to Gemini for scoring.
 - Screenshots are processed in memory and never stored.
 - No login, no contacts, no call-log access.
 - **The human decides.** Kavach advises; the user chooses to hang up. The family alarm is opt-in by a pairing code. The complaint is a draft the user reviews and files.
